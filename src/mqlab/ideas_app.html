@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea ledger</title>
+<style>
+:root {
+  --bg: #f6f6f3; --surface: #ffffff; --raised: #fbfbf9; --text: #1b1b19; --muted: #63635c; --line: #e2e1da;
+  --accent: #2b5bd0; --focus: #2b5bd0;
+  --good: #17683f; --good-bg: #e2f2e8; --bad: #a8322a; --bad-bg: #fae8e5; --warn: #7a5600; --warn-bg: #f8edcf;
+  --idle: #55554f; --idle-bg: #ebeae4;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141412; --surface: #1d1d1a; --raised: #232320; --text: #eceae4; --muted: #a5a39a; --line: #34332e;
+    --accent: #8fb0ff; --focus: #8fb0ff;
+    --good: #74d6a4; --good-bg: #17352a; --bad: #ff9f96; --bad-bg: #3c1c19; --warn: #efc76a; --warn-bg: #382d10;
+    --idle: #b5b3aa; --idle-bg: #2b2a26;
+  }
+}
+* { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1240px; margin: 0 auto; padding: 28px 20px 60px; }
+h1 { font-size: 26px; line-height: 1.2; margin: 0 0 4px; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 26px 0 8px; font-weight: 600; }
+p { margin: 0 0 10px; }
+.sub { color: var(--muted); margin: 0 0 20px; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.tile { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; cursor: pointer; }
+.tile:hover { border-color: var(--muted); }
+.tile[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tile b { display: block; font-size: 26px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.tile span { color: var(--muted); font-size: 13px; }
+.split { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+.split strong { color: var(--text); font-weight: 600; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 10px; }
+.controls label { display: grid; gap: 3px; font-size: 12px; color: var(--muted); }
+.controls input[type=search], .controls select { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; min-width: 150px; }
+.controls input[type=search] { min-width: 260px; }
+.controls .check { display: flex; gap: 6px; align-items: center; font-size: 14px; color: var(--text); padding-bottom: 7px; }
+.count { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; min-width: 860px; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+thead th { position: sticky; top: 0; background: var(--raised); font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; z-index: 1; }
+thead button { background: none; border: 0; padding: 0; cursor: pointer; color: inherit; font-weight: inherit; }
+thead th button::after { content: " ↕"; opacity: 0.45; }
+thead th[aria-sort="ascending"] button::after { content: " ↑"; opacity: 1; }
+thead th[aria-sort="descending"] button::after { content: " ↓"; opacity: 1; }
+tbody tr { cursor: pointer; }
+tbody tr:hover, tbody tr:focus-visible { background: var(--raised); }
+tbody tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.id { color: var(--muted); font-variant-numeric: tabular-nums; }
+td.when { white-space: nowrap; color: var(--muted); }
+.title { font-weight: 600; overflow-wrap: anywhere; }
+td.idea { min-width: 300px; }
+.under { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.empty { padding: 28px; text-align: center; color: var(--muted); }
+
+.pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.pill.promising { color: var(--good); background: var(--good-bg); }
+.pill.negative { color: var(--bad); background: var(--bad-bg); }
+.pill.inconclusive { color: var(--warn); background: var(--warn-bg); }
+.pill.error, .pill.untested, .pill.plain { color: var(--idle); background: var(--idle-bg); }
+.tag { display: inline-block; font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; margin: 2px 4px 0 0; }
+.pos { color: var(--good); } .neg { color: var(--bad); }
+
+.backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.38); z-index: 10; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(780px, 100vw); background: var(--surface); border-left: 1px solid var(--line);
+  z-index: 11; overflow-y: auto; padding: 22px 26px 60px; box-shadow: -12px 0 40px rgba(0, 0, 0, 0.18); }
+[hidden] { display: none !important; }
+.drawer header { display: flex; gap: 12px; align-items: start; justify-content: space-between; }
+.drawer h3 { font-size: 21px; line-height: 1.25; margin: 6px 0 8px; overflow-wrap: anywhere; text-wrap: balance; }
+.close { background: var(--raised); border: 1px solid var(--line); border-radius: 8px; padding: 5px 12px; cursor: pointer; flex: none; }
+.verdictline { border-left: 3px solid var(--line); padding: 2px 0 2px 12px; margin: 10px 0 4px; }
+.verdictline.promising { border-color: var(--good); } .verdictline.negative { border-color: var(--bad); } .verdictline.inconclusive { border-color: var(--warn); }
+.prose { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 70ch; }
+.note { background: var(--warn-bg); color: var(--warn); border-radius: 8px; padding: 8px 12px; margin: 10px 0; font-size: 14px; }
+dl.facts { display: grid; grid-template-columns: minmax(170px, 250px) 1fr; gap: 6px 16px; margin: 0; }
+dl.facts dt { color: var(--muted); }
+dl.facts dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+ul.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+ul.checks li { display: grid; grid-template-columns: 62px 1fr; gap: 10px; align-items: start; }
+ul.checks .shown { color: var(--muted); font-size: 13.5px; }
+.mini { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+.mini table { min-width: 560px; font-size: 13.5px; }
+.mini th, .mini td { padding: 6px 10px; }
+.mini thead th { position: static; }
+.mini tbody tr { cursor: default; }
+code, pre { font-family: var(--mono); font-size: 12.5px; }
+pre { background: var(--raised); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow: auto; max-height: 460px; margin: 8px 0 0; white-space: pre; }
+details summary { cursor: pointer; color: var(--accent); }
+footer { color: var(--muted); font-size: 13px; margin-top: 22px; max-width: 80ch; }
+@media (max-width: 640px) { dl.facts { grid-template-columns: 1fr; gap: 0; } dl.facts dd { margin-bottom: 8px; } .drawer { padding: 16px 16px 50px; } }
+@media (prefers-reduced-motion: no-preference) { .drawer { animation: slide 0.16s ease-out; } @keyframes slide { from { transform: translateX(24px); opacity: 0; } } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Idea ledger</h1>
+  <p class="sub" id="sub"></p>
+  <div class="tiles" id="tiles"></div>
+  <p class="split" id="split"></p>
+  <div class="controls">
+    <label>Search<input type="search" id="q" placeholder="title, instrument, reason…" autocomplete="off"></label>
+    <label>Horizon<select id="horizon"><option value="">All</option><option value="intraday">Day trading (intraday bars)</option><option value="daily">Daily bars or longer</option></select></label>
+    <label>Market<select id="market"><option value="">All</option></select></label>
+    <label>Proposed by<select id="source"><option value="">All</option></select></label>
+    <label class="check"><input type="checkbox" id="forward">Forward tested</label>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr id="head"></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden>No idea matches these filters.</div>
+  </div>
+  <footer>
+    <p><strong>Promising</strong>: passed every check below. <strong>Negative</strong>: lost money, or failed a re-test on new data. <strong>Inconclusive</strong>: made money in testing but could not be told apart from luck, or never traded enough to judge. Sharpe is return divided by risk, per year, after costs; above 1 is good, below 0 loses money.</p>
+    <p>The last 15% of every sample is locked away and is not shown here on purpose: it takes no part in a verdict, and looking at it would spoil it as a final check. All trades are simulated; no real orders are placed.</p>
+  </footer>
+</main>
+<div class="backdrop" id="backdrop" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden></aside>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById("data").textContent);
+const IDEAS = DATA.ideas;
+const BY_ID = new Map(IDEAS.map(i => [i.id, i]));
+const LABEL = { promising: "Promising", negative: "Negative", inconclusive: "Inconclusive", error: "Error", untested: "Not tested" };
+const state = { verdict: "", q: "", horizon: "", market: "", source: "", forward: false, sort: "id", dir: -1 };
+let lastFocus = null;
+
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") el.className = v; else if (k === "text") el.textContent = v; else if (k.startsWith("on")) el.addEventListener(k.slice(2), v); else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) el.append(kid);
+  return el;
+}
+const num = (v, d = 2) => (v === null || v === undefined) ? "—" : v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (v, d = 1) => (v === null || v === undefined) ? "—" : (v * 100).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) + "%";
+const signed = (v, d = 2) => (v === null || v === undefined) ? "—" : (v > 0 ? "+" : "") + pct(v, d);
+const day = s => s ? String(s).slice(0, 10) : "—";
+const tone = v => (v === null || v === undefined) ? "" : v > 0 ? "pos" : v < 0 ? "neg" : "";
+const pill = v => h("span", { class: "pill " + v, text: LABEL[v] || v });
+const liveTest = i => i.forward.filter(f => f.status !== "superseded").slice(-1)[0] || null;
+const params = p => (!p || !Object.keys(p).length) ? "—" : Object.entries(p).map(([k, v]) => k + " = " + (typeof v === "object" ? JSON.stringify(v) : v)).join(", ");
+
+function matches(i) {
+  if (state.verdict && i.verdict !== state.verdict) return false;
+  if (state.horizon && (state.horizon === "intraday") !== i.intraday) return false;
+  if (state.market && i.market_type !== state.market) return false;
+  if (state.source && i.source !== state.source) return false;
+  if (state.forward && !liveTest(i)) return false;
+  if (state.q) {
+    const hay = [i.id, i.title, i.reason, i.rationale, i.universe, i.family, i.market_type, i.published_effect, i.instruments.join(" ")].join(" ").toLowerCase();
+    if (!state.q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false;
+  }
+  return true;
+}
+
+const COLUMNS = [
+  { key: "id", label: "#", get: i => i.id },
+  { key: "created", label: "Proposed", get: i => i.created },
+  { key: "title", label: "Idea", get: i => i.title.toLowerCase() },
+  { key: "market_type", label: "Market", get: i => i.market_type },
+  { key: "verdict", label: "Result", get: i => i.verdict },
+  { key: "oos_sharpe", label: "Sharpe out of sample", num: true, get: i => i.oos_sharpe },
+  { key: "deflated_sharpe", label: "Chance it is not luck", num: true, get: i => i.deflated_sharpe },
+  { key: "forward", label: "Forward test", get: i => { const f = liveTest(i); return f ? (f.return ?? 0) : null; } },
+];
+
+function renderHead() {
+  const head = document.getElementById("head");
+  head.replaceChildren(...COLUMNS.map(c => {
+    const sort = state.sort === c.key ? (state.dir > 0 ? "ascending" : "descending") : "none";
+    return h("th", { class: c.num ? "num" : null, scope: "col", "aria-sort": sort }, h("button", { type: "button", text: c.label, onclick: () => {
+      if (state.sort === c.key) state.dir = -state.dir; else { state.sort = c.key; state.dir = (c.num || c.key === "id" || c.key === "created") ? -1 : 1; }
+      render();
+    } }));
+  }));
+}
+
+function renderTiles() {
+  const counts = {};
+  for (const i of IDEAS) counts[i.verdict] = (counts[i.verdict] || 0) + 1;
+  const tiles = [["", "All ideas", IDEAS.length]].concat(["promising", "negative", "inconclusive", "error", "untested"].filter(v => counts[v]).map(v => [v, LABEL[v], counts[v]]));
+  document.getElementById("tiles").replaceChildren(...tiles.map(([v, label, n]) =>
+    h("button", { type: "button", class: "tile", "aria-pressed": String(state.verdict === v), onclick: () => { state.verdict = v; render(); } }, h("b", { text: String(n) }), h("span", { text: label }))));
+  const part = flag => { const set = IDEAS.filter(i => i.intraday === flag); return [set.length, set.filter(i => i.verdict === "promising").length]; };
+  const [dn, dp] = part(true), [ln, lp] = part(false);
+  document.getElementById("split").replaceChildren(
+    "Day-trading ideas: ", h("strong", { text: dn + " tested, " + dp + " promising" }), ". Daily bars or longer: ", h("strong", { text: ln + " tested, " + lp + " promising" }), ".");
+}
+
+function render() {
+  renderTiles();
+  renderHead();
+  const col = COLUMNS.find(c => c.key === state.sort);
+  const shown = IDEAS.filter(matches).sort((a, b) => {
+    const x = col.get(a), y = col.get(b);
+    if (x === y) return b.id - a.id;
+    if (x === null || x === undefined) return 1;            // blanks last, whichever way the column is sorted
+    if (y === null || y === undefined) return -1;
+    return (x < y ? -1 : 1) * state.dir;
+  });
+  document.getElementById("count").textContent = "Showing " + shown.length + " of " + IDEAS.length + " ideas. Select a row for the details.";
+  document.getElementById("empty").hidden = shown.length > 0;
+  document.getElementById("rows").replaceChildren(...shown.map(i => {
+    const f = liveTest(i);
+    const open = () => { location.hash = "idea-" + i.id; };
+    return h("tr", { tabindex: "0", "data-id": i.id, onclick: open, onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } } },
+      h("td", { class: "id", text: String(i.id) }),
+      h("td", { class: "when", text: day(i.created) }),
+      h("td", { class: "idea" }, h("div", { class: "title", text: i.title }),
+        h("div", { class: "under", text: [i.universe || (i.instruments.length + " instrument" + (i.instruments.length === 1 ? "" : "s")), i.interval + " bars"].join(" · ") }),
+        i.published_effect ? h("span", { class: "tag", text: "from a published paper" }) : null,
+        i.closed_venues.length ? h("span", { class: "tag", text: "venue closed to you" }) : null),
+      h("td", { text: i.market_type.replace(/_/g, " ") }),
+      h("td", {}, pill(i.verdict)),
+      h("td", { class: "num " + tone(i.oos_sharpe), text: num(i.oos_sharpe) }),
+      h("td", { class: "num", text: pct(i.deflated_sharpe, 0) }),
+      h("td", {}, f ? [h("span", { class: "pill plain", text: f.status === "active" ? "running" : f.status }), " ", h("span", { class: tone(f.return), text: signed(f.return) })] : "—"));
+  }));
+}
+
+function fact(dl, name, value) { if (value !== null && value !== undefined && value !== "" && value !== "—") dl.append(h("dt", { text: name }), h("dd", {}, value)); }
+
+function detail(i) {
+  const kids = [];
+  kids.push(h("header", {}, h("div", {}, h("div", { class: "under", text: "Idea " + i.id + " · proposed " + day(i.created) + " · " + i.source_label }),
+    h("h3", { id: "dtitle", text: i.title }), pill(i.verdict)), h("button", { type: "button", class: "close", id: "close", text: "Close", onclick: closeDetail })));
+  kids.push(h("div", { class: "verdictline " + i.verdict }, h("div", { class: "prose", text: i.reason }), i.judged_at ? h("div", { class: "under", text: "Judged " + day(i.judged_at) }) : null));
+  if (i.closed_venues.length) kids.push(h("div", { class: "note", text: "Trades on " + i.closed_venues.join(", ") + ", which lab.toml lists as closed to the account holder. It is research only." }));
+
+  kids.push(h("h2", { text: "The idea" }), h("p", { class: "prose", text: i.rationale || "No description was stored." }));
+  if (i.published_effect_source) kids.push(h("p", { class: "under prose", text: "Published effect it implements: " + i.published_effect_source }));
+
+  kids.push(h("h2", { text: "What it was tested on" }));
+  const on = h("dl", { class: "facts" });
+  fact(on, "Universe", i.universe);
+  fact(on, "Instruments", h("span", {}, i.instruments.slice(0, 24).map(x => h("span", { class: "tag", text: x }))
+    .concat(i.instruments.length > 24 ? [h("span", { class: "tag", text: "and " + (i.instruments.length - 24) + " more" })] : [])));
+  fact(on, "Bars", i.interval);
+  fact(on, "History", day(i.start) + " to " + (i.end ? day(i.end) : "the day it ran"));
+  fact(on, "Built-in strategy", i.strategy === "generated" ? null : i.strategy);
+  fact(on, "Settings tried", i.grid ? params(i.grid) : null);
+  fact(on, "Model", i.proposed_by);
+  kids.push(on);
+
+  if (i.checks.length) {
+    kids.push(h("h2", { text: "The checks for \"promising\"" }), h("ul", { class: "checks" }, i.checks.map(c =>
+      h("li", {}, h("span", { class: "pill " + (c.ok ? "promising" : "negative"), text: c.ok ? "Passed" : "Failed" }), h("div", {}, h("div", { text: c.name }), h("div", { class: "shown", text: c.shown }))))));
+  }
+
+  const nums = h("dl", { class: "facts" });
+  fact(nums, "Sharpe out of sample, after costs", i.oos_sharpe === null ? null : h("span", { class: tone(i.oos_sharpe), text: num(i.oos_sharpe) }));
+  fact(nums, "Return out of sample", i.oos_return === null ? null : signed(i.oos_return));
+  fact(nums, "Worst drop out of sample", i.oos_drawdown === null ? null : pct(i.oos_drawdown));
+  fact(nums, "Sharpe on the data it was tuned on", i.train_sharpe === null ? null : num(i.train_sharpe));
+  fact(nums, "Sharpe after removing market exposure", i.neutral_sharpe === null ? null : num(i.neutral_sharpe));
+  fact(nums, "Buy-and-hold Sharpe, same period", i.benchmark_sharpe === null ? null : num(i.benchmark_sharpe));
+  fact(nums, "Profitable test periods", (i.blocks && i.positive_blocks !== null && i.positive_blocks !== undefined) ? i.positive_blocks + " of " + i.blocks : null);
+  fact(nums, "Chance it is not luck", i.deflated_sharpe === null ? null : pct(i.deflated_sharpe, 1) + " (needs 95%)");
+  const ideasUnit = i.trial_unit === "ideas";
+  fact(nums, ideasUnit ? "Ideas counted against it" : "Trials counted against it", i.n_trials ? i.n_trials.toLocaleString("en-US") + (i.earlier_trials !== null && i.earlier_trials !== undefined ? " (" + i.earlier_trials + (ideasUnit ? " other ideas" : " earlier ones") + " on the same assets)" : "") : null);
+  fact(nums, "Trades by the chosen settings", i.best_trades === null || i.oos_sharpe === null ? null : i.best_trades.toLocaleString("en-US"));
+  fact(nums, "Chosen settings", i.oos_sharpe === null ? null : params(i.best_params));
+  if (nums.children.length) kids.push(h("h2", { text: "Result in numbers" }), nums);
+
+  if (i.replication) {
+    const r = i.replication, rep = h("dl", { class: "facts" });
+    fact(rep, "Outcome", h("span", { class: "pill " + (r.replicated ? "promising" : "negative"), text: r.replicated ? "Replicated" : "Did not replicate" }));
+    fact(rep, "Data it was re-run on", day(r.start) + " to " + day(r.end) + (r.days ? " (" + r.days.toLocaleString("en-US") + " days)" : ""));
+    fact(rep, "Sharpe after costs", h("span", { class: tone(r.sharpe), text: num(r.sharpe) }));
+    fact(rep, "Total return", signed(r.total_return));
+    fact(rep, "Strength of evidence (t)", num(r.t_stat, 1) + " (needs " + num(r.needed_t_stat, 1) + ")");
+    fact(rep, "Trades", r.trades === null || r.trades === undefined ? null : r.trades.toLocaleString("en-US"));
+    kids.push(h("h2", { text: "Re-test on data it was not developed on" }), rep);
+  }
+
+  if (i.forward.length) {
+    kids.push(h("h2", { text: "Forward test (simulated trades on live prices)" }), h("div", { class: "mini" }, h("table", {},
+      h("thead", {}, h("tr", {}, ["Account", "State", "Started", "Steps", "Return", "Fees paid", "Note"].map((t, n) => h("th", { class: (n === 3 || n === 4 || n === 5) ? "num" : null, scope: "col", text: t })))),
+      h("tbody", {}, i.forward.map(f => h("tr", {}, h("td", { text: f.account }), h("td", { text: f.status === "active" ? "running" : f.status }), h("td", { text: day(f.started) }),
+        h("td", { class: "num", text: String(f.marks) }), h("td", { class: "num " + tone(f.return), text: signed(f.return) }), h("td", { class: "num", text: num(f.fees, 0) }), h("td", { class: "under", text: f.note })))))));
+  }
+
+  const lastBenchmark = i.trials.filter(t => t.benchmark).slice(-1)[0];
+  const runs = i.trials.filter(t => !t.benchmark || t === lastBenchmark);        // the comparison is re-run with every judging round; one row is enough
+  if (runs.length) {
+    kids.push(h("h2", { text: "Every backtest run (" + runs.length + ")" }), h("div", { class: "mini" }, h("table", {},
+      h("thead", {}, h("tr", {}, ["Settings", "Trades", "Sharpe, tuning data", "Sharpe, test part", "Costs paid", "Status"].map((t, n) => h("th", { class: (n >= 1 && n <= 4) ? "num" : null, scope: "col", text: t })))),
+      h("tbody", {}, runs.map(t => h("tr", {},
+        h("td", { text: t.benchmark ? "Buy and hold (comparison)" : (t.replication ? "Re-test: " : "") + params(t.params) + (t.attempt ? "  (attempt " + t.attempt + ")" : "") }),
+        h("td", { class: "num", text: t.status === "ok" ? t.trades.toLocaleString("en-US") : "—" }),
+        h("td", { class: "num " + tone(t.train_sharpe), text: num(t.train_sharpe) }),
+        h("td", { class: "num " + tone(t.test_sharpe), text: num(t.test_sharpe) }),
+        h("td", { class: "num", text: t.costs_share === null ? "—" : pct(t.costs_share) }),
+        h("td", { class: "under", text: t.status === "ok" ? "ran" : t.status + (t.error ? ": " + t.error : "") })))))),
+      h("p", { class: "under", text: "Costs paid = fees, spread, slippage, market impact and borrowing over the whole run, as a share of starting capital." }));
+  }
+
+  if (i.history.length > 1) {
+    kids.push(h("h2", { text: "Verdict history" }), h("ul", { class: "checks" }, i.history.map(v =>
+      h("li", { style: "grid-template-columns: 110px 1fr" }, pill(v.verdict), h("div", {}, h("div", { class: "under", text: day(v.at) }), h("div", { class: "prose", text: v.reason }))))));
+  }
+  if (i.behaviour) kids.push(h("h2", { text: "What the code does" }), h("p", { class: "prose", text: i.behaviour }));
+  if (i.code) kids.push(h("h2", { text: "Signal code" }), h("details", {}, h("summary", { text: "Show the code that was tested" }), h("pre", { tabindex: "0", text: i.code })));
+  return kids;
+}
+
+function closeDetail() {
+  const y = window.scrollY;                 // clearing the hash would otherwise jump the list back to the top
+  location.hash = "";
+  window.scrollTo(0, y);
+}
+
+function route() {
+  const drawer = document.getElementById("drawer"), backdrop = document.getElementById("backdrop"), page = document.querySelector("main");
+  const m = /^#idea-(\d+)$/.exec(location.hash);
+  const idea = m ? BY_ID.get(Number(m[1])) : null;
+  if (!idea) {
+    if (!drawer.hidden) { drawer.hidden = backdrop.hidden = true; page.inert = false; document.body.style.overflow = ""; if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true }); }
+    return;
+  }
+  if (drawer.hidden) lastFocus = document.querySelector('tr[data-id="' + idea.id + '"]');
+  drawer.replaceChildren(...detail(idea));
+  drawer.hidden = backdrop.hidden = false;
+  page.inert = true;                        // keyboard and screen readers stay inside the open panel
+  drawer.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  document.getElementById("close").focus();
+}
+
+function fill(id, values, label) {
+  const sel = document.getElementById(id);
+  for (const v of values) sel.append(h("option", { value: v, text: label(v) }));
+}
+document.getElementById("sub").textContent = (DATA.notice ? DATA.notice.charAt(0).toUpperCase() + DATA.notice.slice(1) + ". " : "") + IDEAS.length + " ideas tested on real market history. Updated " + new Date(DATA.built_at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) + "; reload the page for the latest.";
+fill("market", [...new Set(IDEAS.map(i => i.market_type))].sort(), v => v.replace(/_/g, " "));
+fill("source", [...new Set(IDEAS.map(i => i.source))].sort(), v => (IDEAS.find(i => i.source === v) || {}).source_label || v);
+for (const [id, key, ev] of [["q", "q", "input"], ["horizon", "horizon", "change"], ["market", "market", "change"], ["source", "source", "change"]])
+  document.getElementById(id).addEventListener(ev, e => { state[key] = e.target.value; render(); });
+document.getElementById("forward").addEventListener("change", e => { state.forward = e.target.checked; render(); });
+document.getElementById("backdrop").addEventListener("click", closeDetail);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !document.getElementById("drawer").hidden) closeDetail(); });
+window.addEventListener("hashchange", route);
+render();
+route();
+</script>
+</body>
+</html>

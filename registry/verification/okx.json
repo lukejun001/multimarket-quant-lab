@@ -1,0 +1,198 @@
+{
+ "data": {
+  "adapter": "okx",
+  "checked_at": "2026-11-21T06:45:45Z",
+  "checks": [
+   {
+    "end": "2024-04-01",
+    "first_ts": "2024-01-01T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2024-03-31T00:00:00+00:00",
+    "ok": true,
+    "rows": 91,
+    "sha256": "74202001c033623a34a41b2b08c63ec489ba4fd57516ccda867dab89b8f4b27b",
+    "start": "2024-01-01",
+    "symbol": "BTC-USDT"
+   },
+   {
+    "end": "2024-04-01",
+    "first_ts": "2024-01-01T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2024-03-31T00:00:00+00:00",
+    "ok": true,
+    "rows": 91,
+    "sha256": "53bf481fb3a960aa44b334eb29b88af7016b05a1b6f42b5955c43778f2d9928a",
+    "start": "2024-01-01",
+    "symbol": "BTC-USDT-SWAP"
+   },
+   {
+    "end": "2024-04-01",
+    "first_ts": "2024-03-01T00:00:00+00:00",
+    "interval": "native",
+    "kind": "funding",
+    "last_ts": "2024-03-31T16:00:00+00:00",
+    "ok": true,
+    "rows": 93,
+    "sha256": "05d82f9a4b08be7ef5fdfbe42bcc920e1f1752affc94c28beef1943d4c304246",
+    "start": "2024-03-01",
+    "symbol": "BTC-USDT-SWAP"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "vector"
+  ],
+  "n_periods": 730,
+  "n_trades": 1567,
+  "ok": true,
+  "ran_at": "2026-11-21T06:45:46Z",
+  "seconds": 2.2,
+  "summary": {
+   "comparison": {
+    "funding_carry_frictionless": {
+     "annual_turnover": 41.388701180067606,
+     "funding_paid": -189244.18826869948,
+     "max_drawdown": -0.7629960992835815,
+     "sharpe": -0.2739257607946919,
+     "total_return": -0.37304852248336684
+    },
+    "funding_carry_net": {
+     "annual_turnover": 41.38061076245319,
+     "fees_and_spread_paid": 109603.63281866012,
+     "funding_paid": -178698.0704464025,
+     "max_drawdown": -0.7701172949531392,
+     "sharpe": -0.36624832120142514,
+     "total_return": -0.424449023209548
+    },
+    "hold_swaps_ignoring_funding": {
+     "annual_turnover": 0.49945383389568404,
+     "max_drawdown": -0.36035482512261074,
+     "sharpe": 1.927300351828971,
+     "total_return": 7.381994175892768
+    },
+    "hold_swaps_with_real_funding": {
+     "annual_turnover": 0.49945383389568404,
+     "funding_paid": 1142150.7662797195,
+     "max_drawdown": -0.4136731069669597,
+     "sharpe": 1.74927007572082,
+     "total_return": 6.239843409612991
+    }
+   },
+   "contract": {
+    "lot_contracts": 0.01,
+    "multiplier_base_coins_per_contract": 0.01,
+    "settle_currency": "USDT",
+    "symbol": "BTC-USDT-SWAP",
+    "tick_size": 0.1,
+    "type": "linear"
+   },
+   "costs": {
+    "borrow": 0.0,
+    "fees": 50927.847188015956,
+    "financing": 0.0,
+    "funding": -178698.0704464025,
+    "spread_slippage_impact": 58675.78563064415
+   },
+   "engines": [
+    "vector"
+   ],
+   "fidelity": "bars",
+   "funding_facts": {
+    "okx:BTC-USDT-SWAP": {
+     "hours_between_payments": [
+      8.0
+     ],
+     "largest_single_payment": 0.0011940225228617,
+     "paid_by_a_long_over_the_window": 0.1753964285979255,
+     "payments": 2193,
+     "share_of_payments_positive": 0.751937984496124
+    },
+    "okx:ETH-USDT-SWAP": {
+     "hours_between_payments": [
+      8.0
+     ],
+     "largest_single_payment": 0.0013809103895703,
+     "paid_by_a_long_over_the_window": 0.1879847144068012,
+     "payments": 2193,
+     "share_of_payments_positive": 0.7733698130414957
+    },
+    "okx:SOL-USDT-SWAP": {
+     "hours_between_payments": [
+      8.0
+     ],
+     "largest_single_payment": 0.0107893111042314,
+     "paid_by_a_long_over_the_window": 0.14855647005543898,
+     "payments": 2193,
+     "share_of_payments_positive": 0.6808025535795713
+    }
+   },
+   "instruments": [
+    "okx:BTC-USDT-SWAP",
+    "okx:ETH-USDT-SWAP",
+    "okx:SOL-USDT-SWAP"
+   ],
+   "market": "crypto_perp",
+   "metrics": {
+    "annual_turnover": 41.38061076245319,
+    "avg_gross_exposure": 0.6762427909686959,
+    "cagr": -0.2413492392474308,
+    "calmar": -0.31339283097403575,
+    "hit_rate": 0.486404833836858,
+    "kurtosis": 6.775068139162197,
+    "max_drawdown": -0.7701172949531392,
+    "n_periods": 730,
+    "psr_vs_zero": 0.3022246165278414,
+    "sharpe": -0.36624832120142514,
+    "sharpe_per_period": -0.019170313292533048,
+    "skew": -0.11118857287133774,
+    "sortino": -0.4592618669439632,
+    "total_cost_frac_of_capital": -0.06909443762774238,
+    "total_return": -0.424449023209548,
+    "unfilled_turnover": 0.0,
+    "volatility": 0.46186748090615765,
+    "years": 2.0
+   },
+   "n_trades": 1567,
+   "params": {
+    "lookback": 7,
+    "threshold_bps_per_day": 1.0
+   },
+   "swap_vs_spot_basis": {
+    "okx:BTC-USDT-SWAP": {
+     "days": 731,
+     "max_bps": 9.055688085761737,
+     "mean_bps": 0.5635330137091615,
+     "median_bps": 0.4578249921571853,
+     "min_bps": -5.614106719065148,
+     "share_of_days_swap_above_spot": 0.6306429548563611
+    },
+    "okx:ETH-USDT-SWAP": {
+     "days": 731,
+     "max_bps": 7.759270062244195,
+     "mean_bps": 0.6470120919535327,
+     "median_bps": 0.5797893708048285,
+     "min_bps": -5.911102781102073,
+     "share_of_days_swap_above_spot": 0.6607387140902873
+    },
+    "okx:SOL-USDT-SWAP": {
+     "days": 731,
+     "max_bps": 28.552233792409343,
+     "mean_bps": 0.5378403109437706,
+     "median_bps": 0.4319654427642483,
+     "min_bps": -26.793688597797072,
+     "share_of_days_swap_above_spot": 0.5102599179206566
+    }
+   },
+   "window": {
+    "end": "2025-01-01",
+    "interval": "1d",
+    "start": "2023-01-01"
+   }
+  }
+ }
+}

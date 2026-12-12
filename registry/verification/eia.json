@@ -1,0 +1,34 @@
+{
+ "data": {
+  "adapter": "eia",
+  "checked_at": "2026-12-03T08:53:02Z",
+  "checks": [
+   {
+    "end": "2020-05-01",
+    "error": "HttpError: 503 for https://api.eia.gov/v2/petroleum/pri/spt/data/: <!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>503 Service Unavailable</title>\n</head><body>\n<h1>Service Unavailable</h1>\n<p>The server is temporarily unable to service your\nrequest due to maintenance downtime or capacity\nproblems. Please try again later.</p>\n</body></html>\n",
+    "interval": "1d",
+    "kind": "bars",
+    "ok": false,
+    "rows": 0,
+    "start": "2020-04-01",
+    "symbol": "WTI"
+   },
+   {
+    "end": "2023-04-01",
+    "error": "HttpError: 503 for https://api.eia.gov/v2/natural-gas/pri/fut/data/: <!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>503 Service Unavailable</title>\n</head><body>\n<h1>Service Unavailable</h1>\n<p>The server is temporarily unable to service your\nrequest due to maintenance downtime or capacity\nproblems. Please try again later.</p>\n</body></html>\n",
+    "interval": "1d",
+    "kind": "bars",
+    "ok": false,
+    "rows": 0,
+    "start": "2023-01-01",
+    "symbol": "HENRY_HUB"
+   }
+  ],
+  "error": "",
+  "ok": false
+ },
+ "example": {
+  "error": "skipped: data verification failed",
+  "ok": false
+ }
+}

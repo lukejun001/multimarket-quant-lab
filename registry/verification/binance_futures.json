@@ -1,0 +1,184 @@
+{
+ "data": {
+  "adapter": "binance_futures",
+  "checked_at": "2026-11-21T06:39:17Z",
+  "checks": [
+   {
+    "end": "2024-04-01",
+    "first_ts": "2024-01-01T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2024-03-31T00:00:00+00:00",
+    "ok": true,
+    "rows": 91,
+    "sha256": "34a00a6140df5953f384d800f41dedfecfcf5ae3282cb7eeced58429c8ff8d75",
+    "start": "2024-01-01",
+    "symbol": "BTCUSDT"
+   },
+   {
+    "end": "2024-04-01",
+    "first_ts": "2024-03-01T00:00:00+00:00",
+    "interval": "native",
+    "kind": "funding",
+    "last_ts": "2024-03-31T16:00:00+00:00",
+    "ok": true,
+    "rows": 93,
+    "sha256": "298e7c0423b7ac450ee6407af335d813ef788f4f6fc54fa1068e19e72f493299",
+    "start": "2024-03-01",
+    "symbol": "BTCUSDT"
+   },
+   {
+    "end": "2024-03-08",
+    "first_ts": "2024-03-01T00:00:00+00:00",
+    "interval": "1h",
+    "kind": "bars",
+    "last_ts": "2024-03-07T23:00:00+00:00",
+    "ok": true,
+    "rows": 168,
+    "sha256": "9606ab03210e68d54b51b1b8b6b01cad8c157732486fbf8ff75f3c4508f898a0",
+    "start": "2024-03-01",
+    "symbol": "ETHUSDT"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "vector"
+  ],
+  "n_periods": 1460,
+  "n_trades": 96,
+  "ok": true,
+  "ran_at": "2026-11-21T06:39:23Z",
+  "seconds": 2.0,
+  "summary": {
+   "comparison": {
+    "cash_and_carry_frictionless": {
+     "annual_turnover": 1.9665874688470966,
+     "cagr": 0.0771159790486955,
+     "final_equity": 1346014.9229681075,
+     "max_drawdown": -0.0022452752342707605,
+     "sharpe": 9.885886548331857,
+     "total_return": 0.34601492296810843,
+     "volatility": 0.007518076275676874
+    },
+    "cash_and_carry_net": {
+     "annual_turnover": 1.9667146838273553,
+     "cagr": 0.07502068041724352,
+     "final_equity": 1335571.9084613305,
+     "max_drawdown": -0.0023424899282038503,
+     "sharpe": 9.59124076955928,
+     "total_return": 0.3355719084613229,
+     "volatility": 0.007545998434907945
+    },
+    "hold_spot": {
+     "annual_turnover": 0.24965451868311572,
+     "cagr": 0.30541974385793536,
+     "final_equity": 2904027.3862555684,
+     "max_drawdown": -0.7662917863014911,
+     "sharpe": 0.7395986813078895,
+     "total_return": 1.9040273862555703,
+     "volatility": 0.6193552898022443
+    },
+    "same_position_without_funding (price PnL nets out; this is costs + basis drift)": {
+     "annual_turnover": 2.010885147042958,
+     "cagr": -0.00224249791937714,
+     "final_equity": 991060.1360210249,
+     "max_drawdown": -0.008940727254243663,
+     "sharpe": -0.7630666935322226,
+     "total_return": -0.008939863978975948,
+     "volatility": 0.0029364415482063286
+    }
+   },
+   "cost_models": {
+    "binance_futures:BTCUSDT": {
+     "fee_bps": 5.0,
+     "half_spread_bps": 0.5,
+     "has_funding": true,
+     "impact_coeff": 0.015,
+     "max_participation": 0.05,
+     "notes": "Published fact: regular-user USD-M fees of 0.02 % maker / 0.05 % taker (no BNB discount, no VIP tier); taker fills assumed. Funding is the venue's real per-event series. Assumptions: half-spread, slippage, impact and the 5 % participation cap. Margin, leverage brackets and liquidation are NOT simulated; Binance does not accept US persons for derivatives.",
+     "settlement": "continuous (USDT-margined, funding every 8h or 4h)",
+     "slippage_bps": 1.0,
+     "sources": [
+      "https://www.binance.com/en/fee/futureFee",
+      "https://www.binance.com/en/support/faq/360033544231",
+      "https://www.binance.com/en/support/faq/360033525031"
+     ]
+    },
+    "binance_spot:BTCUSDT": {
+     "fee_bps": 10.0,
+     "half_spread_bps": 0.5,
+     "impact_coeff": 0.015,
+     "max_participation": 0.05,
+     "notes": "Taker fills assumed. Spread and impact are stated assumptions; the fee is the published base tier.",
+     "settlement": "T+0",
+     "slippage_bps": 1.0,
+     "sources": [
+      "https://www.binance.com/en/fee/schedule"
+     ]
+    }
+   },
+   "costs": {
+    "borrow": 0.0,
+    "fees": 6949.1765166075475,
+    "financing": 0.0,
+    "funding": -346028.125584963,
+    "spread_slippage_impact": 2222.2501370146365
+   },
+   "engines": [
+    "vector"
+   ],
+   "fidelity": "bars",
+   "funding_facts": {
+    "funding_collected_by_the_short_usd": 346028.125584963,
+    "funding_events_in_window": 4383,
+    "hours_between_events": [
+     8.0
+    ],
+    "share_of_events_with_positive_funding": 0.8802190280629706,
+    "sum_of_funding_rates_paid_by_longs": 0.54595943,
+    "trading_costs_both_venues_usd": 9171.426653622184
+   },
+   "hedge_quality": {
+    "daily_volatility_hedged": 0.000394975610065913,
+    "daily_volatility_spot": 0.03251531756167098,
+    "max_abs_perp_vs_spot_close_gap": 0.0019178085435158643,
+    "volatility_ratio": 0.012147370522116929
+   },
+   "instruments": [
+    "binance_spot:BTCUSDT",
+    "binance_futures:BTCUSDT"
+   ],
+   "market": "crypto_perp",
+   "metrics": {
+    "annual_turnover": 1.9667146838273553,
+    "avg_gross_exposure": 1.0162945961496492,
+    "cagr": 0.07502068041724352,
+    "calmar": 32.02604182583064,
+    "hit_rate": 0.7842465753424658,
+    "kurtosis": 19.710603730561246,
+    "max_drawdown": -0.0023424899282038503,
+    "n_periods": 1460,
+    "psr_vs_zero": 1.0,
+    "sharpe": 9.59124076955928,
+    "sharpe_per_period": 0.5020284866109899,
+    "skew": 3.4971670664417878,
+    "sortino": 32.26529825273225,
+    "total_cost_frac_of_capital": -0.33685669893134085,
+    "total_return": 0.3355719084613229,
+    "unfilled_turnover": 0.0,
+    "volatility": 0.007545998434907945,
+    "years": 4.0
+   },
+   "n_trades": 96,
+   "rule": "long 50% spot / short 50% perpetual, re-set on the first bar of each month, hold-and-drift otherwise",
+   "window": {
+    "end": "2025-01-01",
+    "interval": "1d",
+    "start": "2021-01-01"
+   }
+  }
+ }
+}

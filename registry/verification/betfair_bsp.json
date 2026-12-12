@@ -1,0 +1,213 @@
+{
+ "data": {
+  "adapter": "betfair_bsp",
+  "checked_at": "2026-11-21T06:39:11Z",
+  "checks": [
+   {
+    "end": "2024-11-08",
+    "first_ts": "2024-11-01T00:01:08+00:00",
+    "interval": "native",
+    "kind": "events",
+    "last_ts": "2024-11-07T09:25:22+00:00",
+    "ok": true,
+    "rows": 4766,
+    "sha256": "03adaec5a270ce62f83104c731e1ec554a9328114974975d28e9f9f9594b24be",
+    "start": "2024-11-01",
+    "symbol": "ANZ_Thoroughbreds.WIN"
+   },
+   {
+    "end": "2026-10-04",
+    "first_ts": "2026-10-01T00:51:33+00:00",
+    "interval": "native",
+    "kind": "events",
+    "last_ts": "2026-10-03T14:13:53+00:00",
+    "ok": true,
+    "rows": 2525,
+    "sha256": "4ad050249ece570be0f1bc7d27f5580b60863c3e741c53fe15c05b0bb51101c2",
+    "start": "2026-10-01",
+    "symbol": "ANZ_Greyhounds.WIN"
+   },
+   {
+    "end": "2026-10-08",
+    "first_ts": "2026-10-01T02:51:50+00:00",
+    "interval": "native",
+    "kind": "events",
+    "last_ts": "2026-10-07T11:17:54+00:00",
+    "ok": true,
+    "rows": 2313,
+    "sha256": "45707425d2703507ce8160cdc4ff5d2f975e506157c62ec7a7db793b1c557628",
+    "start": "2026-10-01",
+    "symbol": "ANZ_Harness.PLACE"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "event"
+  ],
+  "n_periods": 30,
+  "n_trades": 16970,
+  "ok": true,
+  "ran_at": "2026-11-21T06:39:16Z",
+  "seconds": 1.8,
+  "summary": {
+   "back_by_band_of_price_at_scheduled_off": {
+    "3_to_10": {
+     "avg_bsp": 6.15,
+     "bets_with_cap_below_starting_stake": 0,
+     "commission_engine": 3086.9,
+     "commission_netted_per_market": 1363.17,
+     "n_bets": 5306,
+     "n_markets": 1702,
+     "risked": 52076.5,
+     "roi_after_commission_engine": -0.07378,
+     "roi_after_commission_netted_per_market": -0.04068,
+     "roi_before_commission": -0.01451,
+     "skipped_no_cash": 0,
+     "win_rate": 0.1824
+    },
+    "over_10": {
+     "avg_bsp": 75.0,
+     "bets_with_cap_below_starting_stake": 1629,
+     "commission_engine": 6510.41,
+     "commission_netted_per_market": 4767.79,
+     "n_bets": 10896,
+     "n_markets": 1725,
+     "risked": 97886.71,
+     "roi_after_commission_engine": -0.11458,
+     "roi_after_commission_netted_per_market": -0.09678,
+     "roi_before_commission": -0.04807,
+     "skipped_no_cash": 0,
+     "win_rate": 0.0383
+    },
+    "under_3": {
+     "avg_bsp": 2.39,
+     "bets_with_cap_below_starting_stake": 0,
+     "commission_engine": 359.67,
+     "commission_netted_per_market": 335.1,
+     "n_bets": 768,
+     "n_markets": 735,
+     "risked": 7672.29,
+     "roi_after_commission_engine": 0.00589,
+     "roi_after_commission_netted_per_market": 0.00909,
+     "roi_before_commission": 0.05277,
+     "skipped_no_cash": 0,
+     "win_rate": 0.4531
+    }
+   },
+   "back_every_runner": {
+    "avg_bsp": 50.19,
+    "bets_with_cap_below_starting_stake": 1629,
+    "commission_engine": 9664.09,
+    "commission_netted_per_market": 3871.58,
+    "n_bets": 16970,
+    "n_markets": 1732,
+    "risked": 152771.93,
+    "roi_after_commission_engine": -0.09551,
+    "roi_after_commission_netted_per_market": -0.0576,
+    "roi_before_commission": -0.03226,
+    "skipped_no_cash": 0,
+    "win_rate": 0.1021
+   },
+   "commission_rates_used": {
+    "0.05": 2688,
+    "0.07": 10122,
+    "0.1": 4185
+   },
+   "costs": {
+    "fees": 0.0,
+    "profit_commission": 9664.094608355479,
+    "spread_slippage_impact": 0.0
+   },
+   "data": [
+    {
+     "fetched_at": "2026-11-21T00:56:52Z",
+     "first_ts": "2024-11-01T00:01:08+00:00",
+     "last_ts": "2024-11-30T23:22:53+00:00",
+     "rows": 16995,
+     "sha256": "fb93c1715731afa9ab846f0bee8de00bbe3ae9822f5bb514e7ab5c130dcb1165",
+     "symbol": "ANZ_Thoroughbreds.WIN"
+    }
+   ],
+   "engines": [
+    "event"
+   ],
+   "exchange_structure": {
+    "back_all_in_proportion_roi_before_commission": -0.00597,
+    "book_sum_median": 1.0039,
+    "book_sum_p05": 0.9634,
+    "book_sum_p95": 1.0546,
+    "dead_heat_markets": 1,
+    "share_of_books_within_10pct_of_1": 0.9937
+   },
+   "fidelity": "settlement",
+   "instruments": [
+    "betfair_bsp:ANZ_Thoroughbreds.WIN"
+   ],
+   "lay_the_favourite": {
+    "avg_bsp": 3.33,
+    "bets_with_cap_below_starting_stake": 0,
+    "commission_engine": 428.4,
+    "commission_netted_per_market": 428.4,
+    "n_bets": 1732,
+    "n_markets": 1732,
+    "note": "risked = liability; ROI is profit / liability",
+    "risked": 17274.01,
+    "roi_after_commission_engine": -0.04564,
+    "roi_after_commission_netted_per_market": -0.04564,
+    "roi_before_commission": -0.02084,
+    "skipped_no_cash": 0,
+    "win_rate": 0.649
+   },
+   "level_stakes_by_bsp_band_not_executable": {
+    "3_to_10": {
+     "n": 5399,
+     "roi_before_commission": -0.0289
+    },
+    "over_10": {
+     "n": 10831,
+     "roi_before_commission": -0.04394
+    },
+    "under_3": {
+     "n": 765,
+     "roi_before_commission": 0.02983
+    }
+   },
+   "market": "betting_exchange",
+   "metrics": {
+    "avg_price": 0.10267802294511089,
+    "bet_win_rate": 0.10212139068945197,
+    "cagr": -0.8532541048646979,
+    "calmar": -5.566607215522975,
+    "final_bankroll": 85408.0039509986,
+    "hit_rate": 0.2,
+    "kurtosis": 8.394822608537467,
+    "max_drawdown": -0.15328081753016876,
+    "n_bets": 16970,
+    "n_periods": 30,
+    "psr_vs_zero": 0.02704614131290467,
+    "roi_on_stakes": -0.09551490342952182,
+    "sharpe": -9.549881273706212,
+    "sharpe_per_period": -0.4998636316554132,
+    "skew": 1.173748608232885,
+    "skipped_no_cash": 0,
+    "skipped_no_edge": 0,
+    "sortino": -15.861274227946382,
+    "total_return": -0.1459199604900142,
+    "total_staked": 152771.9290400779,
+    "volatility": 0.1984343727208391,
+    "years": 0.082
+   },
+   "n_markets": 1734,
+   "n_trades": 16970,
+   "note": "Betfair nets commission per market; the events carry market_id so the engine does the same (the third ROI column recomputes it independently). Banding uses the pre-off quote, fills are at BSP.",
+   "rows": 16995,
+   "window": {
+    "end": "2024-12-01",
+    "start": "2024-11-01"
+   }
+  }
+ }
+}

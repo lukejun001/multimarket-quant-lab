@@ -1,0 +1,2397 @@
+{
+ "topic": "defi",
+ "checked_at": "2026-11-20",
+ "method": "All requests: python-requests with generic User-Agent 'Mozilla/5.0 (compatible; research-probe/1.0)', no credentials. 'verified': true only where a request made from this machine in this session returned real HISTORICAL data; sources that answered live but with current-state data only carry verified=false and live_request_ok=true. Signup/pricing/terms statements are from documentation pages fetched today and are unverified by use (no accounts created).",
+ "reference_constants": {
+  "uniswap_v3_usdc_weth_005_pool": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+  "uniswap_v3_swap_topic0": "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+  "uniswap_v3_nonfungible_position_manager": "0xC36442b4a4522E871399CD717aBDD847Ab11FE88",
+  "uniswap_v2_usdc_weth_pair": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
+  "uniswap_v4_pool_manager_mainnet": "0x000000000004444c5dc75cB358380D2e3dE08A90",
+  "aave_v3_pool_mainnet": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+  "aave_v3_liquidationcall_topic0": "0xe413a321e8681d831f4dbccbca790d2952b56f977908e45be37335533e005286",
+  "selectors": {
+   "slot0()": "0x3850c7bd",
+   "liquidity()": "0x1a686502",
+   "ticks(int24)": "0xf30dba93",
+   "getReserves()": "0x0902f1ac",
+   "getReserveData(address)": "0x35ea6a75",
+   "latestAnswer()": "0x50d25bcd"
+  },
+  "chain_head_seen": {
+   "ethereum_block": 26459514,
+   "solana_slot": 471921093,
+   "base_block": 60133522,
+   "arbitrum_block": 526073742
+  }
+ },
+ "sources": [
+  {
+   "id": "defillama_tvl",
+   "name": "DefiLlama TVL API (api.llama.fi)",
+   "market_types": [
+    "dex_spot",
+    "dex_lp",
+    "lending_rates",
+    "yield",
+    "onchain_perp",
+    "rwa"
+   ],
+   "data_kinds": [
+    "protocol_tvl_history",
+    "chain_tvl_history",
+    "tvl_by_token_and_chain"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://api.llama.fi/protocol/aave-v3 ; GET https://api.llama.fi/v2/historicalChainTvl/Ethereum",
+    "status": 200,
+    "rows": 1714,
+    "first_ts": "2022-03-14T00:00:00Z",
+    "last_ts": "2026-11-20T20:55:47Z",
+    "notes": "protocol/aave-v3: 1714 daily tvl rows (response is 31 MB because it embeds per-chain/per-token breakdowns). historicalChainTvl/Ethereum: 3342 rows 2017-09-27..2026-11-20."
+   },
+   "history_depth": "protocol inception (2017+ for chain TVL)",
+   "granularity": "daily",
+   "rate_limits": "No published number ('Standard'); no rate-limit headers returned; ~1 req/s caused no throttling in this session.",
+   "python_lib": {
+    "name": "defillama-sdk (official, per api-docs.defillama.com/llms.txt) / DeFiLlama 2.3.0 (unofficial, last release 2024-05)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "TVL only; no pool-level reserves. Large payloads - cache to parquet."
+  },
+  {
+   "id": "defillama_yields",
+   "name": "DefiLlama Yields (yields.llama.fi /pools, /chart/{pool})",
+   "market_types": [
+    "lending_rates",
+    "yield",
+    "dex_lp",
+    "stablecoin",
+    "rwa"
+   ],
+   "data_kinds": [
+    "supply_apy_history",
+    "pool_tvl_history",
+    "lp_fee_apy_history",
+    "lst_apy_history",
+    "pendle_pool_apy",
+    "rwa_yield_history",
+    "current_borrow_apy_ltv_snapshot"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://yields.llama.fi/pools (14893 pools, 516 projects, 98 chains) ; GET https://yields.llama.fi/chart/aa70268e-4b52-42bf-a116-608b370f9501 (aave-v3 USDC Ethereum)",
+    "status": 200,
+    "rows": 1384,
+    "first_ts": "2023-02-06T23:01:24Z",
+    "last_ts": "2026-11-20T22:01:12Z",
+    "notes": "Other /chart/{pool} calls, all 200: lido stETH 747c1d2a-c668-4682-b9f9-296708a3dd90 1663 rows from 2022-05-03; compound-v3 USDC 7da72d09-56ca-4ec5-a45f-59114353e487 1503 rows from 2022-10-06; uniswap-v3 USDC-WETH 0.05% 665dc8bc-c79d-4800-97f7-304bf368e547 1672 rows from 2022-03-27; morpho-blue cbBTC 795 rows from 2024-09-13; ethena sUSDe 1009 rows from 2024-02-16; sparklend USDC 1136 rows from 2023-08-11; sky-lending sUSDS 638 rows from 2025-02-21; spark-savings USDS (Arbitrum) 191 rows; ondo-yield-assets USDY 297 rows from 2026-01-28; aerodrome-slipstream cbBTC-LBTC (Base) 490 rows; orca-dex 353 rows; kamino-lend USDC 36 rows. Fields: timestamp,tvlUsd,apy,apyBase,apyReward,il7d,apyBase7d. GET https://yields.llama.fi/lendBorrow returned 200 keyless with 2518 rows (CURRENT snapshot of apyBaseBorrow,totalSupplyUsd,totalBorrowUsd,ltv) although undocumented in the free list."
+   },
+   "history_depth": "typically 2022-2023 onward per pool (adapter listing date), earlier for few",
+   "granularity": "daily (one snapshot ~23:00 UTC; latest point intraday)",
+   "rate_limits": "No published number; no throttling observed at 1 req/1.2 s.",
+   "python_lib": {
+    "name": "defillama-sdk / raw requests",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Free chart gives SUPPLY-side apy and TVL only: historical BORROW apy and utilisation are Pro-only (chartLendBorrow -> 402). Utilisation must come from protocol APIs or on-chain. Daily snapshots miss intraday rate spikes. Pool ids are DefiLlama UUIDs: map via /pools (project slugs e.g. aave-v3, compound-v3, morpho-blue, pendle-v2, sparklend, sky-lending, lido, uniswap-v3)."
+  },
+  {
+   "id": "defillama_pro_only",
+   "name": "DefiLlama Pro-tier endpoints (moved behind paid plan)",
+   "market_types": [
+    "lending_rates",
+    "yield",
+    "onchain_perp",
+    "bridge",
+    "liquidations"
+   ],
+   "data_kinds": [
+    "borrow_apy_history",
+    "perp_funding_snapshot",
+    "lsd_rates",
+    "derivatives_volume",
+    "bridge_volume",
+    "token_unlocks",
+    "raises",
+    "inflows"
+   ],
+   "access": "paid",
+   "verified": false,
+   "verification": {
+    "request": "GET https://yields.llama.fi/chartLendBorrow/aa70268e-4b52-42bf-a116-608b370f9501 ; /poolsBorrow ; /perps ; /lsdRates ; /poolsOld ; https://api.llama.fi/overview/derivatives ; https://bridges.llama.fi/bridges ; https://bridges.llama.fi/bridgevolume/Ethereum ; https://api.llama.fi/emissions ; /raises ; /tokenProtocols/usdt ; /inflows/aave-v3/1700000000",
+    "status": 402,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "Every one returned HTTP 402 'Upgrade to the paid API plan at https://defillama.com/subscription'. https://pro-api.llama.fi/yields/poolsBorrow without key -> 500 {\"error\":\"API Key is wrong\"}. https://api.llama.fi/liquidations -> 404 (no liquidation API at all). Docs (api-docs.defillama.com/llms.txt, fetched) state Pro = $300/mo, key goes in the path: https://pro-api.llama.fi/{KEY}/... Docs list /api/hacks and /rwa/stats as Pro-only, yet https://api.llama.fi/hacks (1371 rows) and https://api.llama.fi/rwa/stats (54 entries, current) both returned 200 keyless today."
+   },
+   "history_depth": "n/a without subscription",
+   "granularity": "n/a",
+   "rate_limits": "n/a",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": "https://defillama.com/subscription",
+    "requires": [
+     "paid subscription ($300/mo per docs)"
+    ],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Historical borrow APY, perp funding/derivatives volume, bridge volumes and LSD rates are the main things lost from the free tier."
+  },
+  {
+   "id": "defillama_coins",
+   "name": "DefiLlama Coins/Prices (coins.llama.fi)",
+   "market_types": [
+    "dex_spot",
+    "stablecoin",
+    "yield"
+   ],
+   "data_kinds": [
+    "token_price_at_timestamp",
+    "price_series",
+    "block_at_timestamp",
+    "first_price"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://coins.llama.fi/chart/ethereum:0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2?start=1609459200&span=100&period=1d",
+    "status": 200,
+    "rows": 100,
+    "first_ts": "2021-01-01T00:26:29Z",
+    "last_ts": "2021-04-10T00:27:13Z",
+    "notes": "Also 200: /prices/historical/1609459200/{WETH},{USDC} -> WETH 732.09, USDC 1.0009; /batchHistorical (3 timestamps, with confidence); /prices/first/{WETH} -> 2018-02-14; /block/ethereum/1609459200 -> height 11565019; /percentage; hourly: /chart/{USDC}?start=1678406400&span=72&period=1h -> 72 rows 2023-03-09T23:57..2023-03-12T22:59, min price 0.876675 (USDC depeg visible). period=1h for 2021-01-01 with span=48 returned only 17 points (sparse older intraday data). stETH/WETH ratio series for June 2022 reproduced the depeg (min 0.9347)."
+   },
+   "history_depth": "token first-seen (WETH from 2018-02)",
+   "granularity": "arbitrary period (1h..1d); intraday sparse before ~2022",
+   "rate_limits": "No published number; no throttling observed.",
+   "python_lib": {
+    "name": "defillama-sdk / raw requests",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Aggregated price (CEX+DEX), not a pool price and no OHLC/volume. Good for USD marking and depeg detection, not for swap execution modelling."
+  },
+  {
+   "id": "defillama_stablecoins",
+   "name": "DefiLlama Stablecoins (stablecoins.llama.fi)",
+   "market_types": [
+    "stablecoin"
+   ],
+   "data_kinds": [
+    "circulating_supply_history",
+    "per_chain_supply",
+    "daily_peg_price_history"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://stablecoins.llama.fi/stablecoinprices ; GET https://stablecoins.llama.fi/stablecoincharts/all?stablecoin=1 ; GET https://stablecoins.llama.fi/stablecoin/2",
+    "status": 200,
+    "rows": 2147,
+    "first_ts": "2020-12 (approx; first array element has date=0 artefact)",
+    "last_ts": "2026-11-20T00:00:00Z",
+    "notes": "stablecoinprices: 2147 daily rows, 244 coins in last row; USDC = 1.0 (2023-03-10), 0.99756 (03-11), 0.961065 (03-12), 0.991923 (03-13). stablecoincharts/all?stablecoin=1 (USDT): 3279 rows 2017-11-29..2026-11-20. /stablecoin/2 (USDC): 2993 rows from 2018-09-11 (24 MB). /stablecoins?includePrices=true: 452 assets."
+   },
+   "history_depth": "2017+ supply; ~2020+ prices",
+   "granularity": "daily",
+   "rate_limits": "No published number.",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Daily close only - the USDC low of ~0.877 on 2023-03-11 is invisible here (0.9976/0.9611 daily); use coins.llama.fi hourly chart or Curve/Uniswap pool data for intraday depeg depth."
+  },
+  {
+   "id": "defillama_dex_fees",
+   "name": "DefiLlama DEX volumes / fees / options / open interest (api.llama.fi/overview, /summary)",
+   "market_types": [
+    "dex_spot",
+    "dex_lp",
+    "lending_rates",
+    "onchain_options",
+    "onchain_perp"
+   ],
+   "data_kinds": [
+    "protocol_daily_volume",
+    "protocol_daily_fees_revenue",
+    "options_volume",
+    "open_interest_snapshot"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://api.llama.fi/summary/dexs/uniswap?dataType=dailyVolume",
+    "status": 200,
+    "rows": 2941,
+    "first_ts": "2018-11-02T00:00:00Z",
+    "last_ts": "2026-11-20T00:00:00Z",
+    "notes": "Also 200: /overview/dexs (1684 protocols, 4660-row total chart); /summary/fees/aave?dataType=dailyFees 2178 rows 2020-12-04..2026-11-20; /overview/fees?dataType=dailyRevenue 2917 protocols, 3162 rows from 2018-03-26; /overview/options 41 protocols, 1834 rows from 2021-11-13; /overview/open-interest 200 (keys totalDataChart, breakdown24h...). /overview/derivatives -> 402 (Pro)."
+   },
+   "history_depth": "2018+",
+   "granularity": "daily, protocol (and chain) level",
+   "rate_limits": "No published number.",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Protocol-level aggregates only - no per-pool volume. Use for market-size context and fee-APR sanity checks, not for backtest fills."
+  },
+  {
+   "id": "geckoterminal",
+   "name": "GeckoTerminal public API v2",
+   "market_types": [
+    "dex_spot",
+    "dex_lp"
+   ],
+   "data_kinds": [
+    "pool_ohlcv",
+    "recent_trades",
+    "pool_metadata_fee_reserve",
+    "multi_chain_incl_solana"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://api.geckoterminal.com/api/v2/networks/eth/pools/0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640/ohlcv/day?limit=1000&aggregate=1 (Accept: application/json;version=20230302)",
+    "status": 200,
+    "rows": 184,
+    "first_ts": "2026-05-21T00:00:00Z",
+    "last_ts": "2026-11-20T00:00:00Z",
+    "notes": "Hard 180-day wall: before_timestamp=1640995200 and before_timestamp=1678665600 -> HTTP 401 'You can only access data from the past 180 days with Public API... upgrade to the Analyst plan'. Inside the window everything works: ohlcv/hour limit=1000 -> 1000 rows 2026-10-10..2026-11-20; ohlcv/minute -> 1000 rows; ohlcv/minute with before_timestamp 175 days back -> 1000 rows on 2026-05-29. /trades -> 300 rows covering only the last ~55 minutes (2026-11-20T22:31..23:26), no pagination. Solana works identically: /networks/solana/pools/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE/ohlcv/day -> 184 rows. Pool attributes include pool_fee_percentage (0.05) and reserve_in_usd."
+   },
+   "history_depth": "180 days (public); full history needs CoinGecko Analyst plan ($129/mo per pricing page)",
+   "granularity": "1m/5m/15m, 1h/4h/12h, 1d; max 1000 candles per call",
+   "rate_limits": "Observed: HTTP 429 on the 6th call inside ~15 s (2.5 s spacing); 8 s spacing ran clean. geckoterminal.com/dex-api page implies ~10 calls/min for non-paid access (older docs said 30/min).",
+   "python_lib": {
+    "name": "raw requests (pycoingecko 3.2.0 covers CoinGecko, not GT public)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "OHLCV is USD-denominated candles derived from swaps; no liquidity/tick data; trades endpoint is a live tail only. 180-day cap makes it unsuitable as the sole backtest source, but it is the only keyless minute-bar source for Solana/Base/BSC pools."
+  },
+  {
+   "id": "dexscreener",
+   "name": "DexScreener API",
+   "market_types": [
+    "dex_spot"
+   ],
+   "data_kinds": [
+    "current_pair_price_liquidity_volume",
+    "pair_discovery"
+   ],
+   "access": "keyless",
+   "verified": false,
+   "verification": {
+    "request": "GET https://api.dexscreener.com/latest/dex/pairs/ethereum/0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640 ; /token-pairs/v1/ethereum/{WETH} ; /latest/dex/search?q=WETH USDC",
+    "status": 200,
+    "rows": 30,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "All three returned 200 with CURRENT data only (priceUsd, volume m5/h1/h6/h24, liquidity, txns, pairCreatedAt). No historical/candle endpoint exists in the public API (docs.dexscreener.com/api/reference). Undocumented chart endpoint https://io.dexscreener.com/dex/chart/amm/v3/uniswap/bars/ethereum/{pool} -> HTTP 400 empty body (not usable)."
+   },
+   "history_depth": "none (snapshot)",
+   "granularity": "snapshot",
+   "rate_limits": "Docs: 60 req/min on profile/boost endpoints; pair/search endpoints historically 300 req/min.",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Useful only for universe discovery (find the deepest pool for a token across chains) and pairCreatedAt.",
+   "live_request_ok": true
+  },
+  {
+   "id": "coingecko_public",
+   "name": "CoinGecko public API (keyless) / Demo key",
+   "market_types": [
+    "dex_spot",
+    "stablecoin",
+    "yield",
+    "nft"
+   ],
+   "data_kinds": [
+    "coin_price_history",
+    "market_cap_volume"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://api.coingecko.com/api/v3/coins/staked-ether/market_chart?vs_currency=eth&days=365",
+    "status": 200,
+    "rows": 366,
+    "first_ts": "2025-11-21T00:00:00Z",
+    "last_ts": "2026-11-20T23:10:50Z",
+    "notes": "days=max -> HTTP 401 error_code 10012 'Public API users are limited to querying historical data within the past 365 days'. /api/v3/onchain/networks/eth/pools/{pool}/ohlcv/day -> 401 'Requests without API key are not allowed for this endpoint' (on-chain DEX endpoints need at least a Demo key)."
+   },
+   "history_depth": "365 days keyless/Demo",
+   "granularity": "daily beyond 90 days, hourly within 90 days",
+   "rate_limits": "Keyless: shared IP-based limit (docs give no number). Demo key: 100 calls/min and 10,000 calls/month per pricing page fetched today.",
+   "python_lib": {
+    "name": "pycoingecko 3.2.0 (MIT, last release 2024-11)",
+    "maintained": true
+   },
+   "signup": {
+    "url": "https://www.coingecko.com/en/api/pricing",
+    "requires": [
+     "email account",
+     "no credit card (per pricing page)"
+    ],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Data-quality flag: the vs_currency=eth series returned 0.9247 for stETH/ETH at 2026-11-20T23:10Z while DefiLlama current prices in the same minute give 1616.08/1617.40 = 0.9992 - do not use CoinGecko cross-rates for peg studies without cross-checking. API terms require 'Powered by CoinGecko' attribution and forbid circumventing rate limits."
+  },
+  {
+   "id": "thegraph",
+   "name": "The Graph (hosted service and decentralised network gateway)",
+   "market_types": [
+    "dex_spot",
+    "dex_lp",
+    "lending_rates",
+    "liquidations"
+   ],
+   "data_kinds": [
+    "uniswap_v2_v3_v4_subgraphs",
+    "pool_day_hour_data",
+    "swaps_mints_burns",
+    "ticks",
+    "aave_compound_subgraphs"
+   ],
+   "access": "free_key",
+   "verified": false,
+   "verification": {
+    "request": "POST https://gateway.thegraph.com/api/subgraphs/id/5zvR82QoaXYFyDEKLZ9t6v9adgnptxYpKpSbxtgVENFV {poolDayDatas...} (Uniswap v3 mainnet) ; POST https://api.thegraph.com/subgraphs/name/uniswap/uniswap-v3",
+    "status": 200,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "Gateway (both gateway.thegraph.com and gateway-arbitrum.network.thegraph.com): HTTP 200 body {\"errors\":[{\"message\":\"auth error: missing authorization header\"}]}. Legacy hosted service api.thegraph.com redirects to error.thegraph.com which does not resolve -> connection error. Conclusion: NO Uniswap subgraph is queryable without an API key today."
+   },
+   "history_depth": "full (subgraph start block) once keyed",
+   "granularity": "event-level + hourly/daily aggregates; time-travel queries by block",
+   "rate_limits": "Free plan: 100,000 queries/month (docs fetched today); paid beyond via card.",
+   "python_lib": {
+    "name": "gql 4.4.0 (MIT) or raw requests; subgrounds 1.9.1 (last release 2024-06, stale)",
+    "maintained": true
+   },
+   "signup": {
+    "url": "https://thegraph.com/studio/",
+    "requires": [
+     "Subgraph Studio login - historically a wallet signature; docs fetched today only describe 'connect a wallet' on the billing page",
+     "API key created in Studio",
+     "credit card only for usage above the free 100k"
+    ],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "If Studio login still requires a wallet signature it conflicts with this project's no-wallet rule - needs a human decision. Subgraph USD fields (amountUSD, tvlUSD) are derived and occasionally wrong; prefer raw amounts and sqrtPrice."
+  },
+  {
+   "id": "uniswap_official_apis",
+   "name": "Uniswap Labs official APIs (interface gateway GraphQL / Trading API)",
+   "market_types": [
+    "dex_spot",
+    "dex_lp"
+   ],
+   "data_kinds": [
+    "pool_stats",
+    "quotes"
+   ],
+   "access": "blocked",
+   "verified": false,
+   "verification": {
+    "request": "POST https://interface.gateway.uniswap.org/v1/graphql {v3Pool(chain: ETHEREUM, address: ...)} ; GET https://interface.gateway.uniswap.org/v2/uniswap.explore.v1.ExploreStatsService/ExploreStats ; POST https://trade-api.gateway.uniswap.org/v1/quote",
+    "status": 409,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "Interface gateway: HTTP 409 {\"errorCode\":\"ACCESS_DENIED\"} on both GraphQL and Explore REST (it only serves requests carrying the app's Origin; we did not spoof it). Trading API without key: HTTP 400 RequestValidationError ('swapper' is required) - it is a quoting/tx-building API needing an x-api-key issued by Uniswap Labs, and it has no history."
+   },
+   "history_depth": "n/a",
+   "granularity": "n/a",
+   "rate_limits": "n/a",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": "https://developers.uniswap.org/",
+    "requires": [
+     "API key request to Uniswap Labs for Trading API"
+    ],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "No official Uniswap historical data API exists; Uniswap docs point to subgraphs (The Graph, key required). On-chain logs are the reliable route."
+  },
+  {
+   "id": "goldsky_public",
+   "name": "Goldsky public subgraph endpoints",
+   "market_types": [
+    "dex_spot",
+    "dex_lp"
+   ],
+   "data_kinds": [
+    "subgraph_graphql"
+   ],
+   "access": "blocked",
+   "verified": false,
+   "verification": {
+    "request": "POST https://api.goldsky.com/api/public/project_cl8ylkiw00krx0hvza0qw17vn/subgraphs/uniswap-v3-base/1.0.0/gn {_meta{block{number}}}",
+    "status": 404,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "The example endpoint printed in Goldsky's own docs (docs.goldsky.com/subgraphs/graphql-endpoints) returned 404 'Subgraph not found'. A few sibling names in the same community project also 404, then the project started answering 429 'Rate limited - this is a preview endpoint'. Public endpoints are per-project URLs chosen by each protocol; none for Uniswap/Pancake/Aerodrome was found working."
+   },
+   "history_depth": "depends on subgraph",
+   "granularity": "event-level",
+   "rate_limits": "Public endpoints are rate limited (unspecified); 429 seen after ~8 calls.",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": "https://app.goldsky.com/",
+    "requires": [
+     "account (to deploy your own subgraph)"
+    ],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Only usable if a protocol publishes its own project URL (must be discovered per protocol docs). Not a dependable keyless source."
+  },
+  {
+   "id": "envio_hypersync",
+   "name": "Envio HyperSync / HyperRPC",
+   "market_types": [
+    "dex_spot",
+    "dex_lp",
+    "lending_rates",
+    "liquidations",
+    "gas"
+   ],
+   "data_kinds": [
+    "bulk_logs",
+    "blocks",
+    "transactions",
+    "traces"
+   ],
+   "access": "free_key",
+   "verified": false,
+   "verification": {
+    "request": "POST https://eth.hypersync.xyz/query {from_block:17000000,to_block:17000050,logs:[{address:[pool],topics:[[Swap]]}],field_selection:{...}} ; POST https://eth.rpc.hypersync.xyz eth_getLogs",
+    "status": 401,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "Both returned 401 {\"error\":\"Your token is malformed. API Tokens can be created at https://app.envio.dev/api-tokens\"}. Only GET https://eth.hypersync.xyz/height is keyless (200, height 26459530)."
+   },
+   "history_depth": "full chain history (70+ EVM chains) once keyed",
+   "granularity": "block/log level",
+   "rate_limits": "token-based; limits not verified",
+   "python_lib": {
+    "name": "hypersync 1.3.0 (PyPI, uploaded 2026-10-30; repo enviodev/hypersync-client-python MPL-2.0, pushed 2026-10-30)",
+    "maintained": true
+   },
+   "signup": {
+    "url": "https://app.envio.dev/api-tokens",
+    "requires": [
+     "Envio account (login method not verified)",
+     "API token"
+    ],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Was keyless historically; token now mandatory. Fastest bulk-log option if a free token is acceptable."
+  },
+  {
+   "id": "sqd_portal",
+   "name": "SQD (Subsquid) Portal public stream API",
+   "market_types": [
+    "dex_spot",
+    "dex_lp",
+    "lending_rates",
+    "liquidations",
+    "gas"
+   ],
+   "data_kinds": [
+    "bulk_logs_filtered",
+    "block_headers_with_base_fee",
+    "transactions",
+    "traces",
+    "state_diffs"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "POST https://portal.sqd.dev/datasets/ethereum-mainnet/stream  body {\"type\":\"evm\",\"fromBlock\":17000000,\"toBlock\":17000200,\"fields\":{\"block\":{\"number\":true,\"timestamp\":true,\"baseFeePerGas\":true},\"log\":{\"address\":true,\"topics\":true,\"data\":true,\"transactionHash\":true,\"logIndex\":true}},\"logs\":[{\"address\":[\"0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640\"],\"topic0\":[\"0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67\"]}]}",
+    "status": 200,
+    "rows": 144,
+    "first_ts": "2023-04-07T23:58:11Z (block 17000000)",
+    "last_ts": "2023-04-08T00:39:11Z (block 17000200)",
+    "notes": "Returned JSON-lines: 97 blocks containing 144 Uniswap v3 Swap logs plus header baseFeePerGas. IMPORTANT: the first 3 attempts (one earlier, two in the retry loop, 20 s apart) returned HTTP 529 {\"error\":{\"type\":\"rate_limit_error\",\"code\":\"overloaded\"}} with retry-after: 10; the 4th succeeded. GET /datasets/ethereum-mainnet/metadata -> start_block 0, real_time true; /finalized-head -> 26459448. Legacy gateway https://v2.archive.subsquid.io/network/ethereum-mainnet/17000000/worker -> 403 CREDENTIALS_INVALID (docs.sqd.dev/v2-keys: key required since 2026-05-19)."
+   },
+   "history_depth": "genesis (start_block 0); many EVM chains + Solana datasets",
+   "granularity": "block/log level, server-side filtered",
+   "rate_limits": "Unpublished for keyless; overload 529s observed - needs retry/backoff.",
+   "python_lib": {
+    "name": "raw requests (official SDK is TypeScript; PyPI 'sqd' is an unrelated package)",
+    "maintained": true
+   },
+   "signup": {
+    "url": "https://portal.sqd.dev/app",
+    "requires": [
+     "account for an API key (optional for public portal, mandatory for v2 archive gateway)"
+    ],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Best keyless bulk-log source found, but reliability is uneven (3 of 4 calls overloaded). Responses stream in chunks: a single call may stop before toBlock, so loop from last returned block + 1."
+  },
+  {
+   "id": "dune",
+   "name": "Dune API",
+   "market_types": [
+    "dex_spot",
+    "dex_lp",
+    "lending_rates",
+    "liquidations",
+    "gas",
+    "mev",
+    "stablecoin"
+   ],
+   "data_kinds": [
+    "sql_over_decoded_tables",
+    "dex.trades",
+    "dex.sandwiches",
+    "lending tables",
+    "gas tables"
+   ],
+   "access": "paid",
+   "verified": false,
+   "verification": {
+    "request": "GET https://api.dune.com/api/v1/query/1215383/results?limit=5 (no key)",
+    "status": 401,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "HTTP 401 {\"error\":\"invalid API Key\"}. Docs fetched today (docs.dune.com/api-reference/overview/rate-limits and /billing): 'Free access is view-only; API usage requires an active trial or a paid plan'; free plan export and write rates 'Not available'. Plus plan 70 rpm low / 200 rpm high. dune.com/pricing mentions a 7-day trial with a card hold."
+   },
+   "history_depth": "full chain history",
+   "granularity": "row-level SQL",
+   "rate_limits": "Free: no API. Plus: 70/200 rpm.",
+   "python_lib": {
+    "name": "dune-client 1.13.0 (Apache-2.0, uploaded 2026-11-09); dune-spice 0.2.7 (2025-07)",
+    "maintained": true
+   },
+   "signup": {
+    "url": "https://dune.com/pricing",
+    "requires": [
+     "email account",
+     "credit card for trial/paid plan to get any API access"
+    ],
+    "automation_forbidden_in_terms": "yes"
+   },
+   "caveats": "The well-known Dune free API tier is gone per current docs. Terms (dune.com/terms) forbid bots/scrapers/automated access and multiple accounts to circumvent plans."
+  },
+  {
+   "id": "flipside",
+   "name": "Flipside API/SDK",
+   "market_types": [
+    "dex_spot",
+    "lending_rates"
+   ],
+   "data_kinds": [
+    "sql_over_curated_tables"
+   ],
+   "access": "blocked",
+   "verified": false,
+   "verification": {
+    "request": "POST https://api-v2.flipsidecrypto.xyz/json-rpc createQueryRun (no key)",
+    "status": null,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "TLS handshake failed: SSLError TLSV1_UNRECOGNIZED_NAME (host resolves to 52.223.13.41 but no longer serves that name). Flipside's own notice (docs.flipsidecrypto.xyz, 2025-06-20) says Studio, Dashboards, API and SDK were sunset on 2025-07-01; data remains only via Snowflake shares. PyPI 'flipside' 2.1.0 last uploaded 2025-01-26."
+   },
+   "history_depth": "n/a",
+   "granularity": "n/a",
+   "rate_limits": "n/a",
+   "python_lib": {
+    "name": "flipside 2.1.0",
+    "maintained": false
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Dead for our purposes."
+  },
+  {
+   "id": "bitquery",
+   "name": "Bitquery GraphQL (v1 and v2/streaming)",
+   "market_types": [
+    "dex_spot",
+    "dex_lp",
+    "onchain_perp"
+   ],
+   "data_kinds": [
+    "dex_trades",
+    "ohlc",
+    "transfers",
+    "solana_dex_trades"
+   ],
+   "access": "free_key",
+   "verified": false,
+   "verification": {
+    "request": "POST https://graphql.bitquery.io {ethereum{blocks...}} ; POST https://streaming.bitquery.io/graphql {EVM(dataset: archive){Blocks...}}",
+    "status": 401,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "Both 401 'Unauthorized. You have to use an Authorization token'. Pricing page fetched today: no permanent free tier, a 7-day trial with 1,000 points (~200 calls), real-time data only (no archive), no card; paid from $29-49/mo (page inconsistent)."
+   },
+   "history_depth": "archive only on paid plans",
+   "granularity": "trade-level",
+   "rate_limits": "Trial: unspecified; Personal: 30 req/min.",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": "https://bitquery.io/pricing",
+    "requires": [
+     "email account",
+     "no card for 7-day trial"
+    ],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Trial excludes historical archive, so it gives nothing for backtests."
+  },
+  {
+   "id": "etherscan_api_v2",
+   "name": "Etherscan API V2 (unified multichain key)",
+   "market_types": [
+    "gas",
+    "dex_spot",
+    "lending_rates",
+    "liquidations"
+   ],
+   "data_kinds": [
+    "event_logs",
+    "tx_receipts",
+    "gas_oracle",
+    "contract_abi",
+    "daily_gas_stats(PRO)"
+   ],
+   "access": "free_key",
+   "verified": false,
+   "verification": {
+    "request": "GET https://api.etherscan.io/v2/api?chainid=1&module=logs&action=getLogs&fromBlock=17000000&toBlock=17000020&address=0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640&topic0=0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67 (no apikey)",
+    "status": 200,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "Without key: logs -> {\"status\":\"0\",\"message\":\"NOTOK\",\"result\":\"Missing/Invalid API Key\"}; stats/dailyavggasprice -> same. Only gastracker/gasoracle works keyless: 'OK-Missing/Invalid API Key, rate limit of 1/5sec applied' (current gas only: SafeGasPrice 0.149 gwei). chainid=8453 keyless -> 'Free API access is not supported for this chain'. V1 https://api.etherscan.io/api -> 'You are using a deprecated V1 endpoint, switch to Etherscan API V2'."
+   },
+   "history_depth": "full (logs: max 1000 records/call, paginate by block range)",
+   "granularity": "event-level",
+   "rate_limits": "Free key: 3 calls/s, 100,000 calls/day, selected chains only (docs fetched today). Keyless: 1 call/5 s, gas oracle only.",
+   "python_lib": {
+    "name": "raw requests (etherscan-python 2.1.0 is V1-era, last release 2021 - do not use)",
+    "maintained": false
+   },
+   "signup": {
+    "url": "https://etherscan.io/register",
+    "requires": [
+     "email + username/password account (email verification, captcha)",
+     "no card"
+    ],
+    "automation_forbidden_in_terms": "yes"
+   },
+   "caveats": "One V2 key covers ~46 chains on the free tier (Ethereum, Arbitrum, Polygon, Linea, Unichain, Sonic, HyperEVM...) but Base, OP Mainnet, BNB Chain, Avalanche and Gnosis are paid-only (docs.etherscan.io/supported-chains). Daily gas statistics endpoints are API-PRO. etherscan.io/terms bans robots/scrapers/automated means and any 'AI, machine learning, automated data collection, or dataset creation' use of Etherscan data without written permission - read the API terms before building a pipeline on it."
+  },
+  {
+   "id": "etherscan_chart_csv",
+   "name": "Etherscan website chart CSV export",
+   "market_types": [
+    "gas"
+   ],
+   "data_kinds": [
+    "daily_avg_gas_price",
+    "daily_gas_used",
+    "avg_tx_fee_usd",
+    "block_time"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://etherscan.io/chart/gasprice?output=csv (also /chart/gasused, /chart/avg-txfee-usd, /chart/blocktime)",
+    "status": 200,
+    "rows": 4131,
+    "first_ts": "2015-07-30",
+    "last_ts": "2026-11-19",
+    "notes": "Each CSV: 4131 daily rows (Date(UTC),UnixTimeStamp,Value). Last gasprice row 863462891 wei (0.86 gwei) for 2026-11-19. Saved to scratch downloads only."
+   },
+   "history_depth": "2015-07-30 onward",
+   "granularity": "daily",
+   "rate_limits": "website endpoint - no API contract",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "TERMS RISK: this is the website, not the API. etherscan.io/terms forbids automated collection and dataset creation without written permission. Treat as a one-off cross-check, not a pipeline input; AWS public parquet / RPC headers give the same information without the restriction."
+  },
+  {
+   "id": "blockscout",
+   "name": "Blockscout (eth.blockscout.com) Etherscan-compatible API + stats service",
+   "market_types": [
+    "gas",
+    "dex_spot",
+    "lending_rates",
+    "liquidations"
+   ],
+   "data_kinds": [
+    "event_logs",
+    "daily_average_gas_price",
+    "tx_receipts",
+    "network_stats"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://eth.blockscout.com/api?module=logs&action=getLogs&fromBlock=17000000&toBlock=17000020&address=0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640&topic0=0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+    "status": 200,
+    "rows": 12,
+    "first_ts": "2023-04-07T23:58:23Z (block 17000001)",
+    "last_ts": "2023-04-08T00:01:47Z (block 17000018)",
+    "notes": "12 Swap logs, identical to the RPC result. Gas history: GET https://eth.blockscout.com/stats-service/api/v1/lines/averageGasPrice?from=2021-01-01&to=2021-03-01&resolution=DAY -> 200, 60 daily rows (2021-01-01 = 66.55 gwei, 2021-03-01 = 118.53 gwei). Old host stats.eth.blockscout.com no longer resolves. /api/v2/stats -> current gas_prices slow/average/fast."
+   },
+   "history_depth": "full chain",
+   "granularity": "event-level; daily for stats lines",
+   "rate_limits": "Response header x-ratelimit-limit: 10 (keyless); free API key raises it.",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": "https://eth.blockscout.com/account/api-key",
+    "requires": [
+     "optional account for higher limits"
+    ],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Blockscout instances exist for Base, Optimism, Arbitrum, Gnosis etc. (hostnames differ; stats path /stats-service/api/v1/lines/...). getLogs page size 1000."
+  },
+  {
+   "id": "routescan",
+   "name": "Routescan Etherscan-compatible API",
+   "market_types": [
+    "dex_spot",
+    "gas"
+   ],
+   "data_kinds": [
+    "event_logs"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=logs&action=getLogs&fromBlock=17000000&toBlock=17000020&address=0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640&topic0=0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67",
+    "status": 200,
+    "rows": 12,
+    "first_ts": "block 17000001",
+    "last_ts": "block 17000018",
+    "notes": "status '1' message OK, 12 logs. Same URL pattern with a different chain id serves other EVM chains."
+   },
+   "history_depth": "full chain",
+   "granularity": "event-level",
+   "rate_limits": "Keyless tier documented by Routescan as 2 req/s, 10k/day (not verified here).",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Good keyless fallback for chains where Etherscan free tier is closed (Avalanche, OP, Base)."
+  },
+  {
+   "id": "rpc_tenderly_public",
+   "name": "Tenderly public gateway (mainnet.gateway.tenderly.co and per-chain hosts)",
+   "market_types": [
+    "dex_spot",
+    "dex_lp",
+    "lending_rates",
+    "liquidations",
+    "gas",
+    "yield"
+   ],
+   "data_kinds": [
+    "archive_eth_call",
+    "eth_getLogs",
+    "eth_feeHistory",
+    "block_headers",
+    "tx_receipts"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "POST https://mainnet.gateway.tenderly.co  eth_getLogs [{\"address\":\"0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640\",\"fromBlock\":\"0x1036640\",\"toBlock\":\"0x1036654\"}] ; eth_call [{\"to\":\"0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640\",\"data\":\"0x3850c7bd\"},\"0xc65d40\"] (slot0 at block 13,000,000) ; eth_getBalance [WETH, 0x989680] ; eth_feeHistory [0x400, 0xf42400, [10,50,90]]",
+    "status": 200,
+    "rows": 12,
+    "first_ts": "block 17000001 (2023-04-07)",
+    "last_ts": "block 17000018 (2023-04-08)",
+    "notes": "REAL FREE ARCHIVE. getLogs 20-block range: 12 Swap logs (topic0 0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67, 5 data words). slot0 at block 13,000,000 (2021-08-10): sqrtPriceX96 1406950302994979368101785721768643, tick 195701 -> ETH/USDC 3171.04. WETH balance at block 10,000,000: 2,381,494 ETH. Header 13,000,000: baseFee 46.24 gwei. eth_feeHistory 1024 blocks ending 16,000,000 with reward percentiles. getLogs over 10,000 blocks with topic filter: 6372 logs in 0.8 s; 50,000 blocks -> error 'Query returned more than 20000 results' (cap is result count, not range). Also verified: liquidity() at block 13,000,000 = 11208925369616391647; ticks(195700) call OK; Uniswap v2 getReserves at block 11,000,000 -> 254.9M USDC / 721,660 WETH (353.21); Chainlink ETH/USD latestAnswer at block 13,000,000 = 3184.23; Aave v3 Pool.getReserveData(USDC) at block 17,000,000 -> liquidityRate 1.6388 %, variableBorrowRate 2.8448 %, indices in ray; Aave v3 LiquidationCall logs blocks 19,000,000-19,010,000 -> 3 events; Uniswap v4 PoolManager (0x000000000004444c5dc75cB358380D2e3dE08A90) logs blocks 22,000,000-22,000,050 -> 63 logs. Other chains: https://base.gateway.tenderly.co and https://arbitrum.gateway.tenderly.co both served archive getBalance + feeHistory at old blocks."
+   },
+   "history_depth": "genesis (full archive state)",
+   "granularity": "block-level",
+   "rate_limits": "'public endpoint limits' (docs.tenderly.co, number not published); ~40 calls at 0.25-0.5 s spacing ran without throttling.",
+   "python_lib": {
+    "name": "web3 8.0.0 (MIT, uploaded 2026-08-31) or raw JSON-RPC via requests/httpx",
+    "maintained": true
+   },
+   "signup": {
+    "url": "https://dashboard.tenderly.co/register",
+    "requires": [
+     "optional account for keyed node access"
+    ],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Best keyless archive endpoint found. Unpublished limits: treat as best-effort, cache everything, keep a second provider configured."
+  },
+  {
+   "id": "rpc_mevblocker",
+   "name": "MEV Blocker RPC (rpc.mevblocker.io)",
+   "market_types": [
+    "dex_spot",
+    "dex_lp",
+    "lending_rates",
+    "gas"
+   ],
+   "data_kinds": [
+    "archive_eth_call",
+    "eth_getLogs",
+    "eth_feeHistory"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "POST https://rpc.mevblocker.io  eth_getLogs [{\"address\":\"0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640\",\"fromBlock\":\"0x1036640\",\"toBlock\":\"0x1036654\"}] ; eth_call [{\"to\":\"0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640\",\"data\":\"0x3850c7bd\"},\"0xc65d40\"] (slot0 at block 13,000,000) ; eth_getBalance [WETH, 0x989680] ; eth_feeHistory [0x400, 0xf42400, [10,50,90]]",
+    "status": 200,
+    "rows": 12,
+    "first_ts": "block 17000001",
+    "last_ts": "block 17000018",
+    "notes": "Archive confirmed (identical slot0/tick 195701, balance, header, feeHistory results to Tenderly). getLogs 10,000 blocks -> 6372 logs in 1.9 s; 50,000 -> 'range 50000 exceeds limit of 10000'."
+   },
+   "history_depth": "genesis",
+   "granularity": "block-level",
+   "rate_limits": "getLogs max 10,000-block range; request rate unpublished.",
+   "python_lib": {
+    "name": "web3 8.0.0 / raw JSON-RPC",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Ethereum mainnet only. It is a transaction-protection RPC that happens to proxy reads; do not hammer it."
+  },
+  {
+   "id": "rpc_drpc_public",
+   "name": "dRPC public endpoints (eth.drpc.org, base.drpc.org, polygon.drpc.org ...)",
+   "market_types": [
+    "dex_spot",
+    "dex_lp",
+    "lending_rates",
+    "gas"
+   ],
+   "data_kinds": [
+    "archive_eth_call",
+    "eth_getLogs_small_ranges",
+    "eth_feeHistory"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "POST https://eth.drpc.org  eth_getLogs [{\"address\":\"0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640\",\"fromBlock\":\"0x1036640\",\"toBlock\":\"0x1036654\"}] ; eth_call [{\"to\":\"0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640\",\"data\":\"0x3850c7bd\"},\"0xc65d40\"] (slot0 at block 13,000,000) ; eth_getBalance [WETH, 0x989680] ; eth_feeHistory [0x400, 0xf42400, [10,50,90]]",
+    "status": 200,
+    "rows": 12,
+    "first_ts": "block 17000001",
+    "last_ts": "block 17000018",
+    "notes": "Archive confirmed on Ethereum (tick 195701 at block 13,000,000). getLogs 2000-block range -> HTTP 400 'ranges over 100 blocks are not supported on free plan'. base.drpc.org and polygon.drpc.org: archive getBalance + feeHistory OK at old blocks. arbitrum.drpc.org: old state NOT available ('Unknown state'). bsc.drpc.org: 429 'You reached Public endpoint rate limit'."
+   },
+   "history_depth": "genesis on ETH/Base/Polygon; not Arbitrum",
+   "granularity": "block-level",
+   "rate_limits": "getLogs <= 100 blocks; public rate limit hit quickly on BSC.",
+   "python_lib": {
+    "name": "web3 8.0.0 / raw JSON-RPC",
+    "maintained": true
+   },
+   "signup": {
+    "url": "https://drpc.org/",
+    "requires": [
+     "optional free account/key for higher limits"
+    ],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Fine for point-in-time eth_call; too narrow for log backfills."
+  },
+  {
+   "id": "rpc_other_public",
+   "name": "Other public RPCs tested (nodies, blastapi, optimism, base, bsc, arbitrum, publicnode, flashbots, llamarpc, ankr, cloudflare, 1rpc, merkle, blockpi, alchemy demo, onfinality, polygon-rpc)",
+   "market_types": [
+    "dex_spot",
+    "gas"
+   ],
+   "data_kinds": [
+    "mixed"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "Same payload set as above against each endpoint",
+    "status": 200,
+    "rows": 12,
+    "first_ts": "block 17000001",
+    "last_ts": "block 17000018",
+    "notes": "WORKING ARCHIVE: https://ethereum-public.nodies.app (archive OK, getLogs max 50 blocks); https://eth-mainnet.public.blastapi.io (archive OK, getLogs max 10 blocks); https://mainnet.optimism.io (archive getBalance at block 110,000,000 OK, feeHistory OK); https://mainnet.base.org (archive OK at block 5,000,000; first attempt failed on local DNS, retry fine). NON-ARCHIVE: https://ethereum-rpc.publicnode.com -> 403 'Archive requests require a personal token' for old getLogs/eth_call/feeHistory, and old header -> 'pruned history unavailable: requested 13000000, earliest available 15500000' (EIP-4444 history expiry: pre-Merge blocks gone); https://rpc.flashbots.net -> eth_call 'rpc method is not whitelisted', state only for last ~10k blocks, logs inconsistent; https://arb1.arbitrum.io/rpc -> headers OK, 'historical state ... is not available'; https://bsc-dataseed.binance.org -> headers + feeHistory OK, state 'missing trie node'. FAILED: https://eth.llamarpc.com HTTP 525; https://rpc.ankr.com/eth 'Unauthorized: You must authenticate your request with an API key'; https://cloudflare-eth.com -32046 'Cannot fulfill request' / Internal error (getLogs max 800 range, feeHistory max 10); https://1rpc.io/eth 403 forbidden; https://eth.merkle.io 429; https://ethereum.blockpi.network/v1/rpc/public 503 'Apikey not found'; https://eth-mainnet.g.alchemy.com/v2/demo 429; https://eth.api.onfinality.io/public 429; https://polygon-rpc.com 401 'API key disabled, reason: tenant disabled'; https://ethereum.rpc.subquery.network/public connection error."
+   },
+   "history_depth": "varies",
+   "granularity": "block-level",
+   "rate_limits": "varies; see notes",
+   "python_lib": {
+    "name": "web3 8.0.0 / raw JSON-RPC",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Several endpoints named in the brief (llamarpc, Ankr, Cloudflare) are no longer usable keyless. EIP-4444 pruning means even block headers/receipts before block 15,500,000 are missing on pruned public nodes - only true archive providers serve pre-Merge data."
+  },
+  {
+   "id": "aws_public_blockchain",
+   "name": "AWS Open Data: aws-public-blockchain S3 bucket (ETH + SonarX Arbitrum/Base parquet)",
+   "market_types": [
+    "gas",
+    "dex_spot",
+    "dex_lp",
+    "lending_rates",
+    "liquidations"
+   ],
+   "data_kinds": [
+    "blocks_with_base_fee",
+    "logs",
+    "transactions",
+    "traces",
+    "token_transfers",
+    "contracts",
+    "receipts(arbitrum/base)"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://aws-public-blockchain.s3.us-east-2.amazonaws.com/v1.0/eth/blocks/date=2023-04-08/part-00000-dd22a9d6-2fde-4240-9b72-dc80ec020116-c000.snappy.parquet",
+    "status": 200,
+    "rows": 7062,
+    "first_ts": "2023-04-08T00:00:11Z (block 17000010)",
+    "last_ts": "2023-04-08T23:59:59Z (block 17007071)",
+    "notes": "Anonymous HTTPS (no AWS account). 6.1 MB parquet read with pyarrow: 7062 blocks with number,timestamp,base_fee_per_gas,gas_used,gas_limit (base fee 23.2 gwei at block 17000010). Listing ?list-type=2&prefix=v1.0/eth/ shows blocks, contracts, logs, token_transfers, traces, transactions partitioned by date=YYYY-MM-DD. Still updated daily: blocks/date=2026-11-18 exists (LastModified 2026-11-19T03:45Z). logs/date=2023-04-08 is a single 239.6 MB parquet (listed, NOT downloaded - over the 50 MB scratch cap). v1.1/sonarx/ lists arbitrum (blocks from 2021-05-28) and base (from 2023-06-15) with approvals, blocks, logs, receipts, traces, transactions, transfers; v1.1 also has bnb, hyperliquid, lighter, ton, stellar, cronos prefixes (not inspected)."
+   },
+   "history_depth": "ETH from genesis; Arbitrum from 2021-05; Base from 2023-06",
+   "granularity": "block/log level, one parquet partition per day",
+   "rate_limits": "S3 public bucket; no API limit (bandwidth only)",
+   "python_lib": {
+    "name": "pyarrow (installed) + requests; duckdb 2.0.1 can also read https parquet with predicate pushdown",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Logs are unfiltered whole-chain daily files (~240 MB/day in 2023, larger now): a multi-year pool backfill means hundreds of GB of transfer unless HTTP range requests + parquet row-group statistics are used. Ideal for gas/base-fee history (blocks ~6 MB/day)."
+  },
+  {
+   "id": "aave_graphql",
+   "name": "Aave official GraphQL API (api.v3.aave.com/graphql)",
+   "market_types": [
+    "lending_rates"
+   ],
+   "data_kinds": [
+    "supply_apy_history",
+    "borrow_apy_history",
+    "current_reserve_state_utilisation",
+    "markets"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "POST https://api.v3.aave.com/graphql {supplyAPYHistory(request:{chainId:1, market:\"0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2\", underlyingToken:\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\", window: LAST_YEAR}){date avgRate{value}}}",
+    "status": 200,
+    "rows": 365,
+    "first_ts": "2025-11-21T00:00:00Z",
+    "last_ts": "2026-11-20T00:00:00Z",
+    "notes": "supplyAPYHistory and borrowAPYHistory each returned 365 daily rows (USDC supply 2.49 % -> 6.03 %, borrow 3.34 % -> 7.05 %). Introspection: TimeWindow enum = LAST_DAY, LAST_WEEK, LAST_MONTH, LAST_SIX_MONTHS, LAST_YEAR (no deeper history). markets(request:{chainIds:[1]}) returns current supply/borrow APY and utilizationRate per reserve. Legacy https://aave-api-v2.aave.com/data/rates-history now redirects to an Apollo sandbox page (dead)."
+   },
+   "history_depth": "1 year maximum",
+   "granularity": "daily average (finer for shorter windows)",
+   "rate_limits": "unpublished; no throttling at 1 req/s",
+   "python_lib": {
+    "name": "gql 4.4.0 or raw requests",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "No utilisation history and nothing older than 1 year. For deep history use on-chain indices via archive RPC (verified) or ReserveDataUpdated logs."
+  },
+  {
+   "id": "aave_onchain_archive",
+   "name": "Aave v3 on-chain state and events via archive RPC",
+   "market_types": [
+    "lending_rates",
+    "liquidations"
+   ],
+   "data_kinds": [
+    "liquidity_index",
+    "variable_borrow_index",
+    "current_rates_at_block",
+    "LiquidationCall_events",
+    "ReserveDataUpdated_events"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "POST https://mainnet.gateway.tenderly.co eth_call [{\"to\":\"0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2\",\"data\":\"0x35ea6a75000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48\"},\"0x1036640\"] ; eth_getLogs [{address: Pool, topics:[\"0xe413a321e8681d831f4dbccbca790d2952b56f977908e45be37335533e005286\"], fromBlock: 19000000, toBlock: 19010000}]",
+    "status": 200,
+    "rows": 3,
+    "first_ts": "block 19003225 (2024-01-14)",
+    "last_ts": "block 19007944 (2024-01-14)",
+    "notes": "getReserveData(USDC) at block 17,000,000: liquidityIndex 1.003308283725523343012877307e27, currentLiquidityRate 1.6388 %, variableBorrowIndex 1.005558288856790463343645981e27, currentVariableBorrowRate 2.8448 %. LiquidationCall filter over 10,000 blocks: 3 events (4 topics each). Unfiltered Pool logs blocks 19,000,000-19,000,300: 74 logs, most frequent topic0 0x804c9b84... (ReserveDataUpdated, 32)."
+   },
+   "history_depth": "Aave v3 mainnet deployment (2023-01) onward; v2 from 2020-12 with its own pool address",
+   "granularity": "per block / per event",
+   "rate_limits": "see rpc_tenderly_public",
+   "python_lib": {
+    "name": "web3 8.0.0 + eth-abi 6.0.0, or web3-ethereum-defi 1.2 (has Aave v3 rate helpers)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Exact accrual = index ratio between two blocks. Utilisation is not stored directly: derive from aToken totalSupply and debt token totalSupply at the block (2 more eth_calls) or from ReserveDataUpdated rates via the rate model."
+  },
+  {
+   "id": "compound",
+   "name": "Compound APIs",
+   "market_types": [
+    "lending_rates"
+   ],
+   "data_kinds": [
+    "supply_borrow_rates"
+   ],
+   "access": "blocked",
+   "verified": false,
+   "verification": {
+    "request": "GET https://v3-api.compound.finance/market/mainnet/0xc3d688B66703497DAA19211EEdff47f25384cdc3/historical/summary ; GET https://api.compound.finance/api/v2/ctoken",
+    "status": null,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "Both hostnames fail DNS (confirmed NXDOMAIN-style empty answer through a public DoH resolver too). Compound has no working public REST API. Working substitutes: DefiLlama /chart for compound-v3 USDC (verified, 1503 daily rows from 2022-10-06, supply APY + TVL only) and Comet contract calls (getSupplyRate(getUtilization()), getBorrowRate, totalSupply/totalBorrow) at archive blocks - the archive path is verified generally but the Comet calls themselves were not executed in this session."
+   },
+   "history_depth": "n/a",
+   "granularity": "n/a",
+   "rate_limits": "n/a",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Borrow rate and utilisation history for Compound must be reconstructed on-chain."
+  },
+  {
+   "id": "morpho_api",
+   "name": "Morpho API (api.morpho.org/graphql, alias blue-api.morpho.org)",
+   "market_types": [
+    "lending_rates",
+    "liquidations",
+    "yield"
+   ],
+   "data_kinds": [
+    "market_borrow_supply_apy_history",
+    "utilisation_history",
+    "lltv",
+    "vault_data",
+    "collateral_at_risk",
+    "market_transactions"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "POST https://api.morpho.org/graphql {marketById(marketId:\"0x8eaf7b29f02ba8d8c1d7aeb587403dcb16e2e943e4e2f5f94b0963c2386406c9\", chainId:1){lltv historicalState{borrowApy(options:{startTimestamp:1735689600,endTimestamp:1767225600,interval:DAY}){x y} utilization(options:{...}){x y}}}}",
+    "status": 200,
+    "rows": 366,
+    "first_ts": "2025-01-01T00:00:00Z",
+    "last_ts": "2026-01-01T00:00:00Z",
+    "notes": "366 daily points each for borrowApy and utilization. Schema has changed versus older examples: 'marketByUniqueKey'/'uniqueKey' now fail validation; current fields are marketById / marketId (found by introspection, which is open). MarketHistory exposes borrowAssets, supplyAssets, borrowAssetsUsd, supplyAssetsUsd, utilization, liquidityAssets, APYs etc. with TimeseriesOptions(startTimestamp,endTimestamp,interval). Response advertises maximumComplexity 1,000,000."
+   },
+   "history_depth": "Morpho Blue launch (2024-01) onward",
+   "granularity": "interval enum incl. HOUR/DAY",
+   "rate_limits": "complexity-limited (1,000,000 per query); request rate unpublished",
+   "python_lib": {
+    "name": "gql 4.4.0 or raw requests",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "markets() sorted by SupplyAssetsUsd returns junk first (the top result was a PAXG/USDC market showing $33.9bn supply, 100 % utilisation and 2980 APY) - always filter to listed/whitelisted markets and sanity-check values."
+  },
+  {
+   "id": "sky_spark",
+   "name": "Sky / Spark savings and SparkLend",
+   "market_types": [
+    "lending_rates",
+    "yield",
+    "stablecoin"
+   ],
+   "data_kinds": [
+    "sky_savings_rate",
+    "sparklend_supply_apy"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://yields.llama.fi/chart/d8c4eff5-c8a9-46fc-a888-057c4c668e72 (sky-lending sUSDS) ; GET https://yields.llama.fi/chart/65ce8276-b4d9-41ba-9f6f-21fc374cf9bc (sparklend USDC)",
+    "status": 200,
+    "rows": 1136,
+    "first_ts": "2023-08-11T23:02:06Z",
+    "last_ts": "2026-11-20T23:01:44Z",
+    "notes": "History comes from DefiLlama (sparklend USDC 1136 daily rows; sky sUSDS 638 rows from 2025-02-21, current 3.8 %). BlockAnalitica https://info-sky.blockanalitica.com/api/v1/overall/?format=json -> 200 but CURRENT values only (sky_savings_rate_apy 0.038, TVL 1.97bn). https://spark-api.blockanalitica.com/api/v1/overall/ -> 404."
+   },
+   "history_depth": "2023-08 onward (SparkLend); 2025-02 (sUSDS)",
+   "granularity": "daily",
+   "rate_limits": "see defillama_yields",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "SparkLend is an Aave v3 fork, so the Aave on-chain index method applies to its Pool contract for exact history (not executed here). DSR/SSR are governance-set step functions: on-chain chi/ssr accumulators give exact values."
+  },
+  {
+   "id": "pendle_api",
+   "name": "Pendle API v2 (api-v2.pendle.finance/core)",
+   "market_types": [
+    "yield"
+   ],
+   "data_kinds": [
+    "implied_apy_history",
+    "underlying_apy_history",
+    "pt_discount",
+    "yt_floating_apy",
+    "market_tvl_volume",
+    "market_list_with_expiry"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://api-v2.pendle.finance/core/v1/1/markets/0x34280882267ffa6383b363e278b027be083bbe3b/historical-data?time_frame=day",
+    "status": 200,
+    "rows": 1272,
+    "first_ts": "2023-05-29T00:00:00Z",
+    "last_ts": "2026-11-20T00:00:00Z",
+    "notes": "wstETH market (expiry 2027-12-30): 1272 daily points with timestamp, maxApy, baseApy, underlyingApy, impliedApy, tvl. /core/v2/1/markets/{addr}/history?time_frame=day -> same 1272 points with richer fields (liquidity, tradingVolume, underlyingInterestApy, impliedApy, ytFloatingApy, ptDiscount, swapFeeApy, pendleApy). /core/v1/1/markets/active -> 52 markets; /markets/inactive -> 462 expired markets (history for expired maturities is retained - essential for backtests)."
+   },
+   "history_depth": "market inception",
+   "granularity": "hour/day/week time_frame",
+   "rate_limits": "Response headers: x-ratelimit-limit 200 (per minute window), x-ratelimit-weekly-limit 200000; calls cost variable units.",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "PT/YT token prices are not in this response directly: PT price in asset = 1 - ptDiscount, or derive from impliedApy and time to expiry. Chain id is in the path (1, 42161, 8453, ...)."
+  },
+  {
+   "id": "lido_api",
+   "name": "Lido API (eth-api.lido.fi)",
+   "market_types": [
+    "yield"
+   ],
+   "data_kinds": [
+    "steth_apr_7d"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://eth-api.lido.fi/v1/protocol/steth/apr/sma",
+    "status": 200,
+    "rows": 7,
+    "first_ts": "2026-11-14T12:21:23Z",
+    "last_ts": "2026-11-20T12:22:11Z",
+    "notes": "Only the last 7 daily APR reports (SMA 2.39 %). Rate-limit headers: x-ratelimit-limit 100, reset 5 s."
+   },
+   "history_depth": "7 days",
+   "granularity": "daily oracle report",
+   "rate_limits": "100 requests / 5 s window (headers)",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Too shallow alone. Deep stETH APR history: DefiLlama lido chart (verified, 1663 rows from 2022-05-03) or TokenRebased events / wstETH stEthPerToken() at archive blocks."
+  },
+  {
+   "id": "rocketpool_api",
+   "name": "Rocket Pool network API",
+   "market_types": [
+    "yield"
+   ],
+   "data_kinds": [
+    "reth_apr_current"
+   ],
+   "access": "keyless",
+   "verified": false,
+   "verification": {
+    "request": "GET https://api.rocketpool.net/api/mainnet/payload",
+    "status": 200,
+    "rows": 1,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "200, current rethAPR 1.8638 and beaconChainAPR only - no history."
+   },
+   "history_depth": "none",
+   "granularity": "snapshot",
+   "rate_limits": "unpublished",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "History via DefiLlama rocket-pool pool chart or rETH getExchangeRate() at archive blocks.",
+   "live_request_ok": true
+  },
+  {
+   "id": "yearn_kong",
+   "name": "Yearn Kong GraphQL (kong.yearn.fi/api/gql)",
+   "market_types": [
+    "yield"
+   ],
+   "data_kinds": [
+    "vault_apy_timeseries",
+    "vault_tvl_timeseries",
+    "price_per_share"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "POST https://kong.yearn.fi/api/gql {timeseries(chainId:1, address:\"0xBe53A109B494E5c9f97b9Cd39Fe969BE68BF6204\", label:\"apy-bwd-delta-pps\", component:\"net\", limit:1000){time value}}",
+    "status": 200,
+    "rows": 969,
+    "first_ts": "2024-03-27T00:00:00Z",
+    "last_ts": "2026-11-20T00:00:00Z",
+    "notes": "969 daily net-APY points for the yvUSDC-1 v3 vault. https://ydaemon.yearn.fi/1/vaults/all timed out (connect timeout) from this machine."
+   },
+   "history_depth": "vault inception",
+   "granularity": "daily",
+   "rate_limits": "unpublished",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "ERC-4626 vault APY can always be recomputed from convertToAssets()/pricePerShare at archive blocks; that generalises to any vault (Morpho vaults, sDAI, sUSDS, sUSDe)."
+  },
+  {
+   "id": "ethena_api",
+   "name": "Ethena yields API",
+   "market_types": [
+    "yield",
+    "stablecoin"
+   ],
+   "data_kinds": [
+    "susde_yield"
+   ],
+   "access": "blocked",
+   "verified": false,
+   "verification": {
+    "request": "GET https://app.ethena.fi/api/yields/protocol-and-staking-yield",
+    "status": 200,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "Request was redirected to https://ethena.fi/restricted (HTML) - geo-restricted from this US machine. sUSDe yield history is available through DefiLlama instead (verified: pool 66985a81-9c51-46ca-9977-42b4fe7bc6df, 1009 rows from 2024-02-16)."
+   },
+   "history_depth": "n/a",
+   "granularity": "n/a",
+   "rate_limits": "n/a",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "US geo-block."
+  },
+  {
+   "id": "curve_prices_api",
+   "name": "Curve Prices API (prices.curve.finance) + api.curve.finance",
+   "market_types": [
+    "dex_spot",
+    "dex_lp",
+    "stablecoin",
+    "liquidations"
+   ],
+   "data_kinds": [
+    "pool_ohlc",
+    "pool_balance_snapshots",
+    "trades",
+    "amplification_A",
+    "virtual_price",
+    "crvusd_liquidation_overview"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://prices.curve.finance/v1/ohlc/ethereum/0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7?main_token=0xA0b8...eB48&reference_token=0xdAC1...1ec7&agg_number=1&agg_units=hour&start=1678406400&end=1678752000",
+    "status": 200,
+    "rows": 96,
+    "first_ts": "2023-03-10T00:00:00Z",
+    "last_ts": "2023-03-13T23:00:00Z",
+    "notes": "3pool USDC/USDT hourly OHLC across the March 2023 depeg: 96 rows, min low 0.99975, max high 1.2142 (quote orientation is reference-per-main inverted, i.e. USDC bottomed near 1/1.214 = 0.824 USDT inside this pool). Daily variant 2023-03-01..31 -> 31 rows. /v1/snapshots/ethereum/{pool}/tvl?start&end&unit=day -> 31 rows with token balances [DAI,USDC,USDT], token_supply, block_number (pool imbalance history). /v1/trades/ethereum/{pool} -> recent trades with block_number/log_index/tx hash. /v1/crvusd/liquidations/ethereum/{controller}/overview -> current soft-liquidation stats. https://api.curve.finance/v1/getPools/ethereum/main -> 49 pools with amplificationCoefficient (3pool A=4000), virtualPrice, usdTotal (current)."
+   },
+   "history_depth": "pool inception for indexed pools",
+   "granularity": "minute/hour/day aggregation",
+   "rate_limits": "unpublished; fine at 1 req/s",
+   "python_lib": {
+    "name": "raw requests; curvesim 0.5.0 (MIT, last PyPI release 2024-01, repo pushed 2026-03) for pool maths",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "usd_price/tvl_usd fields were null in snapshot rows; orientation of OHLC needs care. Not every factory pool is indexed."
+  },
+  {
+   "id": "balancer_api_v3",
+   "name": "Balancer API v3 (api-v3.balancer.fi GraphQL)",
+   "market_types": [
+    "dex_spot",
+    "dex_lp"
+   ],
+   "data_kinds": [
+    "pool_snapshots",
+    "pool_list_fees_types"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "POST https://api-v3.balancer.fi/ {poolGetSnapshots(id:\"0x93d199263632a4ef4bb438f1feb99e57b4b5f0bd0000000000000000000005c2\", chain: MAINNET, range: ALL_TIME){timestamp totalLiquidity volume24h fees24h sharePrice}}",
+    "status": 200,
+    "rows": 1176,
+    "first_ts": "2023 (first element has a bad timestamp artefact)",
+    "last_ts": "2026-11-20T00:00:00Z",
+    "notes": "1176 daily snapshots. poolGetPools works (type, swapFee, totalLiquidity, volume24h). The top pool by 'totalLiquidity' was an obviously mis-valued one ($1.08bn 'Stream Surge xUSD-vgUSDC', zero volume): sanity-filter."
+   },
+   "history_depth": "pool inception",
+   "granularity": "daily",
+   "rate_limits": "unpublished",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Balancer v2 was exploited in Nov 2025; many pools are drained/deprecated - treat v2 history as a closed sample."
+  },
+  {
+   "id": "oku_api",
+   "name": "Oku (GFX Labs) Uniswap v3 analytics API (omni.icarus.tools)",
+   "market_types": [
+    "dex_spot",
+    "dex_lp"
+   ],
+   "data_kinds": [
+    "current_tick_liquidity_distribution",
+    "pool_analytics",
+    "top_positions",
+    "recent_transactions"
+   ],
+   "access": "keyless",
+   "verified": false,
+   "verification": {
+    "request": "POST https://omni.icarus.tools/ethereum/cush/simulatePoolLiquidity {\"params\":[\"0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640\"]} ; POST .../cush/analyticsPool",
+    "status": 200,
+    "rows": 1,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "200 with the FULL current initialised-tick table (213 KB: tick_index, liquidity_net, sqrt_price per tick, current tick 202423, spacing 10, block 26459541) and pool analytics (fee, TVL, volumes, 200 recent transactions, top positions). Current state only."
+   },
+   "history_depth": "none (current block)",
+   "granularity": "snapshot",
+   "rate_limits": "unpublished, undocumented",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Handy to validate a tick-reconstruction pipeline against the live distribution; not a history source. Undocumented endpoint - may change.",
+   "live_request_ok": true
+  },
+  {
+   "id": "revert_finance_api",
+   "name": "Revert Finance pool API (api.revert.finance)",
+   "market_types": [
+    "dex_lp",
+    "dex_spot"
+   ],
+   "data_kinds": [
+    "pool_daily_tvl_volume_fees_fee_apr"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://api.revert.finance/v1/discover-pools/daily?pool=0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640&days=1000&network=mainnet",
+    "status": 200,
+    "rows": 720,
+    "first_ts": "2024-12-01",
+    "last_ts": "2026-11-20",
+    "notes": "720 daily rows (tvl_usd, volume_usd, fees_usd, fees_apr, fees_tvl) - request for 1000 days was capped at ~720."
+   },
+   "history_depth": "~720 days",
+   "granularity": "daily",
+   "rate_limits": "unpublished, undocumented",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Undocumented front-end API; no terms reviewed. Use only as a cross-check for fee-APR calculations."
+  },
+  {
+   "id": "solana_public_rpc",
+   "name": "Solana public RPC (api.mainnet-beta.solana.com)",
+   "market_types": [
+    "dex_spot",
+    "dex_lp",
+    "onchain_perp"
+   ],
+   "data_kinds": [
+    "old_blocks",
+    "signatures_for_address",
+    "account_state_current"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "POST https://api.mainnet-beta.solana.com getBlock [200000000, {encoding:json, transactionDetails:signatures, rewards:false, maxSupportedTransactionVersion:0}]",
+    "status": 200,
+    "rows": 3769,
+    "first_ts": "2023-06-17T01:16:03Z (slot 200000000)",
+    "last_ts": "2023-06-17T01:16:03Z",
+    "notes": "Old block served (3769 signatures). getBlockTime(200000000) OK. getSignaturesForAddress(Orca SOL/USDC whirlpool Czfq3x...) returned latest 5 (slot 471921097). getSlot 471921093."
+   },
+   "history_depth": "deep history for blocks/transactions; NO historical account state (Solana has no archive eth_call equivalent)",
+   "granularity": "slot/transaction",
+   "rate_limits": "Docs: 100 requests/10 s per IP, 40/10 s per method (not stress-tested).",
+   "python_lib": {
+    "name": "solana 0.42.0 (MIT, uploaded 2026-11-11) + solders 0.29.0",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Rebuilding Whirlpool/CLMM swap history means paging signatures and decoding every transaction - millions of calls for a busy pool; impractical on the public RPC. Use GeckoTerminal (180 d) or a paid indexer for Solana."
+  },
+  {
+   "id": "solana_dex_apis",
+   "name": "Solana DEX/price APIs: Jupiter Price v3, Raydium API v3, Orca API v2, Birdeye, Meteora",
+   "market_types": [
+    "dex_spot",
+    "dex_lp"
+   ],
+   "data_kinds": [
+    "current_price",
+    "pool_list_fee_tick_spacing",
+    "30d_pool_liquidity_line"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://api-v3.raydium.io/pools/line/liquidity?id=3ucNos4NbumPLZNWztqGHNFFgkHeRMBQAVemeeomsUxv",
+    "status": 200,
+    "rows": 30,
+    "first_ts": "2026-10-22T00:00:00Z",
+    "last_ts": "2026-11-20 (approx)",
+    "notes": "Raydium: 30 daily liquidity points for the SOL/USDC CLMM pool (only 30 days); /pools/info/list?poolType=concentrated -> current pool info. Jupiter: https://lite-api.jup.ag/price/v3?ids=So111... and https://api.jup.ag/price/v3 both 200 keyless, CURRENT price only (usdPrice 69.00), x-ratelimit-remaining 4 in a short window. Orca: https://api.orca.so/v2/solana/pools?limit=2&sortBy=tvl -> 200, current whirlpool state (tickSpacing, feeRate, protocolFeeRate, sqrtPrice, liquidity). Birdeye: https://public-api.birdeye.so/defi/history_price -> 401 Unauthorized without X-API-KEY. Meteora https://dlmm-api.meteora.ag/pair/all_with_pagination -> 404."
+   },
+   "history_depth": "30 days (Raydium line); otherwise snapshot",
+   "granularity": "daily / snapshot",
+   "rate_limits": "Jupiter keyless: a handful of requests per window (headers).",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": "https://birdeye.so/data-api/pricing",
+    "requires": [
+     "Birdeye account + API key (pricing page returned 403 to our fetch; free-tier scope not confirmed)"
+    ],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "No keyless deep history for Solana pools beyond GeckoTerminal's 180 days."
+  },
+  {
+   "id": "onchain_perps_brief",
+   "name": "On-chain perps public APIs (Hyperliquid, dYdX v4, GMX, Aevo; Drift/Derive/Synthetix failed)",
+   "market_types": [
+    "onchain_perp",
+    "onchain_options"
+   ],
+   "data_kinds": [
+    "funding_history",
+    "candles",
+    "open_interest"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "POST https://api.hyperliquid.xyz/info {\"type\":\"fundingHistory\",\"coin\":\"ETH\",\"startTime\":1704067200000,\"endTime\":1704153600000}",
+    "status": 200,
+    "rows": 24,
+    "first_ts": "2024-01-01T00:00:00Z",
+    "last_ts": "2024-01-01T23:00:00Z",
+    "notes": "Hyperliquid: 24 hourly funding rows (fundingRate, premium). dYdX v4: GET https://indexer.dydx.trade/v4/historicalFunding/ETH-USD?limit=5&effectiveBeforeOrAt=2024-06-01T00:00:00Z -> 5 hourly rows ending 2024-05-31T23:00Z; /v4/candles/perpetualMarkets/ETH-USD?resolution=1DAY -> candles with startingOpenInterest (rate-limit headers 100 and 1000 per window). GMX: GET https://arbitrum-api.gmxinfra.io/prices/candles?tokenSymbol=ETH&period=1d&limit=1000 -> 1000 daily candles 2024-02-25..2026-11-20 (oracle price candles, no funding). Aevo: GET https://api.aevo.xyz/funding-history?instrument_name=ETH-PERP&start_time=1704067200000000000&end_time=1704153600000000000 -> 25 hourly rows; /statistics?asset=ETH&instrument_type=OPTION -> current OI/volume. FAILED: Derive/Lyra https://api.lyra.finance/public/get_trade_history -> Cloudflare 522, get_funding_rate_history -> 521 (origin down), api.derive.xyz -> 404; Drift data.api.drift.trade -> local DNS resolution failure (the name resolves via public DoH, so likely a local-resolver CNAME issue); api.synthetix.io -> no DNS record. DefiLlama /overview/open-interest is free, /overview/derivatives is Pro."
+   },
+   "history_depth": "Hyperliquid/dYdX/Aevo: venue inception",
+   "granularity": "hourly funding",
+   "rate_limits": "dYdX headers: 100 req/window on funding, 1000 on candles",
+   "python_lib": {
+    "name": "hyperliquid-python-sdk 0.24.0 (MIT), ccxt 4.5.93 (MIT) for unified access",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Covered in depth by another agent. GMX funding/borrow fee history needs its subgraph or on-chain events."
+  },
+  {
+   "id": "ultrasound_money",
+   "name": "ultrasound.money fee API",
+   "market_types": [
+    "gas"
+   ],
+   "data_kinds": [
+    "base_fee_per_gas_time_series",
+    "blob_base_fee",
+    "base_fee_stats"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://ultrasound.money/api/v2/fees/base-fee-over-time",
+    "status": 200,
+    "rows": 1934,
+    "first_ts": "2021-08-05T00:00:00Z",
+    "last_ts": "2026-11-20T00:00:00Z",
+    "notes": "since_burn: 1934 daily points (wei, blob_wei) from the London fork (66.4 gwei on 2021-08-05; 1.24 gwei on 2026-11-20); since_merge 1528 daily; d30 721 hourly; d7 2016 x 5-min; d1 1440 x 1-min. /api/v2/fees/base-fee-per-gas-stats -> min/max/average per window (all-time max 8629 gwei at block 14688911)."
+   },
+   "history_depth": "2021-08-05 (EIP-1559) onward",
+   "granularity": "daily all-time; hourly 30 d; 5-min 7 d; 1-min 1 d",
+   "rate_limits": "unpublished, undocumented",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Undocumented site API - convenient daily base-fee series, but per-block truth should come from headers (AWS parquet / RPC eth_feeHistory)."
+  },
+  {
+   "id": "gas_apis_failed",
+   "name": "Other gas-history APIs tested (Blocknative, Owlracle, beaconcha.in, Coin Metrics community)",
+   "market_types": [
+    "gas"
+   ],
+   "data_kinds": [
+    "gas_price_estimates",
+    "fee_metrics"
+   ],
+   "access": "free_key",
+   "verified": false,
+   "verification": {
+    "request": "GET https://api.blocknative.com/gasprices/blockprices ; GET https://api.owlracle.info/v4/eth/history?candles=5&timeframe=1d ; GET https://beaconcha.in/api/v1/execution/gasnow ; GET https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=eth&metrics=FeeMeanNtv,FeeMedNtv,FeeTotNtv,TxCnt&frequency=1d",
+    "status": 401,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "Blocknative: TLS error (SSL UNEXPECTED_EOF) - unreachable. Owlracle: 401 'An API key is required... Free keys allow up to 100 requests per hour once an email is bound'. beaconcha.in: 401 'a valid API key is required'. Coin Metrics community: 403 'Requested metric FeeMeanNtv ... is not available with supplied credentials'."
+   },
+   "history_depth": "n/a",
+   "granularity": "n/a",
+   "rate_limits": "n/a",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": "https://owlracle.info/?action=keys",
+    "requires": [
+     "email-bound free key (Owlracle)"
+    ],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "None needed: base fee history is fully available keyless from block headers."
+  },
+  {
+   "id": "mev_data",
+   "name": "MEV data: Flashbots relay data API, mempool-dumpster; zeromev/libmev dead",
+   "market_types": [
+    "mev"
+   ],
+   "data_kinds": [
+    "mevboost_delivered_payloads(builder,value,gas_used)",
+    "mempool_tx_archive",
+    "sandwich_labels(unavailable)"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://boost-relay.flashbots.net/relay/v1/data/bidtraces/proposer_payload_delivered?limit=5&cursor=7000000",
+    "status": 200,
+    "rows": 5,
+    "first_ts": "slot 6999989 (block 17814431, 2023-07)",
+    "last_ts": "slot 6999998 (block 17814440)",
+    "notes": "Historical cursor works: 5 delivered payloads with builder_pubkey, proposer_fee_recipient, value (0.1013 ETH), gas_used, num_tx. Latest-3 query also 200 (block 26459543, gas_limit 60,000,000). Flashbots mempool-dumpster: https://mempool-dumpster.flashbots.net/ethereum/mainnet/2024-01/index.html -> 200; HEAD 2024-01-15_sourcelog.csv.zip -> 200, 108 MB (listing verified, file not downloaded). FAILED: https://data.zeromev.org/v1/mevBlock?block_number=17000000&count=20 -> Cloudflare 530 error 1016 origin DNS (service gone); https://api.libmev.com/v1/bundles -> 522 timeout; https://api.cow.fi/mainnet/api/v1/solver_competition/latest -> 404; mevboost.pics CSV -> 503."
+   },
+   "history_depth": "relay: since the Merge (2022-09); mempool-dumpster: 2023-08 onward",
+   "granularity": "per block (relay) / per transaction (mempool)",
+   "rate_limits": "relay API: unpublished; be gentle (limit <= 200 per call)",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "No free labelled sandwich/arbitrage dataset is reachable any more (zeromev was the keyless one; EigenPhi has no free API; Dune dex.sandwiches needs a paid API plan). Sandwich cost must be MODELLED (see mechanics.mev) or detected ourselves from swap logs (same-block front/back pairs around a victim)."
+  },
+  {
+   "id": "bridge_quotes",
+   "name": "Bridge cost quotes: Across suggested-fees, LI.FI quote",
+   "market_types": [
+    "bridge"
+   ],
+   "data_kinds": [
+    "current_bridge_fee_quote",
+    "relayer_gas_fee",
+    "fill_time_estimate"
+   ],
+   "access": "keyless",
+   "verified": false,
+   "verification": {
+    "request": "GET https://app.across.to/api/suggested-fees?inputToken=WETH&outputToken=0x4200...0006&originChainId=1&destinationChainId=8453&amount=1e18 ; GET https://li.quest/v1/quote?fromChain=1&toChain=8453&fromToken=USDC&toToken=USDC&fromAmount=1000000000&fromAddress=0x0000000000000000000000000000000000000001",
+    "status": 200,
+    "rows": 1,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "CURRENT quotes only. Across 1 ETH mainnet->Base: capitalFeePct 78750000000001 (0.0079 %), relayGasFeePct 1874229238685 (0.00019 %), total relay fee 0.0081 %, estimatedFillTimeSec 2, lpFeePct 0. LI.FI 1000 USDC mainnet->Base: toAmount 997.5 USDC (0.25 % LI.FI fixed fee), source gas estimate 254,100 units (~$0.095), executionDuration 1080 s; rate-limit header 75 per 7200 s window. DefiLlama bridges API (volumes) is Pro-only (402)."
+   },
+   "history_depth": "none",
+   "granularity": "snapshot",
+   "rate_limits": "LI.FI keyless: 75 requests / 2 h (header)",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "No free historical bridge-fee series exists. Model: fee = capital/LP fee (bps of size, utilisation-dependent) + destination gas at historical gas price + origin deposit gas; calibrate the bps to these live quotes. Across on-chain FundsDeposited/FilledRelay events (via eth_getLogs) contain realised historical fees if exact history is ever needed.",
+   "live_request_ok": true
+  },
+  {
+   "id": "rwa_breadth",
+   "name": "Tokenised RWA data (DefiLlama RWA/yields, rwa.xyz)",
+   "market_types": [
+    "rwa",
+    "yield"
+   ],
+   "data_kinds": [
+    "rwa_yield_history",
+    "rwa_asset_stats_current"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://yields.llama.fi/chart/ac61ee82-2fe4-4f9b-a9cd-7fb33f598859 (ondo-yield-assets USDY, Ethereum)",
+    "status": 200,
+    "rows": 297,
+    "first_ts": "2026-01-28T23:02:03Z",
+    "last_ts": "2026-11-20T23:01:42Z",
+    "notes": "297 daily rows (APY 3.75 %, TVL $1.27bn). /pools also lists blackrock-buidl (9 pools), maple (3), usual. https://api.llama.fi/rwa/stats -> 200 keyless, 54 entries, current attributes (redeemable, kyc, attestations). https://api.rwa.xyz/v4/assets -> 401 'Missing API key'."
+   },
+   "history_depth": "since DefiLlama listing (often < 1 year for RWA pools)",
+   "granularity": "daily",
+   "rate_limits": "see defillama_yields",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Free history exists only as APY/TVL via DefiLlama; NAV/price history of tokenised treasuries = on-chain price oracles or issuer pages. Most RWA tokens are permissioned (KYC) - research only."
+  },
+  {
+   "id": "onchain_options_breadth",
+   "name": "On-chain options (Derive/Lyra, Aevo) - breadth",
+   "market_types": [
+    "onchain_options"
+   ],
+   "data_kinds": [
+    "options_volume_history(aggregate)",
+    "current_oi",
+    "trade_history(derive, down)"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://api.llama.fi/overview/options?excludeTotalDataChart=false&excludeTotalDataChartBreakdown=true",
+    "status": 200,
+    "rows": 1834,
+    "first_ts": "2021-11-13T00:00:00Z",
+    "last_ts": "2026-11-20T00:00:00Z",
+    "notes": "Aggregate daily options volume across 41 protocols (free). Aevo /statistics gives current ETH option OI 3210 contracts and daily volume only. Derive public endpoints (get_trade_history) were down (522/521) today, so option-trade history is unverified."
+   },
+   "history_depth": "2021-11 onward (aggregate volume)",
+   "granularity": "daily",
+   "rate_limits": "n/a",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "No verified free source of historical on-chain option quotes/IV surfaces today. Liquidity is thin (Aevo ETH option OI ~3.2k contracts); low priority."
+  },
+  {
+   "id": "nft_breadth",
+   "name": "NFT market data - breadth",
+   "market_types": [
+    "nft"
+   ],
+   "data_kinds": [
+    "collection_stats_current"
+   ],
+   "access": "keyless",
+   "verified": false,
+   "verification": {
+    "request": "GET https://api.opensea.io/api/v2/collections/boredapeyachtclub/stats ; GET https://nft.llama.fi/collections ; GET https://api.reservoir.tools/collections/v7",
+    "status": 200,
+    "rows": 1,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "OpenSea v2 stats answered 200 WITHOUT a key (floor 5.9498 ETH, 1/7/30-day volume and sales; rate-limit header 120) - current aggregates only. nft.llama.fi -> 404 (retired). api.reservoir.tools -> NXDOMAIN (Reservoir NFT API shut down)."
+   },
+   "history_depth": "none free",
+   "granularity": "snapshot",
+   "rate_limits": "OpenSea header: 120 per window",
+   "python_lib": {
+    "name": "requests (raw HTTP)",
+    "maintained": true
+   },
+   "signup": {
+    "url": null,
+    "requires": [],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "No free historical NFT floor/sales series found; would require Transfer/OrderFulfilled logs via archive RPC. Out of scope unless prioritised.",
+   "live_request_ok": true
+  },
+  {
+   "id": "rpc_keyed_providers",
+   "name": "Keyed RPC providers: Alchemy, Infura (MetaMask Developer), QuickNode, Ankr, PublicNode personal token",
+   "market_types": [
+    "dex_spot",
+    "dex_lp",
+    "lending_rates",
+    "gas",
+    "liquidations"
+   ],
+   "data_kinds": [
+    "archive_rpc",
+    "eth_getLogs",
+    "traces(some)"
+   ],
+   "access": "free_key",
+   "verified": false,
+   "verification": {
+    "request": "Docs only (pricing pages fetched 2026-11-20); keyless probes: https://eth-mainnet.g.alchemy.com/v2/demo -> 429, https://rpc.ankr.com/eth -> 'must authenticate with an API key'",
+    "status": 429,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "Alchemy free: 30M compute units/month, 300 CU/s (~15 req/s) per pricing page; archive drawn from the same allowance; free-tier eth_getLogs range limit not stated on the page (reported elsewhere as very small). Infura Core free: pricing table says 3M credits/day and 500 credits/s (its FAQ says 6M and 2,000 - page is self-inconsistent); 'Full archive data' listed for Core. QuickNode: 10M API credits, 15 req/s, 1 endpoint, archive included, described as a free trial ('Includes 1 month free'). Ankr: free account key now mandatory. PublicNode: archive needs a personal Allnodes token."
+   },
+   "history_depth": "full archive",
+   "granularity": "block-level",
+   "rate_limits": "see notes",
+   "python_lib": {
+    "name": "web3 8.0.0",
+    "maintained": true
+   },
+   "signup": {
+    "url": "https://dashboard.alchemy.com/signup ; https://developer.metamask.io/ ; https://www.quicknode.com/signup",
+    "requires": [
+     "email (or SSO) account",
+     "credit-card requirement not stated on any pricing page fetched"
+    ],
+    "automation_forbidden_in_terms": "unknown"
+   },
+   "caveats": "Not needed for a first build: Tenderly public + MEV Blocker + SQD portal + AWS parquet already give keyless archive calls and logs. A single free Alchemy or Infura key is the natural reliability upgrade."
+  }
+ ],
+ "mechanics": {
+  "_note": "Formulas are from protocol whitepapers/contracts (sources listed per item) - not re-derived from data today, except items marked 'measured'/'verified' which come from live requests in this session.",
+  "constant_product_v2": {
+   "invariant": "x*y = k (reserves after fee grow k).",
+   "swap_out": "amountOut = amountIn*(1-f)*reserveOut / (reserveIn + amountIn*(1-f)); Uniswap v2 integer form: amountInWithFee = amountIn*997; out = amountInWithFee*reserveOut/(reserveIn*1000+amountInWithFee).",
+   "price_impact": "spot = reserveOut/reserveIn; execution = amountOut/amountIn; impact ~= amountIn/(reserveIn+amountIn) plus the fee.",
+   "fees": "Uniswap v2 0.30 % to LPs with an optional protocol switch (1/6 of the fee via feeTo). Do not hard-code the switch state: read factory.feeTo() at the block. Sushi 0.30 % (0.25 LP/0.05 protocol), PancakeSwap v2 0.25 %, Solidly/Aerodrome vAMM pools have per-pool fees.",
+   "data_needed": "Sync events (reserves after every change) or getReserves() at archive blocks (verified: block 11,000,000 -> 254.9M USDC / 721,660 WETH).",
+   "sources": [
+    "https://docs.uniswap.org/contracts/v2/concepts/protocol-overview/how-uniswap-works",
+    "https://github.com/Uniswap/v2-core/blob/master/contracts/UniswapV2Pair.sol",
+    "https://uniswap.org/whitepaper.pdf"
+   ]
+  },
+  "concentrated_liquidity_v3": {
+   "price_encoding": "sqrtPriceX96 = sqrt(token1/token0 in raw units) * 2^96; price(tick) = 1.0001^tick; tick = floor(log_1.0001(price)). Verified decode: slot0 at block 13,000,000 -> tick 195701 -> 1e12/1.0001^195701 ~ 3171 USDC per ETH.",
+   "tick_spacing_by_fee": {
+    "100 (0.01 %)": 1,
+    "500 (0.05 %)": 10,
+    "3000 (0.30 %)": 60,
+    "10000 (1 %)": 200
+   },
+   "amounts_for_liquidity": "For range [Pa,Pb] and current P (all as sqrt prices sa,sb,s): in range x = L*(sb - s)/(s*sb), y = L*(s - sa); below range x = L*(sb-sa)/(sa*sb), y=0; above range x=0, y = L*(sb-sa).",
+   "swap_step": "Within one initialised-tick interval liquidity L is constant: token0 in -> s' = L*s/(L + dx*s); token1 in -> s' = s + dy/L. Fee is taken from the input first: dxNet = dx*(1e6-fee)/1e6. On crossing a tick: L += liquidityNet (sign flips for downward moves). Loop until input exhausted (SwapMath.computeSwapStep).",
+   "fee_accounting": "feeGrowthGlobal{0,1}X128 += feeAmount*2^128/L per step; position fees = L*(feeGrowthInside_now - feeGrowthInside_last)/2^128 where feeGrowthInside = global - below(lowerTick) - above(upperTick) using feeGrowthOutside stored per tick. Fees are NOT auto-compounded; they sit as tokensOwed until collect().",
+   "protocol_fee": "slot0.feeProtocol packs two 4-bit denominators (1/N of the swap fee, N in 4..10, 0 = off). Governance has changed this over time on some pools - read slot0 at each block rather than assuming 0.",
+   "data_needed_for_lp_backtest": "Either (a) full event replay: Initialize, Mint, Burn, Swap (and Collect) logs from pool creation to rebuild liquidityNet per tick and the swap path (exact), or (b) hourly/minute price path + assumption that our position is small (fees = our L share of in-range volume) - demeter's approach. Verified keyless sources for (a): eth_getLogs on Tenderly/MEV Blocker (10k-block ranges), SQD portal, AWS parquet; for point checks: liquidity()/ticks()/tickBitmap() at archive blocks.",
+   "validation_trick": "Call QuoterV2.quoteExactInputSingle via eth_call at a historical block on an archive node to get the contract's own answer and compare with our simulator (archive eth_call verified; this specific call not executed today).",
+   "v4_differences": "Single PoolManager contract (0x000000000004444c5dc75cB358380D2e3dE08A90 on mainnet; verified 63 logs in 50 blocks at block 22,000,000), pools identified by PoolId = keccak(PoolKey{currency0,currency1,fee,tickSpacing,hooks}); same tick maths; fee can be dynamic (hook-controlled) and the Swap event carries the fee actually charged; arbitrary tick spacing; native ETH; hooks can change swap/LP behaviour, so a hooked pool may not be replayable from core maths alone.",
+   "sources": [
+    "https://uniswap.org/whitepaper-v3.pdf",
+    "https://github.com/Uniswap/v3-core/tree/main/contracts/libraries (TickMath, SqrtPriceMath, SwapMath, LiquidityMath, Tick, Position)",
+    "https://atiselsts.github.io/pdfs/uniswap-v3-liquidity-math.pdf",
+    "https://docs.uniswap.org/contracts/v4/overview"
+   ]
+  },
+  "stableswap_curve": {
+   "invariant": "A*n^n*sum(x_i) + D = A*D*n^n + D^(n+1)/(n^n*prod(x_i)); D and the post-trade balance y are solved by Newton iteration (get_D, get_y) in integer arithmetic.",
+   "fees": "Per-pool fee (3pool 0.01-0.04 % range historically) with an admin share (commonly 50 %) - read fee() and admin_fee() per pool; newer 'stableswap-ng' pools add a dynamic off-peg fee multiplier; A can be ramped over time (A history matters: verified current 3pool A = 4000 from api.curve.finance).",
+   "why_it_matters": "Near peg, slippage is ~A times lower than constant product; far from peg the curve converges to x*y=k, so depeg events show violent price moves once one asset dominates the pool (verified in the hourly 3pool OHLC for 2023-03-10..13).",
+   "other_curve_amms": "Cryptoswap (v2, volatile pairs, internal price oracle + repegging) and crvUSD LLAMMA (collateral is continuously converted in bands = 'soft liquidation').",
+   "sources": [
+    "https://docs.curve.finance/assets/pdf/whitepaper_stableswap.pdf",
+    "https://docs.curve.finance/stableswap-exchange/stableswap/pools/overview/",
+    "https://github.com/curveresearch/curvesim"
+   ]
+  },
+  "other_amm_designs": {
+   "balancer_weighted": "invariant prod(B_i^w_i); out = B_o*(1 - (B_i/(B_i + A_i*(1-fee)))^(w_i/w_o)).",
+   "solidly_aerodrome": "vAMM x*y=k; sAMM x^3*y + y^3*x = k; Slipstream = Uniswap-v3-style CL fork with its own tick spacings and a fee module. Staked LPs receive AERO emissions INSTEAD of swap fees (fees go to veAERO voters) - an LP backtest must model emissions and token price, not fee income.",
+   "pancakeswap_v3": "v3 fork with fee tiers 0.01/0.05/0.25/1 % and a sizeable protocol cut of fees (read on-chain; roughly a third).",
+   "solana": "Orca Whirlpools and Raydium CLMM are v3-style (Q64.64 sqrt price, tick arrays); Meteora DLMM uses discrete price bins with dynamic volatility fees; Raydium/Orca constant-product pools also exist. Fee fields verified in Orca API response (feeRate, protocolFeeRate, tickSpacing).",
+   "sources": [
+    "https://docs.balancer.fi/concepts/explore-available-balancer-pools/weighted-pool/weighted-math.html",
+    "https://aerodrome.finance/docs",
+    "https://docs.pancakeswap.finance/products/pancakeswap-exchange/pancakeswap-pools",
+    "https://dev.orca.so/",
+    "https://docs.meteora.ag/"
+   ]
+  },
+  "gas_cost_model": {
+   "formula_l1": "cost_native = gasUsed * (baseFeePerGas + priorityFeePerGas); cost_usd = cost_native * ETH_USD. Post-EIP-1559 the base fee is burned and known exactly per block.",
+   "formula_l2": "OP-stack (Base, Optimism): L2 execution fee (gas * L2 base fee) + L1 data fee (compressed tx size priced off L1 base fee/blob base fee with chain scalars; changed at Bedrock, Ecotone (blobs, 2024-03) and Fjord). Arbitrum: single gas figure whose L1 component is expressed as extra gas units. Use per-receipt fields (l1Fee on OP-stack receipts) when replaying history.",
+   "typical_gas_units": {
+    "erc20_transfer": "~45k-65k",
+    "erc20_approve": "~46k",
+    "uniswap_v2_swap": "~100k-150k direct pair call; measured tx-level median 262,099 (n=5, range 203,579-285,433, router + multi-hop included)",
+    "uniswap_v3_swap": "~110k-190k single hop; measured tx-level median 236,525 (n=8, range 122,351-416,608, includes multi-hop/aggregator txs)",
+    "uniswap_v3_mint_or_increase": "~300k-500k via NonfungiblePositionManager; measured median 437,493 (n=4, 281,626-535,735)",
+    "uniswap_v3_decrease_plus_collect": "~200k-250k; measured DecreaseLiquidity txs median 226,206 (n=4), Collect txs median 212,643 (n=4)",
+    "aave_v3_supply": "measured median 197,382 (n=4, 168,875-218,148)",
+    "aave_v3_borrow": "measured median 348,447 (n=4, 318,133-360,398)",
+    "aave_v3_repay": "measured ~206,000 (2 of 3 samples; third was a 991,630 composite tx)",
+    "aave_v3_withdraw": "measured median 255,572 (n=3, 207,575-413,958)",
+    "aave_v3_liquidationCall": "measured median 636,528 (n=3, 523,308-674,707; liquidator bot txs with swaps)"
+   },
+   "measurement_method": "eth_getTransactionReceipt on https://mainnet.gateway.tenderly.co for txs emitting the relevant event: pool Swap logs in blocks 17,000,000-17,000,020, v2 pair 17,000,000-17,000,060, NPM 17,000,000-17,000,150, Aave v3 Pool 19,000,000-19,000,300 (liquidations to 19,010,000). Tiny samples, whole-transaction gas - treat as order-of-magnitude anchors and re-measure per strategy.",
+   "historical_base_fee_sources_verified": [
+    "eth_feeHistory on an archive RPC: 1024 blocks per call incl. priority-fee percentiles (Tenderly, MEV Blocker, dRPC, nodies, blastapi)",
+    "block headers: AWS public parquet v1.0/eth/blocks/date=YYYY-MM-DD (base_fee_per_gas column, ~6 MB/day) and SQD portal block field baseFeePerGas",
+    "ultrasound.money /api/v2/fees/base-fee-over-time (daily since 2021-08-05)",
+    "Blockscout stats-service averageGasPrice daily (covers pre-1559 too: 2021-01-01 = 66.55 gwei)",
+    "L2: eth_feeHistory / headers on base.gateway.tenderly.co, arbitrum.gateway.tenderly.co, mainnet.optimism.io, mainnet.base.org; AWS sonarx arbitrum/base blocks+receipts"
+   ],
+   "context_today": "Mainnet gas is very cheap in the current sample (base fee ~0.15-1.2 gwei on 2026-11-20, block gas limit 60M) versus 23 gwei in April 2023 and 46 gwei in Aug 2021 - backtests must use the historical series, not a constant.",
+   "solana": "fee = 5000 lamports per signature + compute-unit price * units (priority fee) + optional Jito tip; negligible in USD but landing probability, not cost, is the constraint.",
+   "sources": [
+    "https://eips.ethereum.org/EIPS/eip-1559",
+    "https://eips.ethereum.org/EIPS/eip-4844",
+    "https://docs.optimism.io/stack/transactions/fees",
+    "https://docs.arbitrum.io/how-arbitrum-works/gas-fees",
+    "https://solana.com/docs/core/fees"
+   ]
+  },
+  "slippage_and_price_impact": {
+   "v2": "closed form from reserves (see constant_product_v2).",
+   "v3": "walk initialised ticks with the active liquidity; needs the liquidityNet map at the block (replayed from Mint/Burn or read via ticks()).",
+   "stable": "Newton solve on balances and A.",
+   "execution_assumptions": "Trade against the state at the END of the previous block (or the exact log index position if replaying), add LP fee, gas, and an MEV/latency scenario; cap fill by slippage tolerance (revert => pay gas only).",
+   "sources": [
+    "https://docs.uniswap.org/contracts/v3/reference/periphery/lens/QuoterV2"
+   ]
+  },
+  "mev": {
+   "swapper_exposure": "Sandwich: attacker front-runs to push price to the victim's limit and back-runs; victim loss is bounded by slippage tolerance * notional and grows with trade size / pool depth. Private order flow (MEV Blocker, Flashbots Protect) removes sandwiching but not back-run arbitrage. Model as scenarios: (a) private RPC = no sandwich, (b) public mempool = lose min(tolerance, optimal-sandwich impact) on trades above a size threshold.",
+   "lp_exposure": "Loss-versus-rebalancing (LVR): arbitrageurs trade against stale AMM quotes; for constant product instantaneous LVR rate = sigma^2/8 of pool value per unit time, to be compared with fee income. JIT liquidity on v3 dilutes passive LPs' share of large swaps.",
+   "data_reality": "No free labelled sandwich dataset reachable today (zeromev down, libmev timing out, Dune paid). Flashbots relay data (verified) gives per-block builder payments; sandwiches can be self-detected from logs.",
+   "sources": [
+    "https://arxiv.org/abs/2208.06046 (Milionis et al., LVR)",
+    "https://docs.flashbots.net/",
+    "https://mevblocker.io/",
+    "https://arxiv.org/abs/2009.14021 (sandwich attacks)"
+   ]
+  },
+  "impermanent_loss_accounting": {
+   "v2": "IL(r) = 2*sqrt(r)/(1+r) - 1 with r = P1/P0 (e.g. r=2 -> -5.72 %).",
+   "v3": "Value in token1 terms for P in [Pa,Pb]: V(P) = L*(2*sqrt(P) - sqrt(Pa) - P/sqrt(Pb)); outside the range the position is 100 % one asset. Narrower ranges multiply both fee share and IL.",
+   "pnl_identity": "LP PnL = (V_t + fees_collected + uncollected_fees + incentives) - V_hold_t - gas_total, reported both vs HODL of the initial amounts and vs a continuously rebalanced portfolio (the latter isolates LVR).",
+   "sources": [
+    "https://uniswap.org/whitepaper-v3.pdf",
+    "https://arxiv.org/abs/2208.06046"
+   ]
+  },
+  "lending": {
+   "aave_v3_accrual": "Suppliers: liquidityIndex_t = liquidityIndex_prev * (1 + liquidityRate * dt / 31,536,000) (linear between updates); borrowers: variableBorrowIndex compounds per second (binomial approximation). Rates and indices are rays (1e27). Balance at t1 = scaledBalance * index(t1), so return over [t0,t1] = index(t1)/index(t0) - 1 (verified: indices readable at any archive block). APY = (1 + APR/31,536,000)^31,536,000 - 1.",
+   "aave_v3_rate_model": "Kinked: U <= U_opt: borrow = base + slope1*U/U_opt; else base + slope1 + slope2*(U-U_opt)/(1-U_opt). supplyRate = borrowRate * U * (1 - reserveFactor). Parameters change by governance (read the strategy contract per block).",
+   "aave_v3_liquidation": "Health factor = sum(collateral_i * price_i * liquidationThreshold_i) / total debt; liquidatable below 1. Close factor 50 % (100 % when HF < 0.95 or position small); liquidator receives collateral worth debt repaid * (1 + liquidationBonus), with a protocol fee on the bonus. E-mode raises thresholds for correlated assets. Events: LiquidationCall topic0 0xe413a321e8681d831f4dbccbca790d2952b56f977908e45be37335533e005286 (verified 3 events in blocks 19,000,000-19,010,000).",
+   "compound_v3": "One borrowable base asset per Comet market; supply/borrow rates are per-second functions of utilisation with a kink; baseSupplyIndex/baseBorrowIndex accrue; collateral earns nothing; separate borrowCollateralFactor and liquidateCollateralFactor; liquidation = absorb() by the protocol then discounted collateral sale (buyCollateral).",
+   "morpho_blue": "Isolated markets keyed by (loan, collateral, oracle, IRM, LLTV). AdaptiveCurveIRM targets 90 % utilisation and shifts its curve over time. Liquidatable when LTV > LLTV; incentive factor = min(1.15, 1/(1 - 0.3*(1 - LLTV))); up to 100 % of debt can be repaid; bad debt is socialised to suppliers.",
+   "spark_sky": "SparkLend = Aave v3 fork. Sky Savings Rate / DSR are governance-set rates accrued through chi accumulators (sUSDS/sDAI are ERC-4626).",
+   "sources": [
+    "https://aave.com/docs/developers/smart-contracts/pool",
+    "https://aave.com/docs/concepts/liquidations",
+    "https://github.com/aave-dao/aave-v3-origin",
+    "https://docs.compound.finance/",
+    "https://docs.morpho.org/",
+    "https://docs.spark.fi/"
+   ]
+  },
+  "yield_markets": {
+   "lst": "stETH rebases daily on the oracle report; wstETH is non-rebasing with a rising stEthPerToken. APR between reports = (shareRate_t/shareRate_prev - 1) * 365/days; Lido keeps 10 % of rewards. Risks to model: market discount vs NAV (verified June-2022 stETH/WETH low 0.9347 from DefiLlama prices), withdrawal queue delay, slashing.",
+   "pendle": "SY wraps a yield asset and is split into PT (redeems 1:1 for the accounting asset at maturity) and YT (receives the yield until maturity). impliedAPY = (1/PT_price_in_asset)^(365/days_to_maturity) - 1; YT_price = 1 - PT_price (in asset terms). The AMM trades PT against SY with a time-decaying curve so PT converges to par; swap fee is expressed on the implied rate (API feeRate ~0.0005 observed) and the protocol takes a cut of YT yield. Holding PT to maturity = fixed rate; trading before maturity has rate (duration) risk = days_to_maturity/365 * rate change.",
+   "erc4626_vaults": "Return = convertToAssets(1 share) ratio between two blocks; applies to Yearn v3, Morpho vaults, sDAI/sUSDS, sUSDe.",
+   "sources": [
+    "https://docs.lido.fi/",
+    "https://docs.pendle.finance/",
+    "https://eips.ethereum.org/EIPS/eip-4626"
+   ]
+  },
+  "onchain_perp_funding_brief": {
+   "hyperliquid": "Hourly funding; 8-hour rate formula (premium + clamped interest) paid as 1/8 each hour; verified hourly fundingHistory rows.",
+   "dydx_v4": "Hourly funding from minute-sampled premiums; verified historicalFunding endpoint.",
+   "gmx_v2": "Adaptive funding driven by long/short open-interest imbalance, plus borrowing fees and price-impact fees; oracle-priced execution (no order book slippage, but impact fee).",
+   "drift_synthetix": "Drift: hourly funding on a vAMM/DLOB hybrid. Synthetix v3 perps: continuous velocity funding proportional to skew.",
+   "sources": [
+    "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/funding",
+    "https://docs.dydx.xyz/",
+    "https://docs.gmx.io/docs/trading/v2",
+    "https://docs.drift.trade/"
+   ]
+  },
+  "stablecoin_depeg_and_liquidations_data": {
+   "depeg": "Daily: stablecoins.llama.fi/stablecoinprices. Hourly: coins.llama.fi/chart (verified USDC min 0.8767 on 2023-03-11). Pool-level: Curve prices OHLC and Uniswap v3 USDC/USDT swap logs.",
+   "liquidations": "No free aggregate API (DefiLlama liquidations route 404). Build from events: Aave LiquidationCall, Compound v3 AbsorbCollateral/AbsorbDebt, Morpho Liquidate, crvUSD controller events, via eth_getLogs (verified path)."
+  },
+  "bridge_costs": "fee = protocol/LP capital fee (bps, utilisation-dependent) + relayer destination gas + origin deposit gas; canonical rollup bridges charge gas only but optimistic-rollup withdrawals take ~7 days. Live anchors measured today: Across 1 ETH mainnet->Base 0.0081 % total; LI.FI 1000 USDC mainnet->Base 0.25 % + ~$0.095 gas. Sources: https://docs.across.to/ , https://docs.li.fi/"
+ },
+ "libraries": [
+  {
+   "name": "web3",
+   "version": "8.0.0",
+   "released": "2026-08-31",
+   "licence": "MIT",
+   "maintained": true,
+   "repo": "ethereum/web3.py (pushed 2026-10-30, 5.5k stars)",
+   "use": "JSON-RPC client, ABI encode/decode, batch calls. Requires Python >=3.10. Core dependency for any on-chain reads.",
+   "note": "eth-abi 6.0.0 (MIT, 2026-08-22) and eth-utils 6.0.0 come with it; keccak via eth-hash 0.8.0 + pycryptodome 4.5.0."
+  },
+  {
+   "name": "zelos-demeter",
+   "version": "1.3.0",
+   "released": "2026-04-29",
+   "licence": "MIT",
+   "maintained": true,
+   "repo": "zelos-alpha/demeter (pushed 2026-10-24, 91 stars)",
+   "use": "Python backtester for Uniswap v3 LP, Aave, GMX, Deribit options with minute bars and fee accounting. Best candidate to reuse for LP backtests instead of rebuilding.",
+   "note": "Data downloader is the separate package demeter-fetch 1.3.10 (MIT, 2026-01-06) which pulls from RPC / BigQuery / Chifra; its RPC mode fits the verified keyless archive endpoints. Requires Python >=3.11."
+  },
+  {
+   "name": "cryo",
+   "version": "0.3.2 (PyPI python wrapper, 2024-01-15)",
+   "released": "2024-01-15",
+   "licence": "MIT OR Apache-2.0",
+   "maintained": true,
+   "repo": "paradigmxyz/cryo (Rust, pushed 2026-10-20, 1.6k stars)",
+   "use": "Bulk extraction of logs/blocks/txs/traces from any JSON-RPC to parquet, with chunking and retries. Right tool for pool-log backfills against an archive RPC.",
+   "note": "The PyPI wheel is old; the maintained artefact is the Rust CLI (cargo install / release binary) - would be a new external tool, not a pip package. Must be throttled for public RPCs (--requests-per-second, small --inner-request-size)."
+  },
+  {
+   "name": "web3-ethereum-defi",
+   "version": "1.2",
+   "released": "2026-07-04",
+   "licence": "MIT",
+   "maintained": true,
+   "repo": "tradingstrategy-ai/web3-ethereum-defi (pushed 2026-11-20, 833 stars)",
+   "use": "Readers for Uniswap v2/v3 events, Aave v3 rates/indices, ERC-4626 vault histories, Chainlink, token metadata; price-impact helpers. Good source of battle-tested ABIs and decoding code.",
+   "note": "Companion 'trading-strategy' 0.28 client is AGPL and needs their API key - avoid the AGPL piece."
+  },
+  {
+   "name": "degenbot",
+   "version": "0.5.0",
+   "released": "2025-11-20",
+   "licence": "MIT",
+   "maintained": true,
+   "repo": "BowTiedDevil/degenbot (pushed 2026-11-20, 575 stars)",
+   "use": "Exact integer re-implementations of Uniswap v2/v3/v4, Curve v1, Solidly, Balancer v2 pool maths and Aave v3 in Python (now with Rust core) - ideal as the swap/tick-math engine or as a test oracle for our own.",
+   "note": "Requires Python >=3.12 (matches the repo). Built for arbitrage bots; use the pool-state classes offline."
+  },
+  {
+   "name": "uniswap-python",
+   "version": "0.8.0",
+   "released": "2026-08-03",
+   "licence": "MIT",
+   "maintained": true,
+   "repo": "uniswap-python/uniswap-python (pushed 2026-11-20, 1.0k stars)",
+   "use": "Thin wrapper to quote/trade via routers and read prices through a node.",
+   "note": "Oriented to live trading with a wallet; limited value for backtests beyond ABIs and quoter calls. We never sign, so low priority."
+  },
+  {
+   "name": "uniswappy / defipy / balancerpy",
+   "version": "1.7.9 / 2.2.2 / 1.1.0",
+   "released": "2026-04-23 / 2026-06-22 / 2026-04-23",
+   "licence": "Apache-2.0",
+   "maintained": true,
+   "repo": "defipy-devs/uniswappy (pushed 2026-05-15, 48 stars)",
+   "use": "Abstract (float) simulators of Uniswap v2/v3, Balancer, stableswap for analytics and agent-based simulation.",
+   "note": "Float-based, not bit-exact with contracts; fine for research prototypes."
+  },
+  {
+   "name": "curvesim",
+   "version": "0.5.0",
+   "released": "2024-01-16",
+   "licence": "MIT",
+   "maintained": false,
+   "repo": "curveresearch/curvesim (pushed 2026-03-30, 166 stars)",
+   "use": "Reference Python implementation of Curve stableswap/cryptoswap pools and an arbitrage-driven simulator for parameter (A, fee) studies.",
+   "note": "No PyPI release since 2024-01 though the repo saw a 2026 push; pin and vendor-check before relying on it. Its built-in data fetchers used endpoints that may have moved."
+  },
+  {
+   "name": "fractal-defi",
+   "version": "1.3.1",
+   "released": "2026-05-01",
+   "licence": "BSD-3-Clause",
+   "maintained": true,
+   "repo": "Logarithm-Labs/fractal-defi (pushed 2026-11-16, 42 stars)",
+   "use": "Strategy-research framework composing lending, perp, DEX and LP 'entities' (e.g. delta-neutral LP, basis) with built-in loaders.",
+   "note": "Small project; evaluate as design inspiration for cross-venue DeFi strategies. Requires Python <3.14."
+  },
+  {
+   "name": "hypersync",
+   "version": "1.3.0",
+   "released": "2026-10-30",
+   "licence": "MPL-2.0 (repo)",
+   "maintained": true,
+   "repo": "enviodev/hypersync-client-python",
+   "use": "Very fast bulk log/tx queries from Envio HyperSync.",
+   "note": "Needs a (free) Envio API token - keyless access returned 401 today."
+  },
+  {
+   "name": "dune-client",
+   "version": "1.13.0",
+   "released": "2026-11-09",
+   "licence": "Apache-2.0",
+   "maintained": true,
+   "repo": "duneanalytics/dune-client",
+   "use": "Official Dune API client.",
+   "note": "Only useful with a paid Dune plan (free plan has no API per current docs)."
+  },
+  {
+   "name": "gql",
+   "version": "4.4.0",
+   "released": "2026-09-27",
+   "licence": "MIT",
+   "maintained": true,
+   "repo": "graphql-python/gql",
+   "use": "GraphQL client for Aave, Morpho, Balancer, Yearn Kong, The Graph.",
+   "note": "Plain requests.post is enough for our volumes; gql optional."
+  },
+  {
+   "name": "solana + solders",
+   "version": "0.42.0 / 0.29.0",
+   "released": "2026-11-11 / 2026-08-13",
+   "licence": "MIT",
+   "maintained": true,
+   "repo": "michaelhly/solana-py",
+   "use": "Solana RPC client and transaction/account decoding.",
+   "note": "Only needed if Solana pool reconstruction is attempted; public RPC limits make that impractical."
+  },
+  {
+   "name": "duckdb / pyarrow / polars",
+   "version": "2.0.1 / (installed) / 2.1.0",
+   "released": "2026-11-20 / - / 2026-10-25",
+   "licence": "MIT / Apache-2.0 / MIT",
+   "maintained": true,
+   "repo": "duckdb/duckdb-python",
+   "use": "Query AWS public parquet over HTTPS with predicate pushdown; local log store.",
+   "note": "pyarrow already installed; duckdb would be a new dependency."
+  },
+  {
+   "name": "multicall",
+   "version": "0.15.2",
+   "released": "2026-01-16",
+   "licence": "MIT (repo banteg/multicall.py)",
+   "maintained": true,
+   "repo": "banteg/multicall.py",
+   "use": "Batch many eth_calls at one historical block (ticks, reserves, indices) in a single request - cuts RPC usage dramatically.",
+   "note": "Multicall3 exists from block 14,353,601 on mainnet; earlier blocks need individual calls."
+  },
+  {
+   "name": "defillama-sdk / DeFiLlama",
+   "version": "official SDK per docs / unofficial 2.3.0",
+   "released": "- / 2024-05-09",
+   "licence": "- / Apache-2.0",
+   "maintained": true,
+   "repo": "DefiLlama/python-sdk (per api-docs.defillama.com) ; itzmestar/DeFiLlama",
+   "use": "Wrappers for the free endpoints.",
+   "note": "Endpoints are trivial GETs; raw requests + our own cache is simpler. Official SDK name taken from DefiLlama docs, not verified on PyPI."
+  },
+  {
+   "name": "NOT recommended / stale",
+   "version": "-",
+   "released": "-",
+   "licence": "-",
+   "maintained": false,
+   "repo": "-",
+   "use": "-",
+   "note": "checkthechain (ctc) 0.3.9 last release 2023-07; subgrounds 1.9.1 last release 2024-06; etherscan-python 2.1.0 (2021, V1 API); flipside 2.1.0 (service shut down); dojo-compass 3.9.4 (2025-05, proprietary/closed repo, Python <3.13); verbs 0.4.1 (2024-04); DefiLab-xyz/uniswap-v3-backtest (JavaScript, last push 2022-05, no licence); chainflip-uniswapV3-python (2022); atiselsts/uniswap-v3-liquidity-math (2023, no licence - read as reference only)."
+  }
+ ],
+ "free_key_summary": {
+  "_note": "Documentation-only (pages fetched 2026-11-20); nothing was signed up for.",
+  "etherscan": {
+   "needs": "email account, no card",
+   "unlocks": "3 calls/s, 100k calls/day, logs/receipts/ABIs on ~46 chains (not Base/OP/BNB/Avalanche/Gnosis)",
+   "terms": "site terms ban robots/scrapers/automated means and AI/dataset creation without permission; automated account creation not addressed explicitly"
+  },
+  "alchemy": {
+   "needs": "email or SSO account; card not mentioned",
+   "unlocks": "30M CU/month, ~15 req/s, archive included in allowance",
+   "terms": "not reviewed (legal page redirect not followed)"
+  },
+  "infura_metamask_developer": {
+   "needs": "account; card not mentioned",
+   "unlocks": "3M credits/day (FAQ says 6M), 500 credits/s (FAQ says 2000), full archive on Core",
+   "terms": "not reviewed"
+  },
+  "quicknode": {
+   "needs": "account; card not mentioned",
+   "unlocks": "10M API credits, 15 req/s, 1 endpoint, archive; framed as a trial with 1 month free",
+   "terms": "not reviewed"
+  },
+  "the_graph_studio": {
+   "needs": "Subgraph Studio login (wallet connect historically; unconfirmed whether email login exists), API key; card only above free quota",
+   "unlocks": "100,000 queries/month on the decentralised network gateway (all Uniswap/Aave/etc. subgraphs)",
+   "terms": "not reviewed"
+  },
+  "dune": {
+   "needs": "email account + card for trial/paid",
+   "unlocks": "nothing via API on the free plan (view-only); Plus 70/200 rpm",
+   "terms": "bots/scrapers/automated access and multiple accounts to circumvent plans are prohibited"
+  },
+  "coingecko_demo": {
+   "needs": "email account, no card",
+   "unlocks": "10,000 calls/month, 100 calls/min, 1 year of coin history, on-chain DEX endpoints with pool OHLCV limited to ~6 months",
+   "terms": "attribution 'Powered by CoinGecko' required; circumventing rate limits prohibited"
+  },
+  "birdeye": {
+   "needs": "account + API key",
+   "unlocks": "unconfirmed (pricing page returned HTTP 403 to our fetch; keyless API returns 401)",
+   "terms": "not reviewed"
+  },
+  "bitquery": {
+   "needs": "email account, no card",
+   "unlocks": "7-day trial, 1,000 points (~200 calls), real-time only, no archive",
+   "terms": "not reviewed"
+  },
+  "envio": {
+   "needs": "account + API token",
+   "unlocks": "HyperSync/HyperRPC bulk queries (keyless now 401)",
+   "terms": "not reviewed"
+  },
+  "sqd": {
+   "needs": "account at portal.sqd.dev/app for a key",
+   "unlocks": "v2 archive gateway (key mandatory since 2026-05-19); public Portal stream stays keyless",
+   "terms": "not reviewed"
+  }
+ },
+ "recommended_minimal_set": {
+  "sources": [
+   "defillama_yields + defillama_coins + defillama_stablecoins + defillama_dex_fees (rates, prices, pegs, context; daily)",
+   "rpc_tenderly_public with rpc_mevblocker / rpc_drpc_public as fallbacks (archive eth_call + eth_getLogs for pools, indices, liquidations, fee history)",
+   "aws_public_blockchain blocks parquet (per-block base fee history) and sqd_portal (filtered bulk logs, with retry)",
+   "pendle_api, morpho_api, aave_graphql, curve_prices_api (protocol-native histories)",
+   "geckoterminal (minute OHLCV, last 180 days, incl. Solana/Base/BSC)"
+  ],
+  "libraries": [
+   "web3 8.0.0 (+eth-abi)",
+   "degenbot 0.5.0 or our own port of v3-core maths validated against it",
+   "zelos-demeter 1.3.0 + demeter-fetch for LP backtests",
+   "pyarrow (installed) for parquet",
+   "optional: cryo CLI for backfills, multicall for batched historical calls"
+  ],
+  "first_free_key_if_allowed": "One Etherscan V2 key (logs/receipts on Ethereum/Arbitrum/Polygon) or one Alchemy/Infura key (reliable archive RPC) would remove the dependence on unpublished public-RPC limits."
+ },
+ "gaps": [
+  "Historical BORROW APY and UTILISATION: DefiLlama moved them to Pro (402). Free substitutes: Aave GraphQL (1 year only), Morpho API (full), otherwise reconstruct from on-chain indices/rate models via archive RPC - Compound v3 and SparkLend reconstruction not yet executed.",
+  "Uniswap subgraphs: none queryable without a key; The Graph free key (100k queries/month) may require a wallet-signature login, which conflicts with the no-wallet rule - needs a human decision. Goldsky public endpoints: none found working.",
+  "Deep per-pool DEX history beyond 180 days has no keyless REST source (GeckoTerminal wall; CoinGecko Analyst $129/mo). The keyless route is raw logs: Tenderly/MEV Blocker eth_getLogs (10k-block ranges), SQD portal (flaky: 3 of 4 calls returned 529), or AWS parquet (~240 MB+/day unfiltered). A full USDC/WETH 0.05 % backfill is millions of logs - feasible but needs a throttled, resumable extractor; not run here.",
+  "Public-RPC archive access is real but unguaranteed: limits are unpublished and several historically popular endpoints are now dead or keyed (llamarpc 525, Ankr key, Cloudflare errors, 1rpc 403, publicnode archive token, polygon-rpc disabled). No keyless archive found for BNB Chain (PancakeSwap) or Arbitrum except Tenderly's Arbitrum gateway; BSC state calls failed everywhere tested.",
+  "EIP-4444 history expiry: pruned public nodes no longer serve pre-Merge headers/receipts (publicnode: earliest block 15,500,000). Pre-2022-09 data must come from archive providers or AWS parquet.",
+  "Solana: no historical account state and no log filter API; public RPC can serve old blocks but pool reconstruction is impractical. Only 180 days of OHLCV (GeckoTerminal) and 30-day liquidity lines (Raydium) are free. Birdeye needs a key (its pricing page blocked our fetch, free-tier scope unconfirmed).",
+  "MEV/sandwich labels: no free dataset reachable (zeromev origin gone, libmev timing out, Dune paid). Sandwich cost has to be modelled or self-detected from swap logs.",
+  "Liquidations: no aggregate free API; must be built from protocol events (Aave path verified with 3 events; Compound/Morpho/crvUSD decoders still to write).",
+  "Bridge costs: only live quotes (Across, LI.FI); DefiLlama bridge history is Pro. No historical bridge-fee series.",
+  "Dune free API tier no longer exists per current docs (view-only after trial); Flipside API shut down 2025-07-01; Bitquery offers only a 7-day/1000-point real-time trial.",
+  "Etherscan: free key needed for logs; Base/OP/BNB/Avalanche excluded from the free tier; daily gas stats are PRO; site terms prohibit automated dataset creation (the keyless chart CSV works technically but should not feed a pipeline).",
+  "On-chain options (Derive API down today, Aevo history only for funding), NFT (no free history; Reservoir gone), RWA NAV history (only DefiLlama APY/TVL): breadth-only, no verified deep free history.",
+  "US geo-restrictions: Ethena API redirected to /restricted; other protocol front-end APIs may behave the same from this machine.",
+  "Data-quality traps seen today: CoinGecko stETH/ETH cross-rate (0.9247 vs 0.9992 from DefiLlama), Morpho/Balancer top-of-list junk markets, DefiLlama stablecoinprices first row date=0, Curve OHLC quote orientation, DefiLlama daily stablecoin closes hiding intraday depeg lows.",
+  "Not tested: Uniswap v3 QuoterV2 historical quotes, Compound Comet calls, L2 receipt l1Fee fields, AWS sonarx Arbitrum/Base file contents, mempool-dumpster parquet contents, PancakeSwap/Aerodrome event backfills, Synthetix/Drift history, The Graph/Alchemy/Infura keyed behaviour (no accounts created).",
+  "Local DNS quirk on this machine: mainnet.base.org and data.api.drift.trade failed to resolve on first try although public DoH resolves them (Base worked on retry, Drift did not) - consider a retry/alternate-resolver policy in fetchers."
+ ]
+}

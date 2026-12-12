@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mqlab"
+version = "0.1.0"
+description = "A research lab for trading ideas: real market data, backtests after measured costs, a strict judge against luck, and simulated forward tests. Research and paper trading only; it never places an order."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.11"
+keywords = ["quantitative finance", "backtesting", "research", "walk-forward", "deflated sharpe ratio", "paper trading"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+# Lower bounds are what the lab is tested with; upper bounds stop the next major version (which may change behaviour
+# the judge depends on) from arriving unannounced.
+dependencies = [
+    "requests>=2.31,<3",
+    "pandas>=2.2,<4",
+    "numpy>=1.26,<3",
+    "pyarrow>=15",
+    "pyyaml>=6,<7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+nautilus = ["nautilus_trader"]
+wrds = ["psycopg2-binary>=2.9,<2.10"]    # only for `mqlab wrds ...` (a university WRDS subscription)
+
+[project.urls]
+Homepage = "https://github.com/lukejun001/multimarket-quant-lab"
+Source = "https://github.com/lukejun001/multimarket-quant-lab"
+Issues = "https://github.com/lukejun001/multimarket-quant-lab/issues"
+
+[project.scripts]
+mqlab = "mqlab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mqlab = ["ideas_app.html"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = [
+    "live: fetches real historical data over the network (skipped when MQLAB_OFFLINE=1)",
+    "engine: needs an optional third-party engine (NautilusTrader, LEAN/Docker)",
+]
+addopts = "-ra"

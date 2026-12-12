@@ -1,0 +1,119 @@
+{
+ "data": {
+  "adapter": "massive",
+  "checked_at": "2026-12-03T08:52:09Z",
+  "checks": [
+   {
+    "end": "2025-09-01",
+    "first_ts": "2025-06-02T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2025-08-29T00:00:00+00:00",
+    "ok": true,
+    "rows": 63,
+    "sha256": "a64d95c7b0abd307b0919afe40e70819bd9aa3f1459e78c81b7057c2800f1f05",
+    "start": "2025-06-01",
+    "symbol": "SPY"
+   },
+   {
+    "end": "2025-06-07",
+    "first_ts": "2025-06-02T13:00:00+00:00",
+    "interval": "1h",
+    "kind": "bars",
+    "last_ts": "2025-06-06T19:00:00+00:00",
+    "ok": true,
+    "rows": 35,
+    "sha256": "00df258f290c19b78e1fae36da169cda71d0b68bb6ed8d0886c4a5094914a0fd",
+    "start": "2025-06-02",
+    "symbol": "AAPL"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "vector"
+  ],
+  "n_periods": 458,
+  "n_trades": 569,
+  "ok": true,
+  "ran_at": "2026-12-03T08:52:22Z",
+  "seconds": 40.1,
+  "summary": {
+   "buy_and_hold_net": {
+    "annual_turnover": 0.550081693502546,
+    "cagr": 0.15713349610795935,
+    "max_drawdown": -0.20945723434049912,
+    "n_trades": 2,
+    "sharpe": 0.8497077878570413,
+    "total_costs": 248.28413969409684,
+    "total_return": 0.3037578409301507
+   },
+   "caveat": "22 months of history, split-adjusted only: a plumbing check, not evidence about the rule",
+   "costs": {
+    "borrow": 0.0,
+    "fees": 861.1793980089448,
+    "financing": 0.038856882489706084,
+    "funding": 0.0,
+    "spread_slippage_impact": 11963.374231480057
+   },
+   "data": [
+    {
+     "first_ts": "2025-01-02T00:00:00+00:00",
+     "last_ts": "2026-10-30T00:00:00+00:00",
+     "rows": 459,
+     "sha256": "e68a99b90ef2312ec2ec4523489363a4ae29f6f7d6a20ac8ae36d02049c22733",
+     "symbol": "SPY"
+    },
+    {
+     "first_ts": "2025-01-02T00:00:00+00:00",
+     "last_ts": "2026-10-30T00:00:00+00:00",
+     "rows": 459,
+     "sha256": "1c71b530d158ab4bc065ba2f47f4c4e89794637b7389d2f335072d50862a74df",
+     "symbol": "QQQ"
+    }
+   ],
+   "engines": [
+    "vector"
+   ],
+   "fidelity": "bars",
+   "market": "etf",
+   "metrics": {
+    "annual_turnover": 23.653000177049293,
+    "avg_gross_exposure": 0.622004611298204,
+    "cagr": 0.11033287909022227,
+    "calmar": 1.0207150276890729,
+    "hit_rate": 0.5150602409638554,
+    "kurtosis": 8.452829962294052,
+    "max_drawdown": -0.10809371479522445,
+    "n_periods": 458,
+    "psr_vs_zero": 0.9139046173919948,
+    "sharpe": 1.0312311959364244,
+    "sharpe_per_period": 0.06496145925379763,
+    "skew": -0.41647014857311887,
+    "sortino": 1.142277059356318,
+    "total_cost_frac_of_capital": 0.01282459248637149,
+    "total_return": 0.2095097896441247,
+    "unfilled_turnover": 0.0,
+    "volatility": 0.10706602710688706,
+    "years": 1.817
+   },
+   "n_trades": 569,
+   "ts_momentum_net": {
+    "annual_turnover": 23.653000177049293,
+    "cagr": 0.11033287909022227,
+    "max_drawdown": -0.10809371479522445,
+    "n_trades": 569,
+    "sharpe": 1.0312311959364244,
+    "total_costs": 12824.59248637149,
+    "total_return": 0.2095097896441247
+   },
+   "window": {
+    "end": "2026-11-01",
+    "interval": "1d",
+    "start": "2025-01-02"
+   }
+  }
+ }
+}

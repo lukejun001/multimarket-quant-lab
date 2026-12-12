@@ -1,0 +1,421 @@
+{
+ "data": {
+  "adapter": "argentina_fx",
+  "checked_at": "2026-11-21T06:39:10Z",
+  "checks": [
+   {
+    "end": "2024-01-01",
+    "first_ts": "2023-01-02T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "quotes",
+    "last_ts": "2023-12-29T00:00:00+00:00",
+    "ok": true,
+    "rows": 260,
+    "sha256": "2914513c69ecf6b73d682e0877606a9ee551efa5e6f6e7709c33e67230970cb2",
+    "start": "2023-01-01",
+    "symbol": "USDARS_BLUE"
+   },
+   {
+    "end": "2024-01-01",
+    "first_ts": "2023-11-01T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2023-12-29T00:00:00+00:00",
+    "ok": true,
+    "rows": 43,
+    "sha256": "fb5945d6ef506808f9ed822722c270fa641a1cd9f47f8e4cb5e8d21fe5941719",
+    "start": "2023-11-01",
+    "symbol": "USDARS_OFFICIAL"
+   },
+   {
+    "end": "2024-01-01",
+    "first_ts": "2023-01-02T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "quotes",
+    "last_ts": "2023-12-29T00:00:00+00:00",
+    "ok": true,
+    "rows": 260,
+    "sha256": "0a12a81c38b40560e070570a622e1e900ab442e175143773485ad17f2d086ff3",
+    "start": "2023-01-01",
+    "symbol": "USDARS_BLUE_BLUELYTICS"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "spread"
+  ],
+  "n_periods": 18,
+  "n_trades": 18,
+  "ok": true,
+  "ran_at": "2026-11-21T06:39:10Z",
+  "seconds": 0.9,
+  "summary": {
+   "brecha": {
+    "caveat": "2011-2017 figures come from quotes rounded to whole pesos with buy = sell; treat them as coarse",
+    "days": 4017,
+    "latest": {
+     "brecha": 0.013,
+     "date": "2026-10-30"
+    },
+    "max_by_year": {
+     "2011": 0.25,
+     "2012": 0.5,
+     "2013": 1.0,
+     "2014": 1.0,
+     "2015": 0.7778,
+     "2016": 0.0968,
+     "2017": 0.0625,
+     "2018": 0.0408,
+     "2019": 0.2645,
+     "2020": 1.3704,
+     "2021": 0.9714,
+     "2022": 1.4962,
+     "2023": 2.275,
+     "2024": 0.6196,
+     "2025": 0.2787,
+     "2026": 0.0471
+    },
+    "mean_by_year": {
+     "2011": 0.0423,
+     "2012": 0.2486,
+     "2013": 0.6394,
+     "2014": 0.5472,
+     "2015": 0.5212,
+     "2016": 0.0165,
+     "2017": 0.0251,
+     "2018": 0.0012,
+     "2019": 0.0349,
+     "2020": 0.6472,
+     "2021": 0.719,
+     "2022": 0.8716,
+     "2023": 1.0506,
+     "2024": 0.2897,
+     "2025": 0.0591,
+     "2026": 0.0198
+    },
+    "mean_by_year_vs_wholesale": {
+     "2011": 0.0078,
+     "2012": 0.2418,
+     "2013": 0.6132,
+     "2014": 0.5331,
+     "2015": 0.5282,
+     "2016": 0.0187,
+     "2017": 0.0288,
+     "2018": 0.0066,
+     "2019": 0.0413,
+     "2020": 0.6747,
+     "2021": 0.7661,
+     "2022": 0.9151,
+     "2023": 1.1749,
+     "2024": 0.3511,
+     "2025": 0.0592,
+     "2026": 0.0204
+    },
+    "peak": {
+     "blue_mid": 1175.0,
+     "brecha": 2.275,
+     "date": "2023-10-20",
+     "official_mid": 358.78
+    },
+    "peak_with_blue_from_second_source": {
+     "brecha": 1.9963,
+     "date": "2023-10-23",
+     "note": "the sources disagree by 15-32 % on 2023-10-19 and 2023-10-20, days of a thin, disorderly market before the election"
+    }
+   },
+   "cost_model": {
+    "half_spread_bps": 102.04,
+    "max_participation": 1.0,
+    "notes": "MEASURED, not assumed: half-spread = half the median quoted buy/sell spread of 204 bp over 2412 two-sided daily quotes from 2014-04-08 (window 2011-01-01 to 2026-11-01; median by year, bp: {2014: 834.8, 2015: 740.7, 2016: 645.2, 2017: 606.1, 2018: 487.8, 2019: 454.5, 2020: 519.5, 2021: 300.3, 2022: 188.7, 2023: 106.4, 2024: 169.5, 2025: 154.4, 2026: 133.3}). No separate commission: the dealer's margin is the spread. No slippage or impact is added because no size or volume is published \u2014 real size in an informal market would move the price by an unknown amount. Access: informal cash market at street dealers (cuevas); not legal for most purposes; no size, counterparty or settlement guarantees.",
+    "settlement": "T+0 cash",
+    "sources": [
+     "https://argentinadatos.com/docs/operations/get-cotizaciones-dolares-casa",
+     "https://bluelytics.com.ar/#!/api",
+     "https://www.bcra.gob.ar/PublicacionesEstadisticas/Tipos_de_cambios.asp"
+    ]
+   },
+   "costs": {
+    "bid_ask_spread_paid_through_real_quotes_usd": 7363.57,
+    "fees": 0.0,
+    "spread_slippage_impact": 0.0
+   },
+   "data": [
+    {
+     "fetched_at": "2026-11-21T01:32:43Z",
+     "first_ts": "2011-01-03T00:00:00+00:00",
+     "last_ts": "2026-10-30T00:00:00+00:00",
+     "rows": 4067,
+     "sha256": "5d159d0fd49c9ddc2835e7b4d936eacdcb0a40b1c8a3b806e7ab17264153decb",
+     "symbol": "USDARS_OFFICIAL"
+    },
+    {
+     "fetched_at": "2026-11-21T01:32:44Z",
+     "first_ts": "2011-01-03T00:00:00+00:00",
+     "last_ts": "2026-10-30T00:00:00+00:00",
+     "rows": 4076,
+     "sha256": "9f86c0fd61030155cecb48270118c1556bea2b3cf2d96e22530f2c255d36a5d0",
+     "symbol": "USDARS_BLUE"
+    },
+    {
+     "fetched_at": "2026-11-21T01:32:44Z",
+     "first_ts": "2013-01-02T00:00:00+00:00",
+     "last_ts": "2026-10-30T00:00:00+00:00",
+     "rows": 3569,
+     "sha256": "2093d16f989e398f2a56af9ba931cf6913ce7292dfe31d1d9c34b4bdaf74c6e6",
+     "symbol": "USDARS_CCL"
+    },
+    {
+     "fetched_at": "2026-11-21T01:32:45Z",
+     "first_ts": "2018-10-29T00:00:00+00:00",
+     "last_ts": "2026-10-30T00:00:00+00:00",
+     "rows": 2089,
+     "sha256": "620f01972c7e17bf055e4d50828ca2d7f7d9468515cb3b44bec16d9f6fc47c78",
+     "symbol": "USDARS_MEP"
+    },
+    {
+     "fetched_at": "2026-11-21T01:32:45Z",
+     "first_ts": "2011-01-03T00:00:00+00:00",
+     "last_ts": "2026-10-30T00:00:00+00:00",
+     "rows": 4127,
+     "sha256": "cd4eb91873b983eaed7348de69900e87bb6895ad42cc9233420c044f016a4915",
+     "symbol": "USDARS_WHOLESALE"
+    },
+    {
+     "fetched_at": "2026-11-21T01:32:46Z",
+     "first_ts": "2011-01-03T00:00:00+00:00",
+     "last_ts": "2026-10-30T00:00:00+00:00",
+     "rows": 3974,
+     "sha256": "bef3aa8c15b7600038c6f1332139eb81cb8019284f6181f0fb016e86f471de3f",
+     "symbol": "USDARS_BLUE_BLUELYTICS"
+    }
+   ],
+   "engines": [
+    "spread"
+   ],
+   "fidelity": "quotes",
+   "market": "fx",
+   "mean_reversion_after_spikes": {
+    "baseline_same_trade_every_20_days": {
+     "mean_net_pct_per_trade": -5.747,
+     "net_usd_at_real_bid_ask": -58624.16,
+     "trades": 102,
+     "win_rate": 0.176
+    },
+    "change_in_brecha_next_20_days_pp": {
+     "after_spike_mean": -7.5,
+     "after_spike_median": -1.03,
+     "after_spike_share_falling": 0.561,
+     "all_days_mean": -0.0,
+     "all_days_share_falling": 0.503,
+     "n_after_spike": 212
+    },
+    "days_in_study": 2044,
+    "not_modelled": "interest on the pesos held, inflation, size, counterparty and legal risk, taxes",
+    "reading": "spike days cluster into a few episodes, so these are overlapping samples, not independent observations; no significance is claimed",
+    "rule": "brecha > trailing 250-day mean + 2.0 sd; horizon 20 quote days; from 2019-01-01",
+    "spike_days": 212,
+    "trade_sell_usd_after_spike_buy_back_20_days_later": {
+     "entries": [
+      "2019-01-07",
+      "2019-09-03",
+      "2019-10-14",
+      "2019-11-26",
+      "2019-12-24",
+      "2020-01-21",
+      "2020-03-16",
+      "2020-04-15",
+      "2020-05-13",
+      "2020-06-10",
+      "2020-10-12",
+      "2021-11-11",
+      "2022-07-11",
+      "2023-04-26",
+      "2023-08-17",
+      "2023-09-27",
+      "2023-10-25",
+      "2023-11-22"
+     ],
+     "mean_net_pct_per_trade": -6.669,
+     "mean_pct_per_trade_at_mid": -2.578,
+     "net_usd_at_real_bid_ask": -12004.83,
+     "spread_paid_usd": 7363.57,
+     "trades": 18,
+     "usd_at_mid_quotes_NO_SPREAD": -4641.26,
+     "win_rate": 0.222,
+     "worst_trade_usd": -3255.81
+    }
+   },
+   "metrics": {
+    "cagr": -0.08335506515480762,
+    "calmar": -0.6585117267003405,
+    "gross_pnl": -12004.832495599034,
+    "hit_rate": 0.23529411764705882,
+    "kurtosis": 4.354062203062884,
+    "max_drawdown": -0.12658098827257303,
+    "n_periods": 18,
+    "period_win_rate": 0.2222222222222222,
+    "pnl_per_unit": -0.06669351386443907,
+    "psr_vs_zero": 0.0006202036670421296,
+    "ruined": false,
+    "sharpe": -2.2966168442440433,
+    "sharpe_per_period": -0.6561762412125838,
+    "skew": -0.9792899224770734,
+    "sortino": -2.702174783809536,
+    "total_pnl": -12004.832495599025,
+    "total_return": -0.12004832495599005,
+    "units_traded": 180000.0,
+    "volatility": 0.03747017458701562,
+    "worst_period_pnl": -3255.813953488372,
+    "years": 1.469
+   },
+   "n_trades": 18,
+   "round_trip_cost": {
+    "blue": {
+     "first_two_sided_quote": "2014-04-08",
+     "mean_cost_pct_by_year": {
+      "2014": 7.9915,
+      "2015": 7.1506,
+      "2016": 6.3571,
+      "2017": 5.8658,
+      "2018": 4.5481,
+      "2019": 4.0984,
+      "2020": 5.2426,
+      "2021": 2.8261,
+      "2022": 1.8991,
+      "2023": 1.3504,
+      "2024": 1.705,
+      "2025": 1.5447,
+      "2026": 1.3217
+     },
+     "share_of_days_two_sided_by_year": {
+      "2011": 0.0,
+      "2012": 0.0,
+      "2013": 0.0,
+      "2014": 0.1081,
+      "2015": 0.1111,
+      "2016": 0.3103,
+      "2017": 0.0885,
+      "2018": 0.8008,
+      "2019": 1.0,
+      "2020": 1.0,
+      "2021": 0.9923,
+      "2022": 1.0,
+      "2023": 1.0,
+      "2024": 1.0,
+      "2025": 1.0,
+      "2026": 1.0
+     }
+    },
+    "ccl": {
+     "first_two_sided_quote": "2023-09-08",
+     "mean_cost_pct_by_year": {
+      "2023": 3.6459,
+      "2024": 0.8216,
+      "2025": 0.385,
+      "2026": 0.1211
+     },
+     "share_of_days_two_sided_by_year": {
+      "2013": 0.0,
+      "2014": 0.0,
+      "2015": 0.0,
+      "2016": 0.0,
+      "2017": 0.0,
+      "2018": 0.0,
+      "2019": 0.0,
+      "2020": 0.0,
+      "2021": 0.0,
+      "2022": 0.0,
+      "2023": 0.2782,
+      "2024": 0.9959,
+      "2025": 1.0,
+      "2026": 0.9954
+     }
+    },
+    "mep": {
+     "first_two_sided_quote": "2023-09-08",
+     "mean_cost_pct_by_year": {
+      "2023": 0.731,
+      "2024": 0.4461,
+      "2025": 0.4532,
+      "2026": 0.4433
+     },
+     "share_of_days_two_sided_by_year": {
+      "2018": 0.0,
+      "2019": 0.0,
+      "2020": 0.0,
+      "2021": 0.0,
+      "2022": 0.0,
+      "2023": 0.3115,
+      "2024": 1.0,
+      "2025": 1.0,
+      "2026": 0.9954
+     }
+    },
+    "official": {
+     "first_two_sided_quote": "2013-04-05",
+     "mean_cost_pct_by_year": {
+      "2013": 1.165,
+      "2014": 11.1111,
+      "2015": 10.0,
+      "2016": 6.5641,
+      "2017": 5.8366,
+      "2018": 4.4116,
+      "2019": 5.8604,
+      "2020": 7.1258,
+      "2021": 5.9649,
+      "2022": 4.8938,
+      "2023": 4.336,
+      "2024": 4.2827,
+      "2025": 3.7202,
+      "2026": 3.4005
+     },
+     "share_of_days_two_sided_by_year": {
+      "2011": 0.0,
+      "2012": 0.0,
+      "2013": 0.0041,
+      "2014": 0.1051,
+      "2015": 0.0307,
+      "2016": 0.2912,
+      "2017": 0.5462,
+      "2018": 0.7854,
+      "2019": 1.0,
+      "2020": 1.0,
+      "2021": 1.0,
+      "2022": 1.0,
+      "2023": 0.9962,
+      "2024": 0.9122,
+      "2025": 1.0,
+      "2026": 1.0
+     }
+    }
+   },
+   "source_agreement_on_blue_mid": {
+    "note": "identical for 2011-2022, so the two sources are independent evidence only from 2023",
+    "overlapping_days": 3974,
+    "share_identical_2011_2022": 1.0,
+    "since_2023": {
+     "days": 1000,
+     "largest_gaps": {
+      "2023-10-19": 0.1517,
+      "2023-10-20": 0.3202,
+      "2024-04-22": 0.025
+     },
+     "median_abs_gap": 0.0,
+     "p95_abs_gap": 0.0147,
+     "share_identical": 0.615,
+     "share_within_3pct": 0.998
+    }
+   },
+   "study_start": "2019-01-01",
+   "what_this_is": "a study of aggregator-collected dealer quotes in a restricted, partly informal market; the bid/ask spread is charged from the data",
+   "window": {
+    "end": "2026-11-01",
+    "interval": "1d",
+    "start": "2011-01-01"
+   }
+  }
+ }
+}

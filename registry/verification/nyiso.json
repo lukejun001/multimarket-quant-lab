@@ -1,0 +1,178 @@
+{
+ "data": {
+  "adapter": "nyiso",
+  "checked_at": "2026-11-21T06:45:40Z",
+  "checks": [
+   {
+    "end": "2022-12-01",
+    "first_ts": "2022-11-01T00:00:00+00:00",
+    "interval": "1h",
+    "kind": "curve",
+    "last_ts": "2022-11-30T23:00:00+00:00",
+    "ok": true,
+    "rows": 720,
+    "sha256": "3e72d2d08246dab40ec1502262247eaf291b7575965bba6db6c371bcc1e9cfdf",
+    "start": "2022-11-01",
+    "symbol": "N.Y.C."
+   },
+   {
+    "end": "2022-03-15",
+    "first_ts": "2022-03-12T00:00:00+00:00",
+    "interval": "5m",
+    "kind": "curve",
+    "last_ts": "2022-03-14T23:55:00+00:00",
+    "ok": true,
+    "rows": 906,
+    "sha256": "07c1c2e680485d27e849801d83a3125ed6010d0465bae292891436893e74ab06",
+    "start": "2022-03-12",
+    "symbol": "WEST"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "spread"
+  ],
+  "n_periods": 17520,
+  "n_trades": 17136,
+  "ok": true,
+  "ran_at": "2026-11-21T06:45:44Z",
+  "seconds": 1.0,
+  "summary": {
+   "comparison": {
+    "always_long_da_net": {
+     "fees_usd": 2335.4159999999997,
+     "gross_pnl_usd": 18941.409999999996,
+     "hour_win_rate": 0.3613013698630137,
+     "mwh_traded": 17520.0,
+     "pnl_per_mwh_usd": 0.947830707762557,
+     "ruined": false,
+     "total_pnl_usd": 16605.993999981554,
+     "worst_hour_pnl_usd": -200.35330000000002,
+     "worst_hour_utc": "2023-07-28T20:00:00+00:00"
+    },
+    "always_short_da_net": {
+     "fees_usd": 2335.4159999999997,
+     "gross_pnl_usd": -18941.409999999996,
+     "hour_win_rate": 0.6259703196347032,
+     "mwh_traded": 17520.0,
+     "pnl_per_mwh_usd": -1.2144307077625567,
+     "ruined": false,
+     "total_pnl_usd": -21276.82600002084,
+     "worst_hour_pnl_usd": -2903.0433000000003,
+     "worst_hour_utc": "2022-12-24T12:00:00+00:00"
+    },
+    "rule_net": {
+     "fees_usd": 2284.2288,
+     "gross_pnl_usd": -10809.11,
+     "hour_win_rate": 0.5179738562091504,
+     "mwh_traded": 17136.0,
+     "pnl_per_mwh_usd": -0.76408373015873,
+     "ruined": false,
+     "total_pnl_usd": -13093.338800018071,
+     "worst_hour_pnl_usd": -2903.0433000000003,
+     "worst_hour_utc": "2022-12-24T12:00:00+00:00"
+    },
+    "rule_without_schedule_1_charge": {
+     "fees_usd": 0.0,
+     "gross_pnl_usd": -10809.11,
+     "hour_win_rate": 0.5246265172735761,
+     "mwh_traded": 17136.0,
+     "pnl_per_mwh_usd": -0.6307837301587302,
+     "ruined": false,
+     "total_pnl_usd": -10809.109999999055,
+     "worst_hour_pnl_usd": -2902.9100000000003,
+     "worst_hour_utc": "2022-12-24T12:00:00+00:00"
+    }
+   },
+   "cost_model": {
+    "fee_per_unit": 0.1333,
+    "max_participation": 1.0,
+    "notes": "PUBLISHED FACT: NYISO's 'Non-Physical Schedule 1 Rates for 2024' posting charges virtual resources $0.1333 per cleared MWh (read directly from the posting). ESTIMATE: that 2024 rate is applied to every year; NYISO's earlier postings show lower rates (about $0.085 per cleared MWh in the 2016-2022 postings, as reported by a web search and not re-read), so older years are slightly over-charged. ASSUMPTION: no other per-MWh charge is modelled \u2014 any uplift or residual allocation to virtual transactions is not included and was not verified. No spread or slippage is modelled because a cleared virtual bid settles at the published day-ahead price against the published time-weighted real-time price; the unmodelled risk is the bid not clearing. COLLATERAL (from NYISO stakeholder and FERC documents of 2005-2007 found by search; the current Services Tariff section 26.4 was not re-read): a customer must pass NYISO's credit qualification and post credit support before bidding; the virtual-transaction requirement is a dollar amount per MWh of bids, set per zone from the 97th percentile of the day-ahead vs real-time price difference and reviewed periodically, multiplied by the MWh the customer wants to be able to bid. The spread engine does not simulate collateral.",
+    "settlement": "cash, per delivery hour, on NYISO's weekly invoices (credit support posted in advance)",
+    "sources": [
+     "https://www.nyiso.com/documents/20142/39240890/2024-Sched-One-Posting-non-Physical-for-posting.pdf/e0e5b9a6-04b4-e0c3-bb08-ebf489192f83",
+     "https://www.nyiso.com/documents/20142/3035389/Virtual-Trading-Settlements.pdf/2e4e8a27-b4b1-a0e1-b376-0cab32b93180",
+     "https://www.nyiso.com/documents/20142/1394376/LECG_VT_Collateral_Policy_Report_1-31-06.pdf/600cb5c7-de6f-1684-20d7-c2ee34b695a0"
+    ]
+   },
+   "costs": {
+    "fees": 2284.2288,
+    "spread_slippage_impact": 0.0
+   },
+   "data": [
+    {
+     "fetched_at": "2026-11-21T01:06:04Z",
+     "first_ts": "2022-01-01T05:00:00+00:00",
+     "last_ts": "2024-01-01T04:00:00+00:00",
+     "rows": 17520,
+     "sha256": "1c3641ab794679c0f26d84deddab96e96d3f5d9d2753f4d6c6cb3e69bbcb509b",
+     "symbol": "N.Y.C."
+    }
+   ],
+   "engines": [
+    "spread"
+   ],
+   "fidelity": "settlement",
+   "headline": {
+    "fees_usd": 2284.2288,
+    "gross_pnl_usd": -10809.11,
+    "hour_win_rate": 0.5179738562091504,
+    "mwh_traded": 17136.0,
+    "pnl_per_mwh_usd": -0.76408373015873,
+    "ruined": false,
+    "total_pnl_usd": -13093.338800018071,
+    "worst_hour_pnl_usd": -2903.0433000000003,
+    "worst_hour_utc": "2022-12-24T12:00:00+00:00"
+   },
+   "instrument": "nyiso:N.Y.C.",
+   "limitation": "Research on public settlement prices: an individual cannot place virtual bids (NYISO market-participant registration and collateral are required). Every bid is assumed to clear at the published price.",
+   "market": "power",
+   "metrics": {
+    "cagr": -0.0065682402902618175,
+    "calmar": -0.28220107403322947,
+    "gross_pnl": -10809.11,
+    "hit_rate": 0.5179738562091504,
+    "kurtosis": 1134.6709611511415,
+    "max_drawdown": -0.02327503647093987,
+    "n_periods": 17520,
+    "period_win_rate": 0.5179738562091504,
+    "pnl_per_unit": -0.76408373015873,
+    "psr_vs_zero": 0.03477412534205826,
+    "ruined": false,
+    "sharpe": -1.2358752658178251,
+    "sharpe_per_period": -0.013204519050803994,
+    "skew": -9.238630556962036,
+    "sortino": -1.088530833689554,
+    "total_pnl": -13093.338800018071,
+    "total_return": -0.013093338800012955,
+    "units_traded": 17136.0,
+    "volatility": 0.005320718522245155,
+    "worst_period_pnl": -2903.0433000000003,
+    "years": 2.0
+   },
+   "n_trades": 17136,
+   "price_facts": {
+    "hours": 17520,
+    "hours_flat": 384,
+    "hours_long": 7615,
+    "hours_short": 9521,
+    "hours_with_both_prices": 17520,
+    "hours_with_negative_real_time": 6,
+    "max_real_time": 3121.07,
+    "mean_day_ahead": 59.19255764840183,
+    "mean_real_time": 60.273688356164385,
+    "mean_rt_minus_da": 1.081130707762557,
+    "share_of_hours_rt_above_da": 0.3675228310502283
+   },
+   "rule": "per local hour-of-day: sign of the trailing 30-day mean of (real-time - day-ahead), 1 MW, decided from data through D-2",
+   "window": {
+    "end": "2024-01-01T05:00",
+    "interval": "1h",
+    "start": "2022-01-01T05:00"
+   }
+  }
+ }
+}

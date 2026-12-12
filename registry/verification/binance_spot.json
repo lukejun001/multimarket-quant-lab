@@ -1,0 +1,130 @@
+{
+ "data": {
+  "adapter": "binance_spot",
+  "checked_at": "2026-11-21T06:39:25Z",
+  "checks": [
+   {
+    "end": "2024-01-01",
+    "first_ts": "2021-01-01T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2023-12-31T00:00:00+00:00",
+    "ok": true,
+    "rows": 1095,
+    "sha256": "78b5ba70f872fc8acb66e8664dcddeceaa47a820b13ccbce7f894451af2f49c5",
+    "start": "2021-01-01",
+    "symbol": "BTCUSDT"
+   },
+   {
+    "end": "2024-03-08",
+    "first_ts": "2024-03-01T00:00:00+00:00",
+    "interval": "1h",
+    "kind": "bars",
+    "last_ts": "2024-03-07T23:00:00+00:00",
+    "ok": true,
+    "rows": 168,
+    "sha256": "e8239a5c4e01c6bb730bef874be6b670e25638f6e48e32c95ccbaa905a0e7987",
+    "start": "2024-03-01",
+    "symbol": "ETHUSDT"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "vector"
+  ],
+  "n_periods": 1460,
+  "n_trades": 1637,
+  "ok": true,
+  "ran_at": "2026-11-21T06:39:27Z",
+  "seconds": 2.2,
+  "summary": {
+   "comparison": {
+    "buy_and_hold_net": {
+     "annual_turnover": 0.24965103946006145,
+     "cagr": 0.37779514180294615,
+     "max_drawdown": -0.774337178222366,
+     "sharpe": 0.8072586890337268,
+     "total_return": 2.6036167447870158
+    },
+    "ts_momentum_frictionless": {
+     "annual_turnover": 19.888793806183365,
+     "cagr": 0.2773996469202882,
+     "max_drawdown": -0.6001050179592801,
+     "sharpe": 0.7764239612409332,
+     "total_return": 1.6626075989266225
+    },
+    "ts_momentum_net": {
+     "annual_turnover": 19.88092105755122,
+     "cagr": 0.2397776362623707,
+     "max_drawdown": -0.6147934356066376,
+     "sharpe": 0.7084022816442919,
+     "total_return": 1.362518359955514
+    }
+   },
+   "costs": {
+    "borrow": 0.0,
+    "fees": 122496.30786552098,
+    "financing": 0.0,
+    "funding": 0.0,
+    "spread_slippage_impact": 62755.698119372326
+   },
+   "data": [
+    {
+     "fetched_at": "2026-11-20T23:22:33Z",
+     "first_ts": "2021-01-01T00:00:00+00:00",
+     "last_ts": "2024-12-31T00:00:00+00:00",
+     "rows": 1461,
+     "sha256": "4dae62f228aa102a6b9e9b41e9c59df21268cc28bc4d6fba437573c787db9807",
+     "symbol": "BTCUSDT"
+    },
+    {
+     "fetched_at": "2026-11-20T23:22:33Z",
+     "first_ts": "2021-01-01T00:00:00+00:00",
+     "last_ts": "2024-12-31T00:00:00+00:00",
+     "rows": 1461,
+     "sha256": "ccec8dd5005654141fe4a5a2aadc7c9aa3dd38664e068fe101d4a65b613a5249",
+     "symbol": "ETHUSDT"
+    }
+   ],
+   "engines": [
+    "vector"
+   ],
+   "fidelity": "bars",
+   "instruments": [
+    "binance_spot:BTCUSDT",
+    "binance_spot:ETHUSDT"
+   ],
+   "market": "crypto_spot",
+   "metrics": {
+    "annual_turnover": 19.88092105755122,
+    "avg_gross_exposure": 0.5462014197423858,
+    "cagr": 0.2397776362623707,
+    "calmar": 0.3900133319181815,
+    "hit_rate": 0.48404255319148937,
+    "kurtosis": 8.685806860034525,
+    "max_drawdown": -0.6147934356066376,
+    "n_periods": 1460,
+    "psr_vs_zero": 0.92198511707711,
+    "sharpe": 0.7084022816442919,
+    "sharpe_per_period": 0.03707947010301126,
+    "skew": 0.15600477349450517,
+    "sortino": 0.8243371893336023,
+    "total_cost_frac_of_capital": 0.1852520059848933,
+    "total_return": 1.362518359955514,
+    "unfilled_turnover": 0.0,
+    "volatility": 0.43973625690194834,
+    "years": 4.0
+   },
+   "n_trades": 1637,
+   "rows": 1460,
+   "window": {
+    "end": "2025-01-01",
+    "interval": "1d",
+    "start": "2021-01-01"
+   }
+  }
+ }
+}

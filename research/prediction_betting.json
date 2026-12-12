@@ -1,0 +1,1749 @@
+{
+  "topic": "prediction_betting",
+  "checked_at": "2026-11-20",
+  "environment": {
+    "machine": "Windows 11, US IP (Polymarket geoblock endpoint reports country US)",
+    "python": "3.12.6, requests 2.34.2, pandas 3.1.1",
+    "user_agent": "Mozilla/5.0 (compatible; research-client/1.0)",
+    "method": "verified=true only where a request made in this session returned real historical rows; counts and timestamps are as observed. Timestamps UTC unless an offset is shown."
+  },
+  "summary": {
+    "verified_keyless_by_market_type": {
+      "prediction_market": [
+        "forecastex_daily_files",
+        "futuur",
+        "hf_kalshi_bbo",
+        "hf_polymarket_l2",
+        "hf_polymarket_snapshots",
+        "hyperliquid_outcomes",
+        "kaggle_anonymous",
+        "kalshi_public",
+        "limitless",
+        "manifold",
+        "myriad",
+        "polymarket_clob_prices_history",
+        "polymarket_data_api_v2",
+        "polymarket_gamma",
+        "polymarket_us",
+        "predictit"
+      ],
+      "betting_exchange": [
+        "betfair_au_hub",
+        "betfair_bsp_kaggle_mirror",
+        "betfair_stream_samples_github",
+        "football_data_co_uk"
+      ],
+      "sportsbook_odds": [
+        "betfair_au_hub",
+        "football_data_co_uk",
+        "hf_sports_odds",
+        "nflverse_games",
+        "sportsbookreviewsonline"
+      ],
+      "racing": [
+        "betfair_au_hub",
+        "betfair_bsp_kaggle_mirror",
+        "betfair_stream_samples_github"
+      ]
+    },
+    "blocked_or_gated": [
+      "betdaq_and_us_exchanges",
+      "betfair_bsp_promo",
+      "betfair_historic_data_service",
+      "hf_bulk_listed_only",
+      "matchbook",
+      "metaculus",
+      "misc_pm_unreachable",
+      "pinnacle",
+      "polymarket_clob_book",
+      "polymarket_goldsky_subgraphs",
+      "scrape_only_archives",
+      "smarkets",
+      "sx_bet",
+      "tennis_data_co_uk",
+      "the_odds_api"
+    ],
+    "access_enum_note": "access uses the requested enum. Where reality did not fit (retired Goldsky endpoints, Cloudflare-WAF block on tennis-data, mixed bundles) the closest value is used and the verification notes state the exact HTTP result.",
+    "best_no_account_exchange_backtest": "1) Parser + matching engine validated on the public Betfair PRO/BASIC stream fixtures (flumine tests/resources, NautilusTrader test_data/betfair). 2) Strategy research on BSP: Kaggle mirror eonsky/betfair-sp (2008-2026, win+place, UK/IE/AUS/USA horses and greyhounds) with fills assumed at BSP less commission (2-8% of net market winnings), plus Betfair Australia hub CSVs for best back/lay at the off and traded volumes (ANZ racing 2020-2026, AU sports). 3) For a continuous order-driven venue with real bid/ask history, use Kalshi candles (1-min bid/ask OHLC, trades, settlement back to 2021) as the exchange-style backtest bed; Polymarket trades + HF L2 dumps for depth from 2026-07."
+  },
+  "sources": [
+    {
+      "id": "polymarket_gamma",
+      "name": "Polymarket Gamma API (market/event metadata, incl. closed + resolved)",
+      "market_types": [
+        "prediction_market"
+      ],
+      "data_kinds": [
+        "metadata",
+        "resolution"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "GET https://gamma-api.polymarket.com/markets?closed=true&limit=5&order=volumeNum&ascending=false ; GET /events?closed=true&limit=3&order=volume&ascending=false ; GET /markets?closed=true&limit=3&order=startDate&ascending=true ; GET /markets/keyset?closed=true&limit=3",
+        "status": 200,
+        "rows": 5,
+        "first_ts": "2021-01-18T00:00:00Z (oldest market startDate returned)",
+        "last_ts": "2026-11-20 (live markets)",
+        "notes": "Instrument = market (binary; conditionId + 2 clobTokenIds = YES/NO ERC-1155 tokens); events group markets (negRisk events = mutually exclusive outcome sets, e.g. 'Presidential Election Winner 2024' 17 markets, 'World Cup Winner' 60). Settled markets: closed=true; resolution in outcomePrices (e.g. [\"1\",\"0\"]), umaResolutionStatus=resolved, closedTime. Per-market fields seen: negRisk, orderPriceMinTickSize (0.001), orderMinSize (5), feesEnabled, feeType (e.g. sports_fees_v3), feeSchedule {exponent, rate, takerOnly, rebateRate}, volumeNum, volumeClob/volumeAmm. limit is capped at 100 (asked 1000, got 100); deep offset returns 422 'offset too large, use /markets/keyset' -> keyset pagination required. `closed` defaults to false since 2026-04-09."
+      },
+      "history_depth": "Market metadata back to 2020/2021 (ids from 12; 2021 AMM-era markets present).",
+      "granularity": "n/a (metadata)",
+      "rate_limits": "No key. Docs: IP-based limits, 429 + Retry-After; no number observed.",
+      "python_lib": {
+        "name": "py-clob-client-v2 (trading) / plain requests for Gamma",
+        "maintained": true
+      },
+      "signup": {
+        "url": "https://polymarket.com",
+        "requires": [
+          "none for market data"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Gamma lookup by ?id=57333 (2021 market) returned [] although it appears in the closed listing - old AMM markets are only partially addressable. outcomePrices of a closed market is the settlement vector, not a last trade."
+    },
+    {
+      "id": "polymarket_clob_prices_history",
+      "name": "Polymarket CLOB prices-history (legacy route, still answering)",
+      "market_types": [
+        "prediction_market"
+      ],
+      "data_kinds": [
+        "price_history"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "GET https://clob.polymarket.com/prices-history?market=<YES token of 'Will Donald Trump win the 2024 US Presidential Election?'>&startTs=1729382400&endTs=1730592000&fidelity=1 (also interval=max&fidelity=1440)",
+        "status": 200,
+        "rows": 20154,
+        "first_ts": "2024-10-20T00:00:02Z",
+        "last_ts": "2024-11-02T23:59:02Z",
+        "notes": "1-minute mid/last price points for a market that closed 2 years ago (327 price changes in 1,440 rows on 2024-10-20, so not forward-filled). interval=max&fidelity=1440 gave 307 daily rows 2024-01-05..2024-11-06; interval=max with fidelity 60 or 1 returned 0 rows (must chunk with startTs/endTs). 2023 market ('Is the Room-Temp Superconductor real?') 1-min worked: 4,320 rows 2023-08-01..2023-08-03. 2022 market (Senate control 2022) returned 0 rows at every fidelity -> usable history starts ~early 2023."
+      },
+      "history_depth": "~2023-01 onward observed; nothing for 2022 and earlier markets.",
+      "granularity": "1 minute (fidelity param in minutes) when windowed; price only - no volume, no bid/ask",
+      "rate_limits": "No key; none hit at ~1 req/s.",
+      "python_lib": {
+        "name": "py-clob-client-v2",
+        "maintained": true
+      },
+      "signup": {
+        "url": "https://polymarket.com",
+        "requires": [
+          "none"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "AT RISK: changelog 2026-09-04 says data-api /v2/prices-history 'replaces the CLOB-hosted price history route', and the v2 route returned 0 rows for the same 1-minute 2024 window (see polymarket_data_api_v2). Archive minute history now or rely on HF dumps. Series is a price trace only: cannot reconstruct spread/depth, so fills simulated from it are optimistic."
+    },
+    {
+      "id": "polymarket_data_api_v2",
+      "name": "Polymarket Data API v2 (trades, price history, resolutions, OI, holders)",
+      "market_types": [
+        "prediction_market"
+      ],
+      "data_kinds": [
+        "trades",
+        "price_history",
+        "resolution",
+        "metadata"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "GET https://data-api.polymarket.com/v2/trades?condition=0xdd22472e552920b8438158ea7238bfadfa4f736aa4cee91a6b86c39ead110917&limit=1000 (+3 cursor pages) ; GET /v2/prices-history?token_id=<token>&interval=max ; GET /v2/resolutions?condition=... ; GET /v2/openapi.json",
+        "status": 200,
+        "rows": 4000,
+        "first_ts": "2024-11-06T11:19:39Z",
+        "last_ts": "2024-11-06T15:20:35Z",
+        "notes": "Trades: 1000/page, cursor-only (next_cursor), newest first; each row has side, size, price, timestamp, token_id, outcome, proxy_wallet, transaction_hash. `start`/`end` are honoured only with `user`; condition/event feeds serve a fixed three-year window (per OpenAPI text), so a full market tape means paging backwards from the end. prices-history interval=max -> 615 rows 2024-01-05..2024-11-07 at 12-hour buckets; an explicit 1-minute window on 2024-10-20 (bucket_seconds=60) returned 0 rows. Resolutions endpoint returns UMA status/price/tx hash. v1 (https://data-api.polymarket.com/trades etc.) -> HTTP 410 'Data API v1 has been retired' (retired 2026-11-02)."
+      },
+      "history_depth": "Trades: rolling 3 years for market feeds. Price history: 12h buckets for whole life 'back to 2022'; docs retention floors: raw >=7 days, 5-min >=60 days, 30-min >=90 days.",
+      "granularity": "Trade-level ticks (seconds); price buckets 12h permanent, finer tiers expire",
+      "rate_limits": "No key. 429 + Retry-After under load; no headers returned.",
+      "python_lib": {
+        "name": "none official (polymarket-apis 2.3.0 community, py>=3.12)",
+        "maintained": true
+      },
+      "signup": {
+        "url": "https://polymarket.com",
+        "requires": [
+          "none"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Query param is `condition` not `market` (400 otherwise). Paging 1000 trades/request through a $1.5B market is slow (4 pages covered only 4 hours of election day) - use HF bulk dumps for full tapes. Trades give executed prices/sizes only; no resting-book history."
+    },
+    {
+      "id": "polymarket_clob_book",
+      "name": "Polymarket CLOB live order book / tick size / fee rate",
+      "market_types": [
+        "prediction_market"
+      ],
+      "data_kinds": [
+        "orderbook",
+        "metadata"
+      ],
+      "access": "keyless",
+      "verified": false,
+      "verification": {
+        "request": "GET https://clob.polymarket.com/book?token_id=<active token> ; /tick-size ; /fee-rate ; /markets/<conditionId> ; /sampling-markets",
+        "status": 200,
+        "rows": 62,
+        "first_ts": "2026-11-20T23:07Z (snapshot)",
+        "last_ts": "2026-11-20T23:07Z",
+        "notes": "Endpoint works keyless from the US but returns no HISTORICAL data, hence verified=false under the task rule. Live L2 snapshot only (62 ask levels, min_order_size 5, tick_size 0.001, neg_risk flag). Closed market book -> 404 'No orderbook exists'. /trades and /data/trades -> 401 (API key). /fee-rate -> {base_fee:1000}. No historical book endpoint: order-book history must be self-recorded (websocket) or taken from third-party dumps."
+      },
+      "history_depth": "none (live snapshot)",
+      "granularity": "snapshot",
+      "rate_limits": "CLOB public endpoints generous; order endpoints 200/s sustained per changelog",
+      "python_lib": {
+        "name": "py-clob-client-v2",
+        "maintained": true
+      },
+      "signup": {
+        "url": "https://polymarket.com",
+        "requires": [
+          "none for reads"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "CLOB V2 went live 2026-04-28; V1 SDK (py-clob-client) repo archived 2026-05-25."
+    },
+    {
+      "id": "polymarket_goldsky_subgraphs",
+      "name": "Polymarket Goldsky subgraphs (orderbook / activity / pnl / oi / positions)",
+      "market_types": [
+        "prediction_market"
+      ],
+      "data_kinds": [
+        "trades",
+        "orderbook"
+      ],
+      "access": "free_key",
+      "verified": false,
+      "verification": {
+        "request": "POST https://api.goldsky.com/api/public/project_cl6mb8i9h0003e201j6li0diw/subgraphs/orderbook-subgraph/0.0.1/gn {orderFilledEvents...} (+ activity 0.0.4, pnl 0.0.14, oi 0.0.6, positions 0.0.7)",
+        "status": 429,
+        "rows": 0,
+        "first_ts": null,
+        "last_ts": null,
+        "notes": "Not a geo-block: every subgraph answers HTTP 429 with code ENDPOINT_DEPRECATED: 'This Polymarket subgraph endpoint is paused and deprecated following Polymarket's migration to V2 - the data is stale and incorrect. Stop using it.' Points to Goldsky Edge Data API (https://edge.goldsky.com/data/docs/) - not tested, likely keyed."
+      },
+      "history_depth": "dead",
+      "granularity": "n/a",
+      "rate_limits": "n/a",
+      "python_lib": {
+        "name": "none",
+        "maintained": false
+      },
+      "signup": {
+        "url": "https://edge.goldsky.com/data/docs/",
+        "requires": [
+          "unknown - probably API key"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "access='free_key' is a placeholder: the schema has no 'retired' value. Real state: legacy public endpoints DEPRECATED (not a geo-block); the successor Edge Data API was not tested and is presumed keyed. On-chain OrderFilled logs on Polygon remain the ground truth; pre-V2 history is packaged in HF dataset moose-code/polymarket-onchain-v1."
+    },
+    {
+      "id": "polymarket_us",
+      "name": "Polymarket US (CFTC DCM) public gateway",
+      "market_types": [
+        "prediction_market"
+      ],
+      "data_kinds": [
+        "metadata",
+        "price_history",
+        "orderbook",
+        "resolution"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "GET https://gateway.polymarket.us/v1/price-history?symbol=tec-mls-winner-2026-11-07-clb&fixedInterval=INTERVAL_ALL&fidelity=180 ; GET /v1/markets?limit=3&closed=true ; GET /v1/markets/<slug>/book ; /bbo ; /settlement",
+        "status": 200,
+        "rows": 203,
+        "first_ts": "2026-03-19T00:00:00Z",
+        "last_ts": "2026-11-20T00:00:00Z",
+        "notes": "Book-derived YES (longPrice ~ best ask) and NO (shortPrice ~ 1 - best bid) display prices, so the spread is partly recoverable. Closed market aec-nfl-lac-ten-2025-11-02: 5 daily rows 2025-10-29..2025-11-02, /settlement -> {settlement:1}. Live book returned bid/offer levels. Market fields: orderPriceMinTickSize 0.001, feeCoefficient 0.095, minimumTradeQty. api.polymarket.us/v1/* -> 401 'Missing required API key headers'."
+      },
+      "history_depth": "Markets since launch (id 1 = NFL 2025-11-02). INTERVAL_ALL = 3-hour points for new markets, daily for long ones.",
+      "granularity": "1-min only for last 6h / custom <=24h windows; 5-min last day; 3h/daily beyond",
+      "rate_limits": "20 requests/second/IP public limit (docs)",
+      "python_lib": {
+        "name": "polymarket-us 2.4.1 (MIT)",
+        "maintained": true
+      },
+      "signup": {
+        "url": "https://polymarket.us",
+        "requires": [
+          "US resident account + KYC for API keys/trading (not attempted)"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Separate venue and order book from international Polymarket (fiat USD, DCM/DCO). Old history is coarse (daily) - not enough for intraday fill modelling."
+    },
+    {
+      "id": "kalshi_public",
+      "name": "Kalshi trade-api v2 public market data (live + historical tier)",
+      "market_types": [
+        "prediction_market"
+      ],
+      "data_kinds": [
+        "metadata",
+        "price_history",
+        "trades",
+        "orderbook",
+        "resolution"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "GET https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXFED&status=settled&limit=200 ; /series/KXFED/markets/KXFED-26SEP-T3.75/candlesticks?start_ts=1754490600&end_ts=1789581300&period_interval=1440 ; /markets/trades?ticker=KXFED-26SEP-T3.75&limit=1000 ; /historical/cutoff ; /historical/markets?series_ticker=PRES ; /historical/markets/PRES-2024-KH/candlesticks?...&period_interval=1440 ; /historical/trades?limit=3&max_ts=1625097600",
+        "status": 200,
+        "rows": 396,
+        "first_ts": "2025-08-07T04:00:00Z",
+        "last_ts": "2026-09-16T04:00:00Z",
+        "notes": "Current base URL is api.elections.kalshi.com (trading-api.kalshi.com -> 401 'API has been moved'; api.kalshi.com does not resolve; demo-api.kalshi.co works). Hierarchy series -> events -> markets (binary, $1 notional; `result` yes/no, settlement_ts, settlement_value_dollars, expiration_value, rules_primary). Candles: period_interval 1/60/1440 min with OHLC of trade price AND yes_bid/yes_ask OHLC + volume + open interest (max 5000 candles per request -> 400 otherwise). 1-min: 1,770 rows 2026-09-13..2026-09-16. Trades: 1000/page cursor, taker side, fractional count_fp. Historical tier: cutoff market_settled_ts=2026-09-21, trades_created_ts=2026-09-21; older settled markets only via /historical/* (e.g. /markets/HIGHNY0-21JUL31-T76 -> 404 but /historical/markets/... -> 200). PRES-2024-KH daily candles 108 rows 2024-10-05..2025-01-20; trades 1000 rows 2024-12-04..2025-01-20 (cursor continues). Earliest trade found: HOME-21JUN-T750 2021-06-30T20:09:14Z. 16,768 series listed."
+      },
+      "history_depth": "Trades and markets back to exchange launch (2021-06-30 observed).",
+      "granularity": "1 min / 1 hour / 1 day candles incl. best bid/ask; tick-level trades",
+      "rate_limits": "Unauthenticated limits are lower than account tiers and unpublished; authenticated Basic tier = 200 read / 100 write tokens per second. No rate-limit headers on cacheable market data.",
+      "python_lib": {
+        "name": "kalshi-python-sync / kalshi_python_async 3.36.0 (need Python >=3.13); pykalshi 2.0.0 (MIT, py>=3.9)",
+        "maintained": true
+      },
+      "signup": {
+        "url": "https://kalshi.com/sign-up",
+        "requires": [
+          "account",
+          "US KYC (identity verification) for trading",
+          "API key = Ed25519/RSA key pair created in account settings; demo env has separate keys"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Order book endpoint is live-only (settled market returns empty book) - no historical depth, but candles carry best bid/ask OHLC, which is the best keyless spread history found on any venue. Historical candle JSON uses different field names (price.close vs price.close_dollars). Legacy tickers (FED, INX, HIGHNY) were renamed KX* in 2024-25; old series return nothing from /events."
+    },
+    {
+      "id": "forecastex_daily_files",
+      "name": "ForecastEx (Interactive Brokers) daily CSV files",
+      "market_types": [
+        "prediction_market"
+      ],
+      "data_kinds": [
+        "price_history",
+        "trades",
+        "metadata",
+        "resolution"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "GET https://forecastex.com/api/download?type=prices&date=20261119 ; type=pairs ; type=summary ; S3 listing https://forecastex-public-data.s3.amazonaws.com/?list-type=2&delimiter=/",
+        "status": 200,
+        "rows": 28064,
+        "first_ts": "2026-11-19",
+        "last_ts": "2026-11-19",
+        "notes": "prices file: one row per contract side per day - event_contract, subtype YES/NO, expiration_date, start/high/low/end price, settlement_price, pair_quantity, open_interest, vwap. pairs file = every matched pair (trade) with nanosecond timestamp: 9,709 rows 2026-11-18T16:15:18-06:00..2026-11-19T16:14:45-06:00. Earliest file that exists: 20240805 (228 price rows; 20240701 -> 404). Date must be YYYYMMDD (dashed -> 404). Public S3 bucket lists prefixes daily_summary/, pairs/, prices/, liquidity_rewards/, product_filings/, supplemental_data/."
+      },
+      "history_depth": "2024-08-05 to present (~830 daily files)",
+      "granularity": "daily OHLC + full trade (pair) tape; no order book",
+      "rate_limits": "none stated; static files",
+      "python_lib": {
+        "name": "none",
+        "maintained": false
+      },
+      "signup": {
+        "url": "https://forecastex.com/data",
+        "requires": [
+          "none for data; IBKR account to trade"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "ForecastEx has no sell-to-close: a 'pair' is a YES buyer matched with a NO buyer, so volumes are pair counts. Thin markets - most rows have zero pair_quantity."
+    },
+    {
+      "id": "manifold",
+      "name": "Manifold Markets API (play money)",
+      "market_types": [
+        "prediction_market"
+      ],
+      "data_kinds": [
+        "metadata",
+        "trades",
+        "resolution",
+        "price_history"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "GET https://api.manifold.markets/v0/bets?contractId=1sfbjcTu6zgqjCVjqWA2&limit=1000&order=asc ; GET /v0/search-markets?filter=resolved&sort=most-popular&limit=3&contractType=BINARY ; GET /v0/markets?limit=1000&sort=created-time&order=asc",
+        "status": 200,
+        "rows": 1000,
+        "first_ts": "2023-07-25T20:54:28Z",
+        "last_ts": "2023-07-26T09:16:33Z",
+        "notes": "Every bet carries probBefore/probAfter, amount, shares, fees, fills (limit-order matches), so the full price path is reconstructable from the bet tape. Markets list ascending starts 2021-12-17. Market object: mechanism cpmm-1, outcomeType, resolution, resolutionProbability, resolutionTime, pool, p, totalLiquidity, token=MANA."
+      },
+      "history_depth": "2021-12 to present, complete bet history",
+      "granularity": "tick (every bet)",
+      "rate_limits": "500 requests/minute per IP (docs)",
+      "python_lib": {
+        "name": "manifoldpy 1.1.2 (last release 2023 - stale); use requests",
+        "maintained": false
+      },
+      "signup": {
+        "url": "https://manifold.markets",
+        "requires": [
+          "none for reads; API key for writes"
+        ],
+        "automation_forbidden_in_terms": "no"
+      },
+      "caveats": "Play money (mana): no cash payoff, shallow AMM liquidity, prices move a lot per bet - good for calibration/forecasting research, not for execution realism. Commercial AI/ML training use needs a licence; bots via API are explicitly permitted, scraping outside the API is forbidden."
+    },
+    {
+      "id": "predictit",
+      "name": "PredictIt public market data",
+      "market_types": [
+        "prediction_market"
+      ],
+      "data_kinds": [
+        "metadata",
+        "price_history"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "GET https://www.predictit.org/api/marketdata/all/ ; GET https://www.predictit.org/api/Public/GetMarketChartData/8152?timespan=90d&maxContracts=6&isTimespanInHours=false",
+        "status": 200,
+        "rows": 42,
+        "first_ts": "2026-11-13",
+        "last_ts": "2026-11-19",
+        "notes": "144 open markets with live best buy/sell YES/NO and last trade. Undocumented chart endpoint returns daily OHLC + tradeVolume but only 7 days x 6 contracts even when 90d is requested; 24h mode gives 144 hourly rows. It also works for closed market ids (7456 '2024 presidential winner' -> 2024-12-11..2024-12-17; 3698 -> 2020-12-12..2020-12-18) but again only the final week."
+      },
+      "history_depth": "7 days per market (final week for closed ones)",
+      "granularity": "daily OHLC+volume, hourly for 24h",
+      "rate_limits": "API docs ask for max 1 request/minute updates",
+      "python_lib": {
+        "name": "none",
+        "maintained": false
+      },
+      "signup": {
+        "url": "https://www.predictit.org",
+        "requires": [
+          "none for data"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "No keyless deep history; multi-year PredictIt archives exist only as third-party research dumps (not located/tested this session). PredictIt fee and position-limit rules were not verified this session."
+    },
+    {
+      "id": "metaculus",
+      "name": "Metaculus API (forecasts, not tradable)",
+      "market_types": [
+        "prediction_market"
+      ],
+      "data_kinds": [
+        "metadata",
+        "resolution"
+      ],
+      "access": "free_key",
+      "verified": false,
+      "verification": {
+        "request": "GET https://www.metaculus.com/api/posts/?limit=2&statuses=resolved ; GET https://www.metaculus.com/api2/questions/?limit=2&status=resolved",
+        "status": 403,
+        "rows": 0,
+        "first_ts": null,
+        "last_ts": null,
+        "notes": "'Permission Error: The API is only available to authenticated users. Please create an account and use your API token.'"
+      },
+      "history_depth": "n/a",
+      "granularity": "n/a",
+      "rate_limits": "n/a",
+      "python_lib": {
+        "name": "none",
+        "maintained": false
+      },
+      "signup": {
+        "url": "https://www.metaculus.com/accounts/signup/",
+        "requires": [
+          "account + API token"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Forecast aggregation site, no market mechanics. Useful only as an external probability benchmark."
+    },
+    {
+      "id": "limitless",
+      "name": "Limitless Exchange (Base) public API",
+      "market_types": [
+        "prediction_market"
+      ],
+      "data_kinds": [
+        "metadata",
+        "price_history",
+        "orderbook",
+        "trades"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "GET https://api.limitless.exchange/markets/us-national-bitcoin-reserve-before-2027-1767888370276/historical-price?interval=all ; /orderbook ; /events?limit=5 ; GET /markets/active ; /markets/search?query=bitcoin",
+        "status": 200,
+        "rows": 632,
+        "first_ts": "2026-01-09T00:00:00Z",
+        "last_ts": "2026-11-20T12:00:00Z",
+        "notes": "interval options and observed rows: 1h=60 (1-min), 6h=72 (5-min), 1d=96 (15-min), 1w=336 (30-min), 1m=180 (4h), all=632 (12h). Live order book and recent fills (/events) keyless. /markets/resolved -> 401 Authentication required, so settled markets cannot be enumerated without a login."
+      },
+      "history_depth": "Per-market life; coarse (12h) beyond a month",
+      "granularity": "1 min (last hour) to 12h",
+      "rate_limits": "unknown",
+      "python_lib": {
+        "name": "none",
+        "maintained": false
+      },
+      "signup": {
+        "url": "https://limitless.exchange",
+        "requires": [
+          "wallet login for resolved list/trading"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Small volumes (tens to thousands of USD per market). Resolved-market enumeration is gated."
+    },
+    {
+      "id": "myriad",
+      "name": "Myriad Markets API v2",
+      "market_types": [
+        "prediction_market"
+      ],
+      "data_kinds": [
+        "metadata",
+        "price_history",
+        "resolution"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "GET https://api-v2.myriadprotocol.com/markets?state=resolved&limit=3 ; GET https://api-v2.myriadprotocol.com/markets/who-wins-worlds-2025",
+        "status": 200,
+        "rows": 159,
+        "first_ts": "2025-10-14T00:00:00Z",
+        "last_ts": "2025-11-09T08:00:00Z",
+        "notes": "286,669 markets in state=resolved (pagination total). Market detail embeds per-outcome price_charts: 24h=288 pts (5-min), 7d=336 (30-min), 30d/all=159 (4h) for a resolved market; resolvedOutcomeId, fees, liquidity, volume present. api-v1 -> 400 'No token provided'."
+      },
+      "history_depth": "Per-market life at 4h; finer only for final 24h/7d",
+      "granularity": "5 min / 30 min / 4 h",
+      "rate_limits": "unknown",
+      "python_lib": {
+        "name": "none",
+        "maintained": false
+      },
+      "signup": {
+        "url": "https://myriad.markets",
+        "requires": [
+          "none for reads"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Mostly points/low-stake AMM markets across several chains (networkId 2741 = Abstract); volume numbers are in token base units."
+    },
+    {
+      "id": "futuur",
+      "name": "Futuur API v1",
+      "market_types": [
+        "prediction_market"
+      ],
+      "data_kinds": [
+        "metadata",
+        "price_history",
+        "resolution"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "GET https://api.futuur.com/api/v1/markets/166905/price_history/?currency_mode=real_money ; GET https://api.futuur.com/api/v1/markets/?limit=2&resolved_only=true",
+        "status": 200,
+        "rows": null,
+        "first_ts": "2023-01-03T15:14:37Z",
+        "last_ts": "2026-11 (last point not printed)",
+        "notes": "price_history returns irregular event-time points per outcome (y = percent) in both real_money and play_money modes; row count not recorded (9.9 KB real-money / 29.5 KB play-money payload). resolved_only=true lists 224,449 resolved markets. `status=resolved` filter is ignored (returned open markets)."
+      },
+      "history_depth": "Per-market life (2023 seen)",
+      "granularity": "irregular (per price change)",
+      "rate_limits": "unknown",
+      "python_lib": {
+        "name": "none",
+        "maintained": false
+      },
+      "signup": {
+        "url": "https://futuur.com",
+        "requires": [
+          "none for reads; key pair for trading"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Low liquidity AMM; real-money side is crypto-denominated."
+    },
+    {
+      "id": "hyperliquid_outcomes",
+      "name": "Hyperliquid outcome markets (info API)",
+      "market_types": [
+        "prediction_market"
+      ],
+      "data_kinds": [
+        "metadata",
+        "price_history",
+        "orderbook"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "POST https://api.hyperliquid.xyz/info {type:outcomeMeta} ; {type:candleSnapshot, req:{coin:'#372860', interval:'1h', startTime:now-7d, endTime:now}} ; {type:l2Book, coin:'#372860'}",
+        "status": 200,
+        "rows": 114,
+        "first_ts": "2026-11-16T06:00:00Z",
+        "last_ts": "2026-11-20T23:00:00Z",
+        "notes": "outcomeMeta: 311 outcomes, 26 questions, 4 deployers, quoteToken USDC. Coin naming '#<outcomeId><side>' (side 0=Yes, 1=No): #372860/#372861 prices sum to 1. Standard candleSnapshot (OHLCV + trade count) and l2Book work for outcome coins."
+      },
+      "history_depth": "Life of each outcome (days-weeks); settled outcome enumeration not found",
+      "granularity": "1m..1d candles (standard Hyperliquid, 5000-candle cap)",
+      "rate_limits": "Hyperliquid IP weight limits (1200/min)",
+      "python_lib": {
+        "name": "hyperliquid-python-sdk (not evaluated)",
+        "maintained": true
+      },
+      "signup": {
+        "url": "https://app.hyperliquid.xyz",
+        "requires": [
+          "none for reads"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "New product (templates: sports participants, binaryPrice on perps). No verified way to list expired outcomes -> history must be captured while live."
+    },
+    {
+      "id": "smarkets",
+      "name": "Smarkets API v3 (exchange incl. politics)",
+      "market_types": [
+        "betting_exchange",
+        "prediction_market"
+      ],
+      "data_kinds": [
+        "metadata",
+        "orderbook",
+        "odds"
+      ],
+      "access": "keyless",
+      "verified": false,
+      "verification": {
+        "request": "GET https://api.smarkets.com/v3/events/?state=upcoming&type=football_match&limit=2&sort=id ; /v3/events/45394260/markets/ ; /v3/markets/172723140/quotes/ ; /last_executed_prices/ ; /volumes/ ; GET /v3/events/?state=settled&limit=3",
+        "status": 200,
+        "rows": 0,
+        "first_ts": null,
+        "last_ts": null,
+        "notes": "Reachable from the US and keyless for LIVE data: events, markets, contracts, 3-level quotes (price in basis points of probability, quantity), last executed prices, volumes. But state=settled returned 0 events for every filter tried and there is no price-history endpoint, so no historical data came back -> verified=false for history."
+      },
+      "history_depth": "none via API",
+      "granularity": "live snapshot",
+      "rate_limits": "unknown (docs: be polite; login for trading)",
+      "python_lib": {
+        "name": "none maintained (PyPI 'smarkets' absent)",
+        "maintained": false
+      },
+      "signup": {
+        "url": "https://smarkets.com",
+        "requires": [
+          "UK/EU-style account + KYC for trading; not available to US residents"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Useful only for forward recording of politics/sports books. Commission 2% standard (unverified this session)."
+    },
+    {
+      "id": "sx_bet",
+      "name": "SX Bet API",
+      "market_types": [
+        "betting_exchange"
+      ],
+      "data_kinds": [
+        "metadata"
+      ],
+      "access": "keyless",
+      "verified": false,
+      "verification": {
+        "request": "GET https://api.sx.bet/markets/active?pageSize=2 ; GET https://api.sx.bet/sports ; GET https://api.sx.bet/trades?pageSize=5&settled=true",
+        "status": 200,
+        "rows": 0,
+        "first_ts": null,
+        "last_ts": null,
+        "notes": "Active markets and sports list keyless from the US. The trades path guessed returned 404 and /markets/find needs explicit marketHashes - no historical rows retrieved."
+      },
+      "history_depth": "unknown",
+      "granularity": "unknown",
+      "rate_limits": "unknown",
+      "python_lib": {
+        "name": "none",
+        "maintained": false
+      },
+      "signup": {
+        "url": "https://sx.bet",
+        "requires": [
+          "wallet"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Crypto sports exchange; history endpoints exist in docs but were not successfully exercised."
+    },
+    {
+      "id": "misc_pm_unreachable",
+      "name": "Drift BET / Zeitgeist / Augur / Omen / Insight Prediction / Crypto.com / Robinhood / predict.fun / Opinion",
+      "market_types": [
+        "prediction_market"
+      ],
+      "data_kinds": [
+        "metadata"
+      ],
+      "access": "account_kyc",
+      "verified": false,
+      "verification": {
+        "request": "GET data.api.drift.trade, mainnet-beta.api.drift.trade, dlob.drift.trade ; processor.rpc-0.zeitgeist.pm/graphql ; api.thegraph.com/subgraphs/name/augurproject/augur-v2 and protofire/omen-xdai ; insightprediction.com/api/markets ; api.predict.fun/v1/markets ; proxy.opinion.trade:8443/openapi/market ; crypto.com/us/prediction ; api.robinhood.com/prediction_markets/",
+        "status": null,
+        "rows": 0,
+        "first_ts": null,
+        "last_ts": null,
+        "notes": "Drift: all three hosts fail DNS (NameResolutionError). Zeitgeist indexer: connect timeout. Augur/Omen hosted-service subgraphs: redirect to error.thegraph.com which no longer resolves; gateway.thegraph.com answers 'auth error: missing authorization header' (API key needed). Insight Prediction: /api/markets redirects to /login. predict.fun: 401 unauthorized. Opinion: 200 keyless market list (live only, history not tested). Crypto.com and Robinhood: marketing pages only (200), guessed API paths 404 - no public data API. IBKR ForecastTrader has no public API; use ForecastEx files."
+      },
+      "history_depth": "n/a",
+      "granularity": "n/a",
+      "rate_limits": "n/a",
+      "python_lib": {
+        "name": "none",
+        "maintained": false
+      },
+      "signup": {
+        "url": "",
+        "requires": [
+          "varies"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Legacy on-chain venues (Augur v1/v2, Omen, Zeitgeist) have no working keyless indexer today; data would need a paid Graph gateway key or raw chain logs."
+    },
+    {
+      "id": "hf_polymarket_l2",
+      "name": "HuggingFace: Houroux/polymarket-l2-history (order-book level history)",
+      "market_types": [
+        "prediction_market"
+      ],
+      "data_kinds": [
+        "orderbook",
+        "trades",
+        "metadata"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "GET https://huggingface.co/datasets/Houroux/polymarket-l2-history/resolve/main/analytics/book_levels/date=2026-07-22/00000000000000000002__market_ws__2026__07__22__market_ws-20260722T213715.464309Z-2345-0001.parquet",
+        "status": 200,
+        "rows": 58326,
+        "first_ts": "2026-07-22T21:32:10Z",
+        "last_ts": "2026-07-22T21:44:17Z",
+        "notes": "Columns: sequence, received_at_ns, exchange_timestamp_ms, market (conditionId), asset_id, side, price, size, source_rank -> websocket L2 book levels. Repo: >100,000 files, >=180 GB, folders analytics/{book_levels,events,markets}, market_ws/, rtds/, sports_ws/; last modified 2026-11-20; license 'other'."
+      },
+      "history_depth": "2026-07-22 onward (collector start)",
+      "granularity": "per websocket book update (ms)",
+      "rate_limits": "HF anonymous download limits",
+      "python_lib": {
+        "name": "pyarrow / pandas",
+        "maintained": true
+      },
+      "signup": {
+        "url": "https://huggingface.co/datasets/Houroux/polymarket-l2-history",
+        "requires": [
+          "none"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Licence 'other' - read the card before redistribution. Only ~4 months deep; one file is ~12 minutes of the firehose."
+    },
+    {
+      "id": "hf_polymarket_snapshots",
+      "name": "HuggingFace: trentmkelly/polymarket_historical_data (book snapshots)",
+      "market_types": [
+        "prediction_market"
+      ],
+      "data_kinds": [
+        "orderbook",
+        "metadata"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "GET https://huggingface.co/datasets/trentmkelly/polymarket_historical_data/resolve/main/data/market_snapshots/date=2026-07-23/20260723T133247Z.parquet",
+        "status": 200,
+        "rows": 200,
+        "first_ts": "2026-07-23T13:20:10Z",
+        "last_ts": "2026-07-23T13:33:22Z",
+        "notes": "Columns: market_id, asset_id, outcome, collected_at, source_timestamp, best_bid, best_ask, bids_json, asks_json (full depth arrays), external_prices_json. 86,349 files, 52.9 GB, CC-BY-4.0, configs market_snapshots / order_book_depth / top_holders, last modified 2026-11-15, most-downloaded Polymarket dataset (181k)."
+      },
+      "history_depth": "2026-07 onward in the files sampled (earlier coverage not checked)",
+      "granularity": "~5-6 minute snapshots of top markets",
+      "rate_limits": "HF anonymous limits",
+      "python_lib": {
+        "name": "pyarrow / datasets",
+        "maintained": true
+      },
+      "signup": {
+        "url": "https://huggingface.co/datasets/trentmkelly/polymarket_historical_data",
+        "requires": [
+          "none"
+        ],
+        "automation_forbidden_in_terms": "no"
+      },
+      "caveats": "Snapshot cadence is minutes, not ticks - fine for depth-aware slippage curves, not for queue-position modelling."
+    },
+    {
+      "id": "hf_bulk_listed_only",
+      "name": "HuggingFace bulk dumps listed but not downloaded (too large)",
+      "market_types": [
+        "prediction_market"
+      ],
+      "data_kinds": [
+        "trades",
+        "metadata",
+        "orderbook"
+      ],
+      "access": "keyless",
+      "verified": false,
+      "verification": {
+        "request": "GET https://huggingface.co/api/datasets/<id>?blobs=true",
+        "status": 200,
+        "rows": 0,
+        "first_ts": null,
+        "last_ts": null,
+        "notes": "File listings only (no rows fetched, hence verified=false): SII-WANGZJ/Polymarket_data 279 GB (markets.parquet 0.5 GB, trades.parquet 45.8 GB, orderfilled.parquet 127 GB, quant.parquet 44.7 GB; no licence tag); moose-code/polymarket-onchain-v1 127 GB CC-BY-4.0 (on-chain V1 events by month incl. fee_refunded); TrevorJS/kalshi-trades 5.7 GB CC-BY-4.0 (markets-*.parquet + trades-*.parquet, last mod 2026-01-30); RooseveltHonaker/kalshi-trades-data 230 GB jsonl; paperswithbacktest/PredictionMarkets-* (gated: manual approval). Kaggle: marvingozo/polymarket-tick-level-orderbook-dataset 42.6 GB CC BY-NC 4.0; gavinalfaro/kalshi-financeseconomics-18-months-history 30.8 MB Apache-2.0; archangel0x01/football-odds-movements-2018-2026 541 MB."
+      },
+      "history_depth": "Polymarket full trade history (2020/22-2026) and Kalshi full trades claimed",
+      "granularity": "trade-level",
+      "rate_limits": "HF/Kaggle limits",
+      "python_lib": {
+        "name": "pyarrow (use HTTP range requests / DuckDB httpfs to avoid full download)",
+        "maintained": true
+      },
+      "signup": {
+        "url": "https://huggingface.co/datasets",
+        "requires": [
+          "none"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Sizes exceed the 50 MB session cap; smallest useful single files are 136 MB+. Community data: validate against API samples before trusting."
+    },
+    {
+      "id": "hf_kalshi_bbo",
+      "name": "HuggingFace: KalshiEye/kalshi-order-book-sample",
+      "market_types": [
+        "prediction_market"
+      ],
+      "data_kinds": [
+        "orderbook",
+        "trades"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "GET https://huggingface.co/datasets/KalshiEye/kalshi-order-book-sample/resolve/main/kalshieye-data/bbo/date=2026-10-13/series=KXFEDDECISION/bbo-KXFEDDECISION-2026-10-13.parquet",
+        "status": 200,
+        "rows": 40682,
+        "first_ts": "2026-10-13T00:00:00Z",
+        "last_ts": "2026-10-13T23:33:59Z",
+        "notes": "Columns ts_recv, ts_venue, ticker, series, yes_bid, yes_bid_size, yes_ask, yes_ask_size. Repo 1.28 GB, folders bbo/, bbo_1m/, book_l2/, spot/, trades/; CC-BY-NC-4.0; sample of a commercial product."
+      },
+      "history_depth": "sample days only (2026-10-13 seen)",
+      "granularity": "tick BBO + L2",
+      "rate_limits": "HF limits",
+      "python_lib": {
+        "name": "pyarrow",
+        "maintained": true
+      },
+      "signup": {
+        "url": "https://huggingface.co/datasets/KalshiEye/kalshi-order-book-sample",
+        "requires": [
+          "none"
+        ],
+        "automation_forbidden_in_terms": "no"
+      },
+      "caveats": "Non-commercial licence; a teaser for a paid feed."
+    },
+    {
+      "id": "kaggle_anonymous",
+      "name": "Kaggle public datasets via anonymous API download",
+      "market_types": [
+        "prediction_market"
+      ],
+      "data_kinds": [
+        "price_history"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "GET https://www.kaggle.com/api/v1/datasets/download/pbizil/polymarket-2024-us-election-state-data (302 -> storage.googleapis.com)",
+        "status": 200,
+        "rows": 222,
+        "first_ts": "2024-03-29T00:00:02Z",
+        "last_ts": "2024-11-04T05:17:02Z",
+        "notes": "No Kaggle account/key needed: zip of 250 CSVs (per-state daily/hourly Polymarket 2024 election prices); csv_day/AK_daily.csv 222 rows. Search endpoint /api/v1/datasets/list?search=... and per-file download /api/v1/datasets/download/<owner>/<slug>/<urlencoded path> also work anonymously."
+      },
+      "history_depth": "dataset-specific",
+      "granularity": "daily/hourly",
+      "rate_limits": "unknown; be gentle",
+      "python_lib": {
+        "name": "requests (kaggle CLI needs a key)",
+        "maintained": true
+      },
+      "signup": {
+        "url": "https://www.kaggle.com",
+        "requires": [
+          "none for public downloads"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Licences vary per dataset (this one 'Unknown'). Other hits: tobycrabtree/nfl-scores-and-betting-data, hugomathien/soccer (2008-2016, 10 books), mdabbert/ultimate-ufc-dataset, alimoh89/tennis-results-and-betting-odds-20142025 (25.6 MB, likely tennis-data mirror; not downloaded)."
+    },
+    {
+      "id": "betfair_bsp_promo",
+      "name": "Betfair Starting Price CSVs (promo.betfair.com/betfairsp/prices)",
+      "market_types": [
+        "betting_exchange",
+        "racing"
+      ],
+      "data_kinds": [
+        "odds",
+        "results"
+      ],
+      "access": "blocked_geo",
+      "verified": false,
+      "verification": {
+        "request": "GET https://promo.betfair.com/betfairsp/prices/dwbfpricesukwin19112026.csv (and index, ukplace, irewin, greyhoundwin, auswin, usawin, 2008/2010/2015 files - 11 URLs)",
+        "status": 403,
+        "rows": 0,
+        "first_ts": null,
+        "last_ts": null,
+        "notes": "Cloudflare 403 page: 'Betfair Restricted - Our Software detects that you may be accessing the Betfair website from a country that Betfair does not accept bets from ... Region: US'. Same 403 for www.betfair.com, historicdata.betfair.com, developer.betfair.com, docs.developer.betfair.com; api.betfair.com returns a Cloudflare 'you have been blocked' 403. Not retried through any proxy."
+      },
+      "history_depth": "2008-05-28 to present (per mirror description)",
+      "granularity": "one row per runner per race",
+      "rate_limits": "n/a",
+      "python_lib": {
+        "name": "none needed (CSV)",
+        "maintained": true
+      },
+      "signup": {
+        "url": "https://promo.betfair.com/betfairsp/prices",
+        "requires": [
+          "non-US IP"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Use the Kaggle mirror (betfair_bsp_kaggle_mirror) or Betfair Australia hub files instead."
+    },
+    {
+      "id": "betfair_bsp_kaggle_mirror",
+      "name": "Kaggle mirror of Betfair BSP files: eonsky/betfair-sp",
+      "market_types": [
+        "betting_exchange",
+        "racing"
+      ],
+      "data_kinds": [
+        "odds",
+        "results"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "GET https://www.kaggle.com/api/v1/datasets/download/eonsky/betfair-sp/data_original%2Fgreyhound%2F2013%2F12%2Fdwbfgreyhoundplace07122013.csv ; listing GET https://www.kaggle.com/api/v1/datasets/list/eonsky/betfair-sp?pageSize=200",
+        "status": 200,
+        "rows": 864,
+        "first_ts": "2013-12-06T15:28",
+        "last_ts": "2013-12-06T20:52",
+        "notes": "Original Betfair file format: EVENT_ID, MENU_HINT, EVENT_NAME, EVENT_DT, SELECTION_ID, SELECTION_NAME, WIN_LOSE, BSP, PPWAP, MORNINGWAP, PPMAX, PPMIN, IPMAX, IPMIN, MORNINGTRADEDVOL, PPTRADEDVOL, IPTRADEDVOL. Dataset 4.0 GB, description: 'original url source files ... 28th May 2008 to current', horse (UK, IRE, USA, RSA, AUS, NZ, FR, UAE) + greyhound (UK, IRE, AUS) win and place, updated 2026-11-20 by a GitHub Action. Path must be URL-encoded (plain slashes -> 404)."
+      },
+      "history_depth": "2008-05-28 to 2026-11 (claimed; 2013 file tested)",
+      "granularity": "per runner per race: BSP, pre-play/in-play WAP, min/max, traded volumes, result",
+      "rate_limits": "unknown",
+      "python_lib": {
+        "name": "pandas",
+        "maintained": true
+      },
+      "signup": {
+        "url": "https://www.kaggle.com/datasets/eonsky/betfair-sp",
+        "requires": [
+          "none"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Third-party mirror, licence 'Other'; maintainer edited some 2017-2024 greyhound files (EVENT_NAME comma fix, MENU_HINT fill). Betfair's own terms for BSP files were not readable from the US. BSP rows give a realistic fill price for SP bets (guaranteed match at BSP) - the cleanest account-free exchange backtest input."
+    },
+    {
+      "id": "betfair_au_hub",
+      "name": "Betfair Australia Data Scientists hub CSVs (GitHub Pages)",
+      "market_types": [
+        "betting_exchange",
+        "racing",
+        "sportsbook_odds"
+      ],
+      "data_kinds": [
+        "odds",
+        "results",
+        "metadata"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "GET https://betfair-datascientists.github.io/data/assets/ANZ_Thoroughbreds_2026_10.csv ; .../ANZ_Greyhounds_2026_10.csv ; .../A-League_2023-2024_Match_Odds.csv ; .../UK_IE_Thoroughbred_Racing_Model_2026-10.csv ; .../AFL_2026_All_Markets.csv ; index https://betfair-datascientists.github.io/data/dataListing/",
+        "status": 200,
+        "rows": 16646,
+        "first_ts": "2026-10-01",
+        "last_ts": "2026-10-31",
+        "notes": "244 files linked. Racing monthly files (thoroughbred, harness, greyhound; yearly zips 2020-2025 ~13-22 MB each, monthly CSV 2026): per runner WIN_BSP, PLACE_BSP, BSP volume, pre-play and in-play max/min/last/WAP prices and volumes, BEST_AVAIL_BACK/LAY_AT_SCHEDULED_OFF, back/lay market percentages, WIN_RESULT/PLACE_RESULT. Greyhounds 2026-10: 27,062 rows. Sport files (AFL, AFLW, NRL, NBL, A-League, BBL...): best back/lay and matched volume at kick-off and half-time, total matched, winner flag (A-League 2023-24 Match Odds: 504 rows 2023-10-20..2024-05-18; AFL 2026 All Markets: 230,117 rows, 14 market types). UK/IE thoroughbred model file: 11,554 rows with WIN_BSP/PLACE_BSP/result/RATED_PRICE."
+      },
+      "history_depth": "ANZ racing 2020-2026; AU sports 2020/21-2026; UK/IE racing BSP 2024-2026",
+      "granularity": "summary per runner per market (not time series)",
+      "rate_limits": "static GitHub Pages",
+      "python_lib": {
+        "name": "pandas",
+        "maintained": true
+      },
+      "signup": {
+        "url": "https://betfair-datascientists.github.io/data/dataListing/",
+        "requires": [
+          "none"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Official Betfair Australia publication, reachable from the US. Has spread-at-off (best back vs lay) and traded volume, which the BSP promo files lack. Still summaries: no intraday path."
+    },
+    {
+      "id": "betfair_stream_samples_github",
+      "name": "Betfair historical stream-file samples on GitHub (flumine, betfairlightweight, NautilusTrader)",
+      "market_types": [
+        "betting_exchange",
+        "racing"
+      ],
+      "data_kinds": [
+        "orderbook",
+        "trades",
+        "price_history",
+        "resolution"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "GET https://raw.githubusercontent.com/betcode-org/flumine/master/tests/resources/PRO-1.170258213 ; .../BASIC-1.132153978 ; GET https://raw.githubusercontent.com/nautechsystems/nautilus_trader/master/test_data/betfair/1-166811431.bz2",
+        "status": 200,
+        "rows": 22367,
+        "first_ts": "2020-03-31T05:32:57Z",
+        "last_ts": "2020-04-01T05:33:31Z",
+        "notes": "PRO file (Sandown AUS R7 WIN, 17 runners): 22,367 newline-delimited JSON 'mcm' messages {op, clk, pt (ms publish time), mc:[{id, marketDefinition?, rc:[{id, ltp, tv, trd[[price,size]], atb[[price,size]], atl[[price,size]], spn, spf, spb, spl}]}]}; final marketDefinition gives status CLOSED and per-runner WINNER/LOSER/REMOVED plus bsp. BASIC file (Hamilton GB 2017-06-13..06-14): 480 lines, rc keys only {id, ltp}. NautilusTrader 1-166811431.bz2 (NBA moneyline 2019-12-28..29): 11,357 lines with atb/atl/trd/tv. Also present, not downloaded: flumine 1.197931750, 1.197931751, 1.200806927, SELF-1.181223994/5; NT 1-166564490, 1-180305278, 1-206064380. Parsed here with stdlib json only."
+      },
+      "history_depth": "a handful of single markets 2017-2022",
+      "granularity": "PRO = every tick (50 ms conflation) full ladder + traded; BASIC = 1-min LTP only",
+      "rate_limits": "GitHub raw (60 unauthenticated API calls/hour for listings)",
+      "python_lib": {
+        "name": "betfairlightweight 2.24.0 / flumine 3.4.1 / betfair_parser 0.21.2",
+        "maintained": true
+      },
+      "signup": {
+        "url": "https://github.com/betcode-org/flumine/tree/master/tests/resources",
+        "requires": [
+          "none"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Test fixtures (MIT/LGPL repos) - enough to build and validate a parser + matching simulator, far too few markets to estimate an edge. Real coverage requires historicdata.betfair.com (account, non-US)."
+    },
+    {
+      "id": "betfair_historic_data_service",
+      "name": "Betfair Historical Data service (historicdata.betfair.com) - BASIC/ADVANCED/PRO",
+      "market_types": [
+        "betting_exchange",
+        "racing"
+      ],
+      "data_kinds": [
+        "orderbook",
+        "trades",
+        "price_history",
+        "resolution"
+      ],
+      "access": "account_kyc",
+      "verified": false,
+      "verification": {
+        "request": "GET https://historicdata.betfair.com/ (403 from US) ; docs via https://support.developer.betfair.com/api/v2/help_center/en-us/articles.json (200, 133 articles) and https://betfair-datascientists.github.io/data/usingHistoricDataSite/",
+        "status": 403,
+        "rows": 0,
+        "first_ts": null,
+        "last_ts": null,
+        "notes": "Docs only. Tiers: BASIC free, 1-minute, last traded price only, no volume; ADVANCED paid, 1-second, top-3 ladder + volume; PRO paid, 50 ms tick, full ladder + volume. Data from April 2015 (ANZ from Oct 2016), published 5 days after event settlement; delivered as data.tar of per-market .bz2 files; even free BASIC packs must be 'purchased' (price 0) while logged in. Paid packs are debited from the Betfair account balance (so a funded account). 'Service is available to Betfair.com customers only' - .it/.es/.ro/.se/.br excluded; 'if Betfair.com account registration isn't supported for your country you will not be able to access'. Long-term markets (season winners, long politics) are not in the data. Historical Data API limit 100 requests/10 s."
+      },
+      "history_depth": "2015-04 to present",
+      "granularity": "1 min (BASIC) / 1 s (ADVANCED) / 50 ms (PRO)",
+      "rate_limits": "100 requests per 10 seconds",
+      "python_lib": {
+        "name": "betfairlightweight (historic endpoints), flumine, betfair_parser, betfair-data",
+        "maintained": true
+      },
+      "signup": {
+        "url": "https://register.betfair.com/account/registration",
+        "requires": [
+          "Betfair.com account (KYC)",
+          "non-restricted country - USA is on the restricted IP list",
+          "funded balance for ADVANCED/PRO"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Not obtainable by a US resident on a US IP. US presidential election markets and other long-running markets are excluded anyway."
+    },
+    {
+      "id": "football_data_co_uk",
+      "name": "football-data.co.uk results + bookmaker/exchange odds CSVs",
+      "market_types": [
+        "sportsbook_odds",
+        "betting_exchange"
+      ],
+      "data_kinds": [
+        "odds",
+        "results"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "GET https://www.football-data.co.uk/mmz4281/2526/E0.csv (also 2627/E0, 2425/SP1, 1920/D1, 0506/I1, 9394/E0, 1213/E2, new/USA.csv, new/BRA.csv, new/JPN.csv, new/ARG.csv, mmz4281/2526/data.zip)",
+        "status": 200,
+        "rows": 380,
+        "first_ts": "2025-08-15",
+        "last_ts": "2026-05-24",
+        "notes": "E0 2025/26: 380 matches, 132 columns: opening and closing (suffix C) 1X2, O/U 2.5 and Asian handicap from Bet365, Betfair sportsbook (BFD), Pinnacle (PS/PSC), market Max/Avg and Betfair Exchange (BFE/BFEC). Depth: 1993/94 results only (552 rows, no odds); 2005/06 Serie A 68 cols with 10 books; closing odds from 2012/13 (PSC) and full closing set from 2019/20. Extra leagues: new/USA.csv 6,326 MLS matches 2012-03-10..2026-11-08 (PSC closing 5,800 non-null, BFEC 1,197); BRA 5,670; JPN 4,663; ARG 6,475. Current season E0 2026/27: 100 rows to 2026-11-08."
+      },
+      "history_depth": "1993/94 (results), odds 2000/01+, closing odds 2012/13+, Betfair Exchange odds 2024/25+",
+      "granularity": "one opening + one closing price per match per book",
+      "rate_limits": "static files; no stated limit",
+      "python_lib": {
+        "name": "penaltyblog 1.13.1, soccerdata 2026.43.0, sports-betting 0.15.1",
+        "maintained": true
+      },
+      "signup": {
+        "url": "https://www.football-data.co.uk/data.php",
+        "requires": [
+          "none"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Pinnacle columns are fading: only 210 of 380 E0 2025/26 rows have PSH/PSCH and the 2026/27 file has no PS* columns at all (replaced by PP/SKB). Dates are dd/mm/yy before ~2017 and dd/mm/yyyy after; files have BOM and ragged trailing commas. Odds are single snapshots (Friday/Tuesday collection for opening) - no limits or liquidity, so stake sizes are unconstrained in a naive backtest."
+    },
+    {
+      "id": "tennis_data_co_uk",
+      "name": "tennis-data.co.uk ATP/WTA results + odds",
+      "market_types": [
+        "sportsbook_odds"
+      ],
+      "data_kinds": [
+        "odds",
+        "results"
+      ],
+      "access": "keyless",
+      "verified": false,
+      "verification": {
+        "request": "GET http://www.tennis-data.co.uk/2025/2025.xlsx (also 2026, 2010 .xls, 2025w, 2001, alldata.php)",
+        "status": 403,
+        "rows": 0,
+        "first_ts": null,
+        "last_ts": null,
+        "notes": "Cloudflare WAF: 'Sorry, you have been blocked - You are unable to access tennis-data.co.uk' for every URL including the HTML index, with the generic research User-Agent. Cause (UA rule vs IP/geo) not determined; not retried with a spoofed browser UA. Sister site football-data.co.uk works with the same client."
+      },
+      "history_depth": "2000-present (per site, unverified)",
+      "granularity": "closing odds per match (B365, PS, Max, Avg)",
+      "rate_limits": "n/a",
+      "python_lib": {
+        "name": "none",
+        "maintained": false
+      },
+      "signup": {
+        "url": "http://www.tennis-data.co.uk/alldata.php",
+        "requires": [
+          "a client the WAF accepts"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Nominally keyless static files, but blocked (HTTP 403 Cloudflare WAF) for this client today - not labelled blocked_geo because the cause is unproven. Alternatives tested: HF minmaxxxer/atp-wta-matches-with-odds (see hf_sports_odds); Kaggle alimoh89/tennis-results-and-betting-odds-20142025 (listed, 25.6 MB, not downloaded)."
+    },
+    {
+      "id": "hf_sports_odds",
+      "name": "HuggingFace sports odds sets: minmaxxxer/atp-wta-matches-with-odds, oliviersportsdata/European-Football-Timestamped-Odds-Pinnacle-Match-Stats",
+      "market_types": [
+        "sportsbook_odds"
+      ],
+      "data_kinds": [
+        "odds",
+        "results"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "GET https://huggingface.co/datasets/minmaxxxer/atp-wta-matches-with-odds/resolve/main/atp_matches_2025.parquet ; GET https://huggingface.co/datasets/oliviersportsdata/European-Football-Timestamped-Odds-Pinnacle-Match-Stats/resolve/main/Big6_Opening_Closing_Odds.csv",
+        "status": 200,
+        "rows": 3001,
+        "first_ts": "2024-12-27T02:10:00Z",
+        "last_ts": "2025-12-21T17:10:00Z",
+        "notes": "Tennis: 3,001 ATP 2025 matches with winner_open_prob, winner_close_prob, de-vigged closing fair odds, best closing odds, number of bookmakers (18) and margin_pct - consensus figures, not per-book (only 2025+2026 ATP/WTA files, CC-BY-4.0). Football file: 20-row free sample with timestamped open/close 1X2, AH, totals, corners for Bet365, Pinnacle, Unibet, Betfair, Betsson (2026-04-28..2026-09-15) - teaser for a paid product, licence 'other'. Also listed: abetco/odds-history-archive (85 daily jsonl.gz NBA/MLB Oct 2026), kennyhyder/sportsbookish-daily-odds."
+      },
+      "history_depth": "tennis 2025-2026 only",
+      "granularity": "open + close per match",
+      "rate_limits": "HF limits",
+      "python_lib": {
+        "name": "pandas/pyarrow",
+        "maintained": true
+      },
+      "signup": {
+        "url": "https://huggingface.co/datasets",
+        "requires": [
+          "none"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Short history; community-maintained."
+    },
+    {
+      "id": "sportsbookreviewsonline",
+      "name": "SportsbookReviewsOnline score/odds archives (US sports)",
+      "market_types": [
+        "sportsbook_odds"
+      ],
+      "data_kinds": [
+        "odds",
+        "results"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "GET https://www.sportsbookreviewsonline.com/scoresoddsarchives/nba-odds-2022-23/ ; GET .../scoresoddsarchives/nfl-odds-2021-22 ; index .../scoresoddsarchives/nfl/nfloddsarchives.htm",
+        "status": 200,
+        "rows": 1328,
+        "first_ts": "2022-10-18",
+        "last_ts": "2023-01-16",
+        "notes": "Data now sits in HTML tables (the old .xlsx links redirect to the home page). NBA 2022-23 page: 1,328 team rows = 664 games, date codes 1018..116, i.e. the HTML page stops at 16 Jan 2023 (about half the season; years inferred from the season). Two rows per game: Date (MDD/MMDD code without year), Rot, V/H, Team, quarter scores, Final, Open, Close (spread or total depending on row), ML, 2H. NFL index lists seasons 2007-08..2021-22 (570 rows for 2021-22). Also MLB, NCAAB, NCAAF archives linked."
+      },
+      "history_depth": "2007-08 to ~2022-23; appears frozen",
+      "granularity": "open + close line and closing moneyline per game (single consensus book)",
+      "rate_limits": "none stated",
+      "python_lib": {
+        "name": "none (regex/pandas.read_html; lxml not installed here)",
+        "maintained": false
+      },
+      "signup": {
+        "url": "https://www.sportsbookreviewsonline.com/scoresoddsarchives/",
+        "requires": [
+          "none"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Awkward encoding: spread and total share the Open/Close columns (favourite row holds the spread, other row the total), dates lack the year, 'pk' strings. No vig on spreads/totals recorded (assume -110). Site terms on scraping not reviewed."
+    },
+    {
+      "id": "nflverse_games",
+      "name": "nflverse games.csv (NFL closing lines)",
+      "market_types": [
+        "sportsbook_odds"
+      ],
+      "data_kinds": [
+        "odds",
+        "results"
+      ],
+      "access": "keyless",
+      "verified": true,
+      "verification": {
+        "request": "GET https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+        "status": 200,
+        "rows": 7548,
+        "first_ts": "1999-09-12",
+        "last_ts": "2027-01-10",
+        "notes": "Columns include away_moneyline, home_moneyline, spread_line, away_spread_odds, home_spread_odds, total_line, under_odds, over_odds plus scores, rest, weather, QBs. Future fixtures are included with empty results."
+      },
+      "history_depth": "1999 season to present",
+      "granularity": "one closing line per game",
+      "rate_limits": "GitHub raw",
+      "python_lib": {
+        "name": "nfl_data_py / sportsdataverse 0.1.4",
+        "maintained": true
+      },
+      "signup": {
+        "url": "https://github.com/nflverse/nfldata",
+        "requires": [
+          "none"
+        ],
+        "automation_forbidden_in_terms": "no"
+      },
+      "caveats": "Single consensus closing number, source book not identified; moneylines sparse in early seasons."
+    },
+    {
+      "id": "the_odds_api",
+      "name": "The Odds API",
+      "market_types": [
+        "sportsbook_odds",
+        "betting_exchange"
+      ],
+      "data_kinds": [
+        "odds",
+        "results"
+      ],
+      "access": "free_key",
+      "verified": false,
+      "verification": {
+        "request": "GET https://api.the-odds-api.com/v4/sports ; GET /v4/historical/sports/americanfootball_nfl/odds?regions=us&date=2024-01-01T00:00:00Z",
+        "status": 401,
+        "rows": 0,
+        "first_ts": null,
+        "last_ts": null,
+        "notes": "{'message':'API key is missing','error_code':'MISSING_KEY'} on both. Pricing page: Starter free 500 credits/month; $30 for 20K, $59 for 100K, $119 for 5M, $249 for 15M. Historical odds 'available on paid usage plans' (page is inconsistent - Starter row also lists it): featured markets from June 2020, snapshots every 10 min before Sept 2022 and 5 min after; props/period markets from May 2023. Includes Betfair/Matchbook/Smarkets exchange prices and US books (DraftKings, FanDuel, BetMGM, Caesars)."
+      },
+      "history_depth": "2020-06 onward (paid)",
+      "granularity": "5-10 minute snapshots",
+      "rate_limits": "credits per request (1 per market x region; historical cost 10x per docs)",
+      "python_lib": {
+        "name": "none official; simple REST",
+        "maintained": true
+      },
+      "signup": {
+        "url": "https://the-odds-api.com/",
+        "requires": [
+          "email only for the free key (key is emailed); card for paid plans"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Best-value paid source for multi-book US odds history with timestamps; still no limits/liquidity data."
+    },
+    {
+      "id": "pinnacle",
+      "name": "Pinnacle (official API + guest 'arcadia' API)",
+      "market_types": [
+        "sportsbook_odds"
+      ],
+      "data_kinds": [
+        "odds",
+        "metadata"
+      ],
+      "access": "keyless",
+      "verified": false,
+      "verification": {
+        "request": "GET https://guest.api.arcadia.pinnacle.com/0.1/sports/29/markets/straight?primaryOnly=true&withSpecials=false ; GET https://guest.api.arcadia.pinnacle.com/0.1/sports/29/matchups ; GET https://api.pinnacle.com/v1/sports",
+        "status": 200,
+        "rows": 0,
+        "first_ts": null,
+        "last_ts": null,
+        "notes": "Live only, so verified=false for history. Guest API (the website's own backend, undocumented) answered from the US without a key: 1,670 soccer matchups and 7,760 straight markets with American prices AND max stake limits (e.g. limits:[{amount:300,type:maxRiskStake}]). Official api.pinnacle.com -> HTTP 451 'URL unavailable for legal reasons. You are likely accessing API from a proscribed location.' Official API has been closed to the public since 2017 (commercial partners only)."
+      },
+      "history_depth": "none (live). Historical Pinnacle closing odds: football-data.co.uk PS/PSC columns (2012-2025).",
+      "granularity": "live snapshot",
+      "rate_limits": "unpublished",
+      "python_lib": {
+        "name": "none",
+        "maintained": false
+      },
+      "signup": {
+        "url": "https://www.pinnacle.com",
+        "requires": [
+          "Pinnacle does not accept US customers"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Using the guest API is unofficial and may breach site terms - treat as look-only. The limits field is rare, valuable realism data if recorded forward."
+    },
+    {
+      "id": "matchbook",
+      "name": "Matchbook exchange REST API",
+      "market_types": [
+        "betting_exchange"
+      ],
+      "data_kinds": [
+        "metadata",
+        "orderbook",
+        "odds"
+      ],
+      "access": "keyless",
+      "verified": false,
+      "verification": {
+        "request": "GET https://api.matchbook.com/edge/rest/events?per-page=3&sport-ids=15&include-prices=true&price-depth=3&states=open ; GET /edge/rest/lookups/sports ; GET /edge/rest/reports/v2/bets/settled",
+        "status": 200,
+        "rows": 0,
+        "first_ts": null,
+        "last_ts": null,
+        "notes": "Live data keyless from the US: 377 open soccer events with markets, runners and 3-level back/lay prices + available amounts (USD) and market volume. states=closed,graded returns only a few just-closed events with no prices; reports endpoints -> 401 login. No historical price endpoint -> verified=false for history."
+      },
+      "history_depth": "none via API",
+      "granularity": "live snapshot",
+      "rate_limits": "docs: free read tier limited to ~1M GETs/month then charged (unverified this session)",
+      "python_lib": {
+        "name": "none maintained",
+        "maintained": false
+      },
+      "signup": {
+        "url": "https://www.matchbook.com",
+        "requires": [
+          "account + KYC; not offered to US residents"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "Forward-record only."
+    },
+    {
+      "id": "betdaq_and_us_exchanges",
+      "name": "Betdaq / Sporttrade / ProphetX / Novig",
+      "market_types": [
+        "betting_exchange"
+      ],
+      "data_kinds": [
+        "metadata"
+      ],
+      "access": "account_kyc",
+      "verified": false,
+      "verification": {
+        "request": "GET https://api.betdaq.com/v2.0/ReadOnlyService.asmx ; https://www.getsporttrade.com/ ; https://www.prophetx.co/ ; https://www.novig.us/ ; https://api.novig.us/v1/graphql",
+        "status": 403,
+        "rows": 0,
+        "first_ts": null,
+        "last_ts": null,
+        "notes": "Betdaq API: Cloudflare 403 'you have been blocked' (site home 200); API needs an approved account. Sporttrade: site banner 'CFTC-regulated - relaunching soon', no public API host (api.getsporttrade.com does not resolve). ProphetX: web app only, api.prophetx.co does not resolve; partner API needs approval. Novig: site redirects to novig.com 'now available nationwide' sports prediction market; api.novig.us GraphQL answers only 'Automatic Persisted Queries is not enabled' - undocumented, not probed further."
+      },
+      "history_depth": "none public",
+      "granularity": "n/a",
+      "rate_limits": "n/a",
+      "python_lib": {
+        "name": "none",
+        "maintained": false
+      },
+      "signup": {
+        "url": "",
+        "requires": [
+          "state-resident account + KYC"
+        ],
+        "automation_forbidden_in_terms": "unknown"
+      },
+      "caveats": "No public historical data from any US-legal peer-to-peer sports venue. Kalshi/Polymarket US sports contracts are the accessible US substitutes."
+    },
+    {
+      "id": "scrape_only_archives",
+      "name": "OddsPortal / BetExplorer / aussportsbetting / OddsJam / Sportradar / PandaScore / Racing Post",
+      "market_types": [
+        "sportsbook_odds",
+        "racing",
+        "esports"
+      ],
+      "data_kinds": [
+        "odds",
+        "results"
+      ],
+      "access": "paid",
+      "verified": false,
+      "verification": {
+        "request": "GET https://www.oddsportal.com/robots.txt (200) ; https://www.betexplorer.com/robots.txt (200) ; https://www.aussportsbetting.com/historical_data/nfl.xlsx (403) ; https://oddsjam.com/odds-api (403) ; https://developer.sportradar.com/ (200) ; https://api.pandascore.co/lol/matches (403) ; https://www.racingpost.com/robots.txt (200)",
+        "status": null,
+        "rows": 0,
+        "first_ts": null,
+        "last_ts": null,
+        "notes": "OddsPortal/BetExplorer: deepest free multi-book archives (open/close per book, many sports incl. esports) but browser-rendered and their robots.txt disallows ajax/feed/match-event paths; terms forbid automated extraction - not scraped. aussportsbetting.com xlsx archives (AFL/NRL/NFL/NBA etc.): Cloudflare JS challenge 403. OddsJam: JS challenge 403; historical odds API is enterprise-priced. Sportradar: developer portal up; 30-day trial key per API then commercial contract. PandaScore (esports): 403 'Token is missing'; odds are a paid tier. Racing Post: results pages scrapeable by community tools (rpscrape) but disallowed areas in robots.txt and commercial terms."
+      },
+      "history_depth": "n/a",
+      "granularity": "n/a",
+      "rate_limits": "n/a",
+      "python_lib": {
+        "name": "none",
+        "maintained": false
+      },
+      "signup": {
+        "url": "",
+        "requires": [
+          "subscription or contract"
+        ],
+        "automation_forbidden_in_terms": "yes"
+      },
+      "caveats": "'automation_forbidden_in_terms: yes' reflects OddsPortal/BetExplorer/Racing Post site terms as commonly stated; the terms pages themselves were not fetched this session."
+    }
+  ],
+  "mechanics": {
+    "polymarket_international": {
+      "instrument": "Binary YES/NO ERC-1155 outcome tokens under one conditionId; YES+NO always redeemable for 1 unit of collateral. Multi-outcome questions are an event of binary markets; negRisk=true events are mutually exclusive (exactly one YES pays) and a NO in one market can be converted atomically into one YES in every other market (Neg Risk Adapter / V2 NegRiskModule) - so NO(A) is economically YES(all others) and capital is not double-locked. 'Augmented' neg-risk events add placeholder/Other outcomes: trade named outcomes only.",
+      "collateral_settlement": "Polygon. Since CLOB V2 (2026-04-17 notes, live 2026-04-28) collateral is pUSD (ERC-20 backed 1:1 by USDC) replacing USDC.e. Winning share redeems 1.00, loser 0; rare 50/50 resolution pays 0.50 each. Redemption is an on-chain call after resolution (gasless via relayer).",
+      "tick_and_size": "Observed today: orderPriceMinTickSize 0.001 and orderMinSize 5 shares on every market sampled (legacy markets list 0.01). World Cup sports lines moved to 0.0025 tick (changelog 2026-07-02). Prices bounded (0,1).",
+      "fees": {
+        "formula": "fee_usdc = C x feeRate x p x (1 - p), taker only, set at match time (not in the order), rounded to 5 dp (min 0.00001). Makers never pay.",
+        "taker_rates_until_2026-11-20T23:59Z": {
+          "crypto": 0.07,
+          "sports": 0.05,
+          "finance": 0.04,
+          "politics": 0.04,
+          "economics": 0.05,
+          "culture": 0.05,
+          "weather": 0.05,
+          "other": 0.05,
+          "mentions": 0.04,
+          "tech": 0.04,
+          "geopolitics": 0.0,
+          "combos": 0.05
+        },
+        "maker_rebates_until_2026-11-20": {
+          "crypto": "20% of fees",
+          "sports": "15%",
+          "others": "25%",
+          "combos": "0%"
+        },
+        "pending_change": "Docs/changelog: at 2026-11-20 23:59 UTC (i.e. tonight) taker coefficients change by category and maker rebates move from daily pools to volume tiers paying 3/7/10/15% of generated taker fees; geopolitics stays free. Re-read before use.",
+        "api_truth": "Read per-market Gamma fields feesEnabled / feeType / feeSchedule {rate, exponent, takerOnly, rebateRate}; verified example: sports_fees_v3 rate 0.05 exponent 1 takerOnly true rebateRate 0.15. Historical backtests need a dated fee table. 2026 changelog entries: 15-min crypto taker fees 2026-01-05, NCAAB/Serie A 2026-02-18, all crypto 2026-03-06, Fee Structure V2 for all categories 2026-03-30, sports 0.03->0.05 and rebate 25%->15% on 2026-07-10 (pre-2026 fee history not checked).",
+        "sources": [
+          "https://docs.polymarket.com/trading/fees",
+          "https://docs.polymarket.com/changelog",
+          "verified API: gamma-api.polymarket.com/markets"
+        ]
+      },
+      "resolution_timing": "UMA Optimistic Oracle: anyone proposes with a bond (typically 750 pUSD); 2-hour challenge window; undisputed -> resolved ~2h after proposal. One dispute restarts a proposal round; second dispute goes to UMA DVM vote: 24-48h debate + ~48h vote, 4-6 days total. Crypto up/down markets resolve automatically from Chainlink TWAP. Capital stays locked until resolution + redemption; 2024 election market closed 2024-11-06 15:17Z, one day after endDate.",
+      "other_frictions": "Taker speed bump on crypto markets (150 ms since 2026-09-04). Gasless trading via relayer; deposits/withdrawals bridge costs. No margin: full collateral.",
+      "us_access": "polymarket.com/api/geoblock from this machine -> {blocked:true, country:'US'}. Docs list United States as close-only on frontend AND API (no new positions). All read-only data APIs worked from the US. US residents are directed to Polymarket US.",
+      "sources": [
+        "https://docs.polymarket.com/concepts/resolution",
+        "https://docs.polymarket.com/developers/neg-risk/overview",
+        "https://docs.polymarket.com/polymarket-learn/FAQ/geoblocking"
+      ]
+    },
+    "polymarket_us": {
+      "summary": "CFTC-regulated DCM + DCO, USD fiat, built for US residents; separate order book from international Polymarket. Contracts settle at $1/$0; tick 0.001.",
+      "fees": "Taker fee = theta x contracts x price x (1 - price). Theta by trailing-30-day taker volume: 0.095 (<$10k), 0.085 ($10k-<$50k), 0.075 ($50k-<$250k), 0.0695 (>=$250k); first 7 days of a new account 0.0695. Effective exchange-wide 2026-11-14. From 2026-11-21 00:01 ET to 2026-12-31 API taker trades pay 0.0695 with a 70% rebate; tiered maker rebates up to ~15% of the standard fee. Market objects expose feeCoefficient (0.095 observed).",
+      "sources": [
+        "https://docs.polymarket.us/fees.md",
+        "https://docs.polymarket.us/getting-started/what-is-polymarket-us.md",
+        "verified API: gateway.polymarket.us"
+      ]
+    },
+    "kalshi": {
+      "contract": "Binary event contract, $1 notional (notional_value_dollars 1.0000), prices in dollars; price_level_structure linear_cent (1c ticks 0.01-0.99 on markets sampled; some series use sub-cent/tapered ladders via price_ranges). Fractional contracts now trade (count_fp e.g. 38.72). YES bid at p == NO ask at 1-p; order book lists resting YES bids and NO bids only.",
+      "fee_formula": "Taker: fee = round_up_to_cent(0.07 x C x P x (1 - P)) per order (max 1.75c/contract at 50c). Maker (only on series flagged for maker fees): round_up(0.0175 x C x P x (1 - P)), charged when the resting order fills; cancels free. Series field fee_type in {quadratic, quadratic_with_maker_fees, quadratic_with_combo_maker_fees (0.5 maker multiplier instead of 0.25), flat} and fee_multiplier scales the result.",
+      "fee_schedule_verified_from_api": "GET /series today: 16,768 series -> (quadratic, x1) 16,573; (quadratic_with_maker_fees, x1) 159; (quadratic, x0.5) 18; (quadratic, x0) 14; (quadratic_with_combo_maker_fees, x1) 3; (quadratic_with_maker_fees, x0.5) 1. Examples: KXFED and KXNFLGAME = maker fees; KXMLBGAME = maker fees at 0.5; KXINX / KXNASDAQ100 / KXBTCD = plain quadratic x1 (the PDF's older 0.035 index table is NOT reflected in the API). /series/fee_changes returned no scheduled changes.",
+      "fee_schedule_caveat": "The coefficient numbers 0.07 / 0.0175 and 'effective 2026-02-05' come from secondary write-ups of the PDF; kalshi.com/docs/kalshi-fee-schedule.pdf and kalshi.com/fee-schedule both returned HTTP 429 to this machine and to the fetch tool, so the primary PDF was not read. Maker-fee rounding excess is reportedly refunded monthly above $10.",
+      "other_costs": "No settlement fee, no membership fee; ACH free; card deposits up to 2% (secondary source).",
+      "settlement_timing": "API shows settlement_timer_seconds (300 on KXFED) after determination; KXFED-26SEP closed 17:55Z, settled 18:20:58Z same day. can_close_early markets may settle before close_time. Cash in USD, credited at settlement - no redemption step.",
+      "position_limits": "Defined per contract in the series contract_terms_url PDF (not parsed this session) - treat as unknown per series; additional_prohibitions list insider restrictions.",
+      "access": "US-regulated DCM. Market data keyless. Trading needs an account with identity verification; API keys (Ed25519 default, RSA-PSS optional) are self-generated in account settings, up to 100 per account; demo environment demo-api.kalshi.co has separate keys. Rate tiers: Basic 200 read/100 write tokens per second, Advanced 300/300, Premier 1200/1200, Prime 4800/4800.",
+      "sources": [
+        "https://docs.kalshi.com/getting_started/rate_limits",
+        "https://docs.kalshi.com/getting_started/historical_data",
+        "https://docs.kalshi.com/getting_started/api_keys",
+        "https://docs.kalshi.com/api-reference/market/get-series",
+        "https://www.oddsshopper.com/articles/prediction-markets/kalshi-fee-schedule-by-market",
+        "verified API: api.elections.kalshi.com/trade-api/v2/series"
+      ]
+    },
+    "forecastex": {
+      "summary": "IBKR's CFTC exchange. Contracts pay $1; trades are 'pairs' (a YES buyer matched with a NO buyer at prices summing to ~$1); positions are closed by buying the opposite side, not selling. Daily prices file carries settlement_price. Fees/interest incentives not verified this session."
+    },
+    "manifold": {
+      "summary": "Play money (mana, M$) - no cash value; the 'sweepcash' prize-token programme is referenced in the API only as a CASH token type and its current status was not verified. Binary markets use a Maniswap CPMM (mechanism cpmm-1, pool + parameter p) with user limit orders filled against the AMM path (bet.fills). Multi-choice markets are linked binaries. Markets are resolved by their creator (YES/NO/MKT=probability/CANCEL), not an oracle. Fee fields (creatorFee, platformFee, liquidityFee) exist per bet and were 0 on the sampled 2025 bets. Loans and bonuses inflate balances - returns are not comparable to cash venues.",
+      "sources": [
+        "https://docs.manifold.markets/api",
+        "verified API: api.manifold.markets/v0/bets"
+      ]
+    },
+    "betfair_exchange": {
+      "back_lay": "Back = bet on a selection at decimal odds O for stake S (win S x (O-1), lose S). Lay = take the other side: win S if it loses, liability S x (O-1) if it wins. Exposure is netted per market; funds for worst-case outcome are reserved.",
+      "commission": "Charged on NET WINNINGS per market (not on stake, not on losing markets): commission = net_profit x Market Base Rate x (1 - discount). marketBaseRate is in each market definition (5.0 on the UK 2017 and NBA 2019 sample files, 6.0 on the AU 2020 racing file; AU racing MBR varies by state up to ~10%). UK/IE customers now choose a 'My Betfair Rewards' package monthly: Basic 2%, Rewards 5%, Rewards+ 8%; the old Betfair-points discount rate no longer sets UK/IE commission but still applies in some jurisdictions and Australia.",
+      "premium_charge_expert_fee": "The Premium Charge (2008-2024, up to 60% of lifetime gross profit for the most profitable accounts) was dropped; from 2025-01-06 the Expert Fee applies on rolling 52-week gross profit: 0% below GBP 25,000, 20% from 25,000 to 100,000, 40% above 100,000 (Racing Post report; Betfair's own page is geo-blocked from the US).",
+      "price_ladder": "Decimal odds 1.01-1000. Increments: 1.01-2.0 by 0.01; 2-3 by 0.02; 3-4 by 0.05; 4-6 by 0.1; 6-10 by 0.2; 10-20 by 0.5; 20-30 by 1; 30-50 by 2; 50-100 by 5; 100-1000 by 10 (matches CUTOFFS in flumine/utils.py, verified from GitHub). Asian handicap/line markets use a finer or line-based ladder.",
+      "min_stake": "GBP 1 minimum bet (reduced from GBP 2 in 2022); smaller stakes allowed if payout >= GBP 10; BSP minimums GBP 1 back / GBP 10 lay liability - from general knowledge, official docs unreachable from the US, so UNVERIFIED this session.",
+      "in_play_delay": "Bets placed in-play are held for betDelay seconds (1-12 s, per-market in marketDefinition; 0 pre-play and on the sample files) so resting orders can be cancelled; unmatched bets are cancelled at turn-in-play unless persistence=PERSIST (or converted to SP with MARKET_ON_CLOSE). Cross-matching and best-price execution give price improvement.",
+      "bsp": "Betfair Starting Price: SP bets (market-on-close or limit-on-close) are reconciled at the off against each other and against unmatched exchange bets to find one balancing price per runner; SP back/lay orders are guaranteed a match at BSP. Stream fields spn/spf (near/far projected SP), spb/spl (SP back/lay volumes); final bsp per runner in the closing marketDefinition.",
+      "stream_file_format": "One file per market, newline-delimited JSON market-change messages (op 'mcm', pt = publish time ms, clk); mc[].marketDefinition (status, inPlay, betDelay, marketBaseRate, bspMarket, runners with status WINNER/LOSER/REMOVED, adjustmentFactor, bsp) and mc[].rc runner changes: ltp, tv, trd [[price, cumulative size]], atb/atl (available to back/lay, absolute size, 0 = removed), batb/batl (best N, ADVANCED), spn/spf/spb/spl. Traded volume is double-counted (backer stake x 2). BASIC has ltp only at 1-min.",
+      "data_delay_keys": "Delayed app key: free, 1-180 s delayed snapshots, no traded volume; live app key needs a KYC-verified, funded account and a one-off GBP 499 activation fee (Betfair.com); AU/NZ customers apply via Betfair Australia. API blocked from USA IPs (official restricted list: China, Belgium, Brazil, France, Germany, Greece, Cyprus, Netherlands, North Korea, India, Iran, Iraq, Japan, Singapore, Turkey, UAE, USA).",
+      "sources": [
+        "https://support.developer.betfair.com/hc/en-us/articles/28271961503516",
+        "https://support.developer.betfair.com/hc/en-us/articles/115003860331",
+        "https://support.developer.betfair.com/hc/en-us/articles/360002825652",
+        "https://support.developer.betfair.com/hc/en-us/articles/360002401937",
+        "https://support.developer.betfair.com/hc/en-us/articles/360002407732",
+        "https://www.sportinglife.com/free-bets/guides/betfair-exchange-education/how-does-commission-work",
+        "https://www.racingpost.com/news/britain/betfair-exchange-to-introduce-new-commission-system-for-2025-as-premium-charge-is-dropped-a7wbg0v4GCAJ",
+        "https://raw.githubusercontent.com/betcode-org/flumine/master/flumine/utils.py"
+      ]
+    },
+    "bookmaker_odds": {
+      "overround": "Booksum = sum(1/odds_i) > 1; margin = booksum - 1 (E0 1X2 at Bet365 ~5-6%, Pinnacle ~2-3%, Betfair Exchange ~0-1% before commission; the tennis consensus sample showed margin_pct 5.93).",
+      "vig_removal_methods": [
+        "Multiplicative / proportional: p_i = (1/o_i) / booksum - simplest, biased against longshots",
+        "Additive: subtract margin/n from each implied probability (can go negative)",
+        "Power: find k with sum((1/o_i)^k) = 1",
+        "Shin (1992/93): models insider proportion z; best for favourite-longshot bias - `shin` package 0.2.2 (MIT, win cp312 wheel)",
+        "Odds-ratio and logarithmic variants; penaltyblog.implied implements multiplicative, additive, power, Shin, differential margin weighting and odds ratio"
+      ],
+      "benchmark": "Use closing odds of a sharp book (Pinnacle PSC*, or Betfair Exchange BFEC* net of commission) as the efficient-price benchmark; closing-line value is a more reliable skill signal than P&L on a few hundred bets.",
+      "realism_caveats": "Recorded odds are a snapshot, often not simultaneously available; best-of-market (Max*) prices overstate what one account can get. Soft bookmakers limit or close winning/arbing accounts within weeks, cap stakes (often to a few pounds on niche markets), void 'palpable errors' and delay bets; none of that is in the data. Model: per-book stake caps, account lifetime, bet delays, and exclude Max* unless simulating multi-account access. Pinnacle limits are published live (maxRiskStake seen on the guest API) but not historically."
+    },
+    "cross_venue_arbitrage": {
+      "matching": "No shared identifiers. Match by event semantics: Kalshi event_ticker/strike vs Polymarket slug/question; outcomes may be inverted or bucketed differently (Kalshi KXFED 'above 3.75%' ladders vs Polymarket rate-bucket neg-risk events). Maintain a manually verified mapping table; fuzzy title matching alone produces false pairs.",
+      "resolution_risk": "Rules differ: Kalshi resolves on a named source per rules_primary/contract terms by exchange determination; Polymarket by UMA oracle vote on the market description (disputes, 'too early', 50/50 outcomes). The same headline event can therefore settle differently on the two venues - a 'locked' arb carries basis risk on wording, timing cut-offs (ET vs UTC) and source; compare rule texts market by market (no specific divergence case was verified this session).",
+      "capital_lockup": "Both legs fully collateralised until the later resolution; Polymarket adds 2h-6 day oracle lag plus bridge/fiat conversion (pUSD <-> USD) and Kalshi ACH settlement days. Annualise the edge: a 2c gap on a 9-month market is ~2.7%/yr before fees.",
+      "fees_in_arb": "Kalshi taker at 50c = 1.75c/contract (3.5% of a 50c stake) and Polymarket taker 1.0-1.75c per share at 50c; both legs taken at 50c need > ~3c gross gap. Fees shrink toward the tails (p(1-p)).",
+      "legal_access": "A US resident can trade Kalshi, Polymarket US and ForecastEx (KYC) but not international Polymarket (close-only) nor Betfair/Smarkets/Matchbook. Polymarket US and Kalshi list overlapping sports contracts - that is the only cross-venue pair fully open to a US account. This project is research/paper only."
+    }
+  },
+  "libraries": [
+    {
+      "name": "py-clob-client-v2",
+      "version": "1.2.2 (2026-11-12)",
+      "license": "MIT",
+      "maintained": true,
+      "python": ">=3.9.10",
+      "notes": "Official Polymarket CLOB V2 client. Pure-python wheel. Needed only for order signing; all read endpoints used here are plain HTTPS."
+    },
+    {
+      "name": "py-clob-client",
+      "version": "0.34.6 (2026-02-19)",
+      "license": "MIT",
+      "maintained": false,
+      "python": ">=3.9.10",
+      "notes": "V1 client; GitHub repo archived 2026-05-25, V1-signed orders rejected since 2026-04-28. Do not adopt."
+    },
+    {
+      "name": "polymarket-us",
+      "version": "2.4.1 (2026-10-08)",
+      "license": "MIT",
+      "maintained": true,
+      "python": ">=3.10",
+      "notes": "SDK for Polymarket US (docs.polymarket.us)."
+    },
+    {
+      "name": "kalshi-python-sync / kalshi_python_async",
+      "version": "3.36.0 (2026-11-11)",
+      "license": "Proprietary (LicenseRef-Proprietary)",
+      "maintained": true,
+      "python": ">=3.13",
+      "notes": "Official generated SDKs; will NOT install on this project's Python 3.12. Older kalshi-python 2.1.4 (2025-09) supports >=3.9 but is superseded."
+    },
+    {
+      "name": "pykalshi",
+      "version": "2.0.0 (2026-07-27)",
+      "license": "MIT",
+      "maintained": true,
+      "python": ">=3.9",
+      "notes": "Community client; for read-only research plain requests against /trade-api/v2 is enough."
+    },
+    {
+      "name": "nautilus_trader",
+      "version": "1.231.0 (2026-08-02)",
+      "license": "LGPL-3.0-or-later",
+      "maintained": true,
+      "python": ">=3.12,<3.15 (PyPI wheel has win_amd64 cp312)",
+      "notes": "Adapters present in repo: betfair (stable), polymarket (stable, extra pulls py-clob-client-v2), kalshi (beta), hyperliquid. Betfair adapter depends on betfair-parser 0.19.1 and ships a historical stream-file loader; repo test_data/betfair has bz2 samples (one verified). README on master now lists Windows support for Python 3.13-3.15, so 3.12 support ends with a later release. Not installed/executed this session."
+    },
+    {
+      "name": "betfairlightweight",
+      "version": "2.24.0 (2026-09-04)",
+      "license": "MIT",
+      "maintained": true,
+      "python": ">=3.9",
+      "notes": "Betfair API-NG + stream wrapper; StreamListener can replay historical files offline (create_historical_generator_stream). Pure python; optional [speed] extra = ciso8601 + orjson. Live API calls would be geo-blocked from the US, file replay is not."
+    },
+    {
+      "name": "flumine",
+      "version": "3.4.1 (2026-11-14)",
+      "license": "MIT",
+      "maintained": true,
+      "python": ">=3.10",
+      "notes": "Betfair trading/backtest framework. py3-none-any wheel, classifiers 'OS Independent' and Python 3.10-3.14; deps betfairlightweight==2.24.0, betconnect, python-json-logger, smart-open, tenacity, requests (all pure python). Docs show fully offline simulation: FlumineSimulation(client=clients.SimulatedClient()) + BetfairHistoricalStream(file_path=...), with listener_kwargs (inplay, seconds_to_start), event_processing, simulated latencies (place 0.12 s, cancel 0.17 s) and a SimulatedOrder matcher (_process_traded / _process_available / _process_sp) that uses traded volume and queue position - so it needs PRO/ADVANCED files for realistic fills. CI runs on ubuntu only; Windows/py3.12 execution NOT tested here (no installs allowed) - expected to work, multiprocessing examples need the __main__ guard on Windows."
+    },
+    {
+      "name": "betfair_parser",
+      "version": "0.21.2 (2026-11-10)",
+      "license": "BSD-3-Clause",
+      "maintained": true,
+      "python": ">=3.12",
+      "notes": "msgspec-typed Betfair message models used by NautilusTrader; pure python."
+    },
+    {
+      "name": "betfair-data (tarb/betfair_data)",
+      "version": "0.3.4 (2022-04-08)",
+      "license": "MIT",
+      "maintained": false,
+      "python": ">=3.7 (abi3 win wheel)",
+      "notes": "Fast Rust parser for historical tar/bz2 files; unmaintained since 2022 but abi3 wheel should still load on 3.12."
+    },
+    {
+      "name": "betfairutil",
+      "version": "0.7.1 (2025-05-07)",
+      "license": "MIT",
+      "maintained": true,
+      "python": ">=3.9",
+      "notes": "Helpers for reading historic files into market books / dataframes; sdist only."
+    },
+    {
+      "name": "penaltyblog",
+      "version": "1.13.1 (2026-10-05)",
+      "license": "MIT",
+      "maintained": true,
+      "python": ">=3.10 (win cp312 wheel)",
+      "notes": "Football models (Dixon-Coles, Poisson variants), football-data.co.uk scraper, implied-probability (vig removal) methods, Kelly, backtest helper."
+    },
+    {
+      "name": "sports-betting",
+      "version": "0.15.1 (2026-07-28)",
+      "license": "MIT",
+      "maintained": true,
+      "python": ">=3.11,<3.14",
+      "notes": "georgedouzas: dataloaders for football-data.co.uk + sklearn-style bettors and backtesting."
+    },
+    {
+      "name": "soccerdata",
+      "version": "2026.43.0 (2026-10-19)",
+      "license": "Apache-2.0",
+      "maintained": true,
+      "python": ">=3.10",
+      "notes": "Scrapers incl. MatchHistory (football-data.co.uk) with caching."
+    },
+    {
+      "name": "shin",
+      "version": "0.2.2 (2025-10-23)",
+      "license": "MIT",
+      "maintained": true,
+      "python": ">=3.9 (win cp312 wheel)",
+      "notes": "Shin's method for de-vigging odds."
+    },
+    {
+      "name": "manifoldpy",
+      "version": "1.1.2 (2023-03-01)",
+      "license": "MIT",
+      "maintained": false,
+      "python": ">=3.7",
+      "notes": "Stale; API has changed. Use requests."
+    },
+    {
+      "name": "warproxxx/poly_data (GitHub)",
+      "version": "pushed 2026-09-08",
+      "license": "GPL-3.0",
+      "maintained": true,
+      "python": "n/a",
+      "notes": "Pipeline that pulled Polymarket markets + Goldsky order-filled events; the Goldsky source it used is now deprecated - GPL code, reference only."
+    }
+  ],
+  "gaps": [
+    "No keyless HISTORICAL order book for any venue from first-party APIs. Best substitutes: Kalshi candles (bid/ask OHLC per minute, back to 2021), HF Polymarket L2/snapshot dumps (only from 2026-07), Betfair PRO sample files (a handful of markets). Realistic fill modelling beyond that needs self-recording websockets going forward.",
+    "Betfair is fully geo-blocked from this US machine (promo BSP files, historicdata, developer docs, API) and its data service requires a Betfair.com account that US residents cannot open. Only mirrors (Kaggle eonsky/betfair-sp), Betfair Australia hub CSVs and GitHub test fixtures are reachable.",
+    "Polymarket fine-grained price history is being retired: the new /v2/prices-history returned nothing at 1-minute for 2024 while the legacy CLOB route still did today. No archive of pre-2023 (AMM era) prices was reachable; Goldsky subgraphs are shut down.",
+    "Polymarket fee coefficients and rebate scheme change at 2026-11-20 23:59 UTC - the table captured here expires the same day; a dated fee history must be maintained manually from the changelog.",
+    "Kalshi primary fee-schedule PDF could not be fetched (HTTP 429 from kalshi.com); coefficients rest on secondary sources plus the API's fee_type/fee_multiplier. Per-series position limits were not extracted from contract-terms PDFs.",
+    "tennis-data.co.uk blocked by Cloudflare for this client; only a 2025-2026 consensus-odds substitute was verified. aussportsbetting.com and OddsJam sit behind JS challenges.",
+    "No deep history for PredictIt (7 days), Smarkets, Matchbook, Pinnacle (live only), Limitless resolved markets (login), Hyperliquid expired outcomes, Insight Prediction, Crypto.com, Robinhood, Sporttrade, ProphetX, Novig. Drift, Zeitgeist, Augur and Omen indexers were unreachable.",
+    "US sportsbook (DraftKings/FanDuel etc.) timestamped odds history is paid only (The Odds API from 2020-06, OddsJam, Sportradar). Free data is one open + one close number per game (SBRO to ~2022-23, nflverse).",
+    "Esports odds: nothing keyless with history beyond tiny Kaggle sets (Overwatch League 2020); PandaScore odds need a paid token. UK/IE racing form data (Racing Post) is scrape-only under restrictive terms; only BSP/result summaries are freely usable.",
+    "Bookmaker stake limits, account restrictions and bet-acceptance delays are absent from every historical dataset - must be imposed as assumptions.",
+    "Libraries were assessed from PyPI/GitHub metadata and docs only (no installs permitted): flumine and NautilusTrader offline replay on Windows/Python 3.12 is unexecuted. Official Kalshi SDK requires Python >=3.13.",
+    "Large community dumps (Polymarket 279 GB trades/order-filled, Kalshi 5.7 GB trades) were only listed, not sampled, because single files exceed the 50 MB session cap; their completeness and licences need checking before use.",
+    "Terms of service pages (automation/account-creation clauses) for Kalshi, Polymarket, Betfair, Smarkets, Matchbook and The Odds API were not fetched; 'automation_forbidden_in_terms' is 'unknown' for most sources. No accounts were created."
+  ]
+}

@@ -1,0 +1,201 @@
+{
+ "data": {
+  "adapter": "nyfed_rates",
+  "checked_at": "2026-11-21T06:45:36Z",
+  "checks": [
+   {
+    "end": "2019-10-01",
+    "first_ts": "2019-09-03T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "curve",
+    "last_ts": "2019-09-30T00:00:00+00:00",
+    "ok": true,
+    "rows": 20,
+    "sha256": "c14c6e2c9e1ef14bce5ae8d56e873a065c66a39ba331755d91e28bbce43bcd05",
+    "start": "2019-09-01",
+    "symbol": "SOFR"
+   },
+   {
+    "end": "2023-01-01",
+    "first_ts": "2022-01-03T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "curve",
+    "last_ts": "2022-12-30T00:00:00+00:00",
+    "ok": true,
+    "rows": 250,
+    "sha256": "4133417554e7d2dc0b61e0f86f92cb67d8cd376718418382f1a68f46d5877f97",
+    "start": "2022-01-01",
+    "symbol": "EFFR"
+   },
+   {
+    "end": "2019-11-01",
+    "first_ts": "2019-10-01T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "curve",
+    "last_ts": "2019-10-31T00:00:00+00:00",
+    "ok": true,
+    "rows": 23,
+    "sha256": "695d1a5851418d4da52f25652acb6a3a978c46e4dd5faeb731bea583d31a34a5",
+    "start": "2019-10-01",
+    "symbol": "ESTR"
+   },
+   {
+    "end": "2020-02-01",
+    "first_ts": "2020-01-02T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "curve",
+    "last_ts": "2020-01-31T00:00:00+00:00",
+    "ok": true,
+    "rows": 22,
+    "sha256": "5933b6a4f6e2838ebfa21a6f402f38571b5b231519b01029eed51946dfe71b24",
+    "start": "2020-01-01",
+    "symbol": "SONIA"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "spread"
+  ],
+  "n_periods": 1935,
+  "n_trades": 1935,
+  "ok": true,
+  "ran_at": "2026-11-21T06:45:39Z",
+  "seconds": 1.0,
+  "summary": {
+   "carry": {
+    "days_effr_published_but_sofr_not": 10,
+    "days_sofr_published_but_effr_not": 0,
+    "effr_annualised": 0.026708,
+    "from": "2018-04-02",
+    "one_dollar_rolled_at_effr": 1.22674596,
+    "one_dollar_rolled_at_sofr": 1.22644859,
+    "receive_sofr_pay_effr_on_1m_usd": -242.22,
+    "same_from_each_leg_on_its_own_calendar": -242.22,
+    "sofr_annualised": 0.026676,
+    "sofr_minus_effr_annualised_bp": -0.32,
+    "to": "2025-12-31",
+    "years": 7.753
+   },
+   "cost_model_note": "ZERO TRADING COST ON PURPOSE, and only because this is a NON-TRADABLE REFERENCE SERIES: a fixing published by a central bank has no commission, spread or slippage because it cannot be bought or sold. Results computed with this model are measurements of realised overnight carry, not net returns of a strategy. To price a real position use the instrument that settles against the fixing (CME 1-month (SR1) and 3-month (SR3) SOFR futures, SOFR OIS swaps, Treasury bills, repo and money-market funds) and that venue's cost model (for CME SOFR futures: the exchange fee per contract plus the quoted half-tick), which this adapter does not provide.",
+   "costs": {
+    "fees": 0.0,
+    "spread_slippage_impact": 0.0
+   },
+   "data": [
+    {
+     "fetched_at": "2026-11-21T01:24:40Z",
+     "first_ts": "2018-04-02T00:00:00+00:00",
+     "last_ts": "2025-12-31T00:00:00+00:00",
+     "rows": 1936,
+     "sha256": "25285272b30136ab0046bd409144d40e74a6890d463d86bdb12fd827c7542eef",
+     "symbol": "SOFR"
+    },
+    {
+     "fetched_at": "2026-11-21T01:24:40Z",
+     "first_ts": "2018-04-02T00:00:00+00:00",
+     "last_ts": "2025-12-31T00:00:00+00:00",
+     "rows": 1946,
+     "sha256": "4a827e8b998430babe292d68844abfcbd3b8668b9eae0ab7435c4cee567cf285",
+     "symbol": "EFFR"
+    }
+   ],
+   "engines": [
+    "spread"
+   ],
+   "fidelity": "settlement",
+   "market": "rate",
+   "metrics": {
+    "cagr": -3.129816172153799e-05,
+    "calmar": -0.025994988787079922,
+    "gross_pnl": -242.22222222272688,
+    "hit_rate": 0.33430232558139533,
+    "kurtosis": 294.9685658693763,
+    "max_drawdown": -0.0012040075099818415,
+    "n_periods": 1935,
+    "period_win_rate": 0.2971576227390181,
+    "pnl_per_unit": -1.2517944300916117e-07,
+    "psr_vs_zero": 0.07749955606931236,
+    "ruined": false,
+    "sharpe": -0.6522200303607069,
+    "sharpe_per_period": -0.041250016630480106,
+    "skew": 12.191229995464465,
+    "sortino": -1.6231165143989383,
+    "total_pnl": -242.22222222248092,
+    "total_return": -0.00024222222221848,
+    "units_traded": 1935000000.0,
+    "volatility": 4.798610498436317e-05,
+    "worst_period_pnl": -14.444444444441928,
+    "years": 7.74
+   },
+   "n_trades": 1935,
+   "repo_spike_study": {
+    "2019-09-17": {
+     "effr": 2.3,
+     "sofr": 5.25,
+     "sofr_p1": 2.25,
+     "sofr_p99": 9.0,
+     "sofr_volume_bn": 1177.0,
+     "spread_bp": 295.0,
+     "target_range": [
+      2.0,
+      2.25
+     ]
+    },
+    "days": 1936,
+    "days_above_10bp": 68,
+    "mean_bp": -0.24,
+    "mean_bp_by_year": {
+     "2018": 2.38,
+     "2019": 4.19,
+     "2020": -0.52,
+     "2021": -3.98,
+     "2022": -4.54,
+     "2023": -1.97,
+     "2024": 0.14,
+     "2025": 2.98
+    },
+    "quantiles_bp": {
+     "p1": -9.0,
+     "p25": -3.0,
+     "p5": -5.3,
+     "p50": -1.0,
+     "p75": 1.0,
+     "p95": 8.0,
+     "p99": 18.7
+    },
+    "share_of_all_days_that_are_month_ends": 0.048,
+    "share_of_those_on_a_month_end": 0.25,
+    "ten_widest_days_bp": {
+     "2018-12-31": 60.0,
+     "2019-01-02": 75.0,
+     "2019-01-03": 30.0,
+     "2019-04-30": 31.0,
+     "2019-09-17": 295.0,
+     "2019-09-18": 30.0,
+     "2019-09-30": 45.0,
+     "2020-03-17": 29.0,
+     "2025-10-31": 36.0,
+     "2025-11-03": 26.0
+    }
+   },
+   "sofr_index_check": {
+    "computed_ratio": 1.17831415,
+    "from": "2020-03-02",
+    "max_abs_difference": 4.9987936012740875e-09,
+    "note": "the index is published to 8 decimals; the published series starts 2020-03-02 at 1.04085026",
+    "published_dates_compared": 1458,
+    "published_ratio": 1.17831415,
+    "to": "2025-12-31"
+   },
+   "what_this_is": "a measurement of realised overnight carry on non-tradable reference rates; NOT a tradable backtest",
+   "window": {
+    "end": "2026-01-01",
+    "interval": "1d",
+    "start": "2018-04-02"
+   }
+  }
+ }
+}

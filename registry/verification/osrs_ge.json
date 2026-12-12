@@ -1,0 +1,369 @@
+{
+ "data": {
+  "adapter": "osrs_ge",
+  "checked_at": "2026-11-21T06:45:49Z",
+  "checks": [
+   {
+    "end": "2026-11-01",
+    "first_ts": "2026-06-01T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2026-10-31T00:00:00+00:00",
+    "ok": true,
+    "rows": 153,
+    "sha256": "93863bfa679e256ac34e817015c6a561b7174c83f1a29bb3e948b225a10acef9",
+    "start": "2026-06-01",
+    "symbol": "4151"
+   },
+   {
+    "end": "2026-11-01",
+    "first_ts": "2026-08-01T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "quotes",
+    "last_ts": "2026-10-31T00:00:00+00:00",
+    "ok": true,
+    "rows": 92,
+    "sha256": "e6643b7927228fbf55e801a6af82a25bfe9a2b488859dc5b3171e036e844defb",
+    "start": "2026-08-01",
+    "symbol": "561"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "vector"
+  ],
+  "n_periods": 334,
+  "n_trades": 943,
+  "ok": true,
+  "ran_at": "2026-11-21T06:45:51Z",
+  "seconds": 1.7,
+  "summary": {
+   "buy_limit_check": {
+    "Abyssal whip": {
+     "buy_limit_4h": 70,
+     "days_over_allowance": 0,
+     "max_share_of_daily_allowance": 0.027,
+     "max_units_bought_in_a_day": 11.1
+    },
+    "Death rune": {
+     "buy_limit_4h": 25000,
+     "days_over_allowance": 0,
+     "max_share_of_daily_allowance": 0.678,
+     "max_units_bought_in_a_day": 101657.0
+    },
+    "Dragon bones": {
+     "buy_limit_4h": 7500,
+     "days_over_allowance": 0,
+     "max_share_of_daily_allowance": 0.25,
+     "max_units_bought_in_a_day": 11238.3
+    },
+    "Nature rune": {
+     "buy_limit_4h": 18000,
+     "days_over_allowance": 0,
+     "max_share_of_daily_allowance": 0.75,
+     "max_units_bought_in_a_day": 80960.3
+    },
+    "Old school bond": {
+     "buy_limit_4h": 100,
+     "days_over_allowance": 0,
+     "max_share_of_daily_allowance": 0.002,
+     "max_units_bought_in_a_day": 0.9
+    },
+    "Runite bar": {
+     "buy_limit_4h": 10000,
+     "days_over_allowance": 0,
+     "max_share_of_daily_allowance": 0.013,
+     "max_units_bought_in_a_day": 784.5
+    }
+   },
+   "capital_gp": 100000000.0,
+   "comparison": {
+    "buy_and_hold_net": {
+     "annual_turnover": 0.8750712046652925,
+     "cagr": 0.08897897676769939,
+     "max_drawdown": -0.11819071024520855,
+     "sharpe": 0.750048957859214,
+     "total_return": 0.08112366550841443
+    },
+    "mean_reversion_frictionless": {
+     "annual_turnover": 32.22086004009025,
+     "cagr": 0.061947021432256166,
+     "max_drawdown": -0.05515035824768977,
+     "sharpe": 0.8562407282482444,
+     "total_return": 0.056539885219113684
+    },
+    "mean_reversion_net": {
+     "annual_turnover": 31.81081466052466,
+     "cagr": -0.5506099383190268,
+     "max_drawdown": -0.5233996387150162,
+     "sharpe": -9.529997422541005,
+     "total_return": -0.519020378358261
+    }
+   },
+   "cost_models": {
+    "osrs_ge:13190": {
+     "fee_formula": true,
+     "half_spread_bps": 29.16,
+     "impact_coeff": 0.02,
+     "max_participation": 0.024221872350732712,
+     "notes": "Published facts: Grand Exchange tax - this item is EXEMPT, but a bought bond is untradeable until converted for 10 % of its value, charged here as 5 % per side; buy limit 100 units per 4 hours. Measured: half-spread = median of 365 daily buckets of (instant-buy avg - instant-sell avg) / 2. Assumptions: the 10 % cap on a bucket's volume, the impact coefficient, taker fills on both sides, and mapping the buy limit to max_participation = min(10 %, 6 x limit / units traded on the busiest measured day), which also caps sells. No short selling exists. Prices are gp; converting gp to real money breaks the game's rules, so results are research/sandbox numbers for a market that is genuinely tradable in-game.",
+     "settlement": "T+0 (items and coins exchange instantly)",
+     "sources": [
+      "https://oldschool.runescape.wiki/w/Grand_Exchange",
+      "https://oldschool.runescape.wiki/w/Update:Grand_Exchange_Tax_%26_Item_Sink",
+      "https://oldschool.runescape.wiki/w/Update:Yama_CAs_%26_More!",
+      "https://oldschool.runescape.wiki/w/Grand_Exchange/Buying_limits",
+      "https://oldschool.runescape.wiki/w/RuneScape:Real-time_Prices",
+      "https://oldschool.runescape.wiki/w/Old_school_bond"
+     ]
+    },
+    "osrs_ge:2363": {
+     "fee_formula": true,
+     "half_spread_bps": 2.42,
+     "impact_coeff": 0.02,
+     "max_participation": 0.022179768502362883,
+     "notes": "Published facts: Grand Exchange tax 2 % of the sale price per item, rounded down, capped at 5,000,000 gp per item (2 % since 2025-05-29; 1 % from 2021-12-09; none before), paid by the seller - charged here as half per side because the engine fee hook has no trade direction; buy limit 10000 units per 4 hours. Measured: half-spread = median of 365 daily buckets of (instant-buy avg - instant-sell avg) / 2. Assumptions: the 10 % cap on a bucket's volume, the impact coefficient, taker fills on both sides, and mapping the buy limit to max_participation = min(10 %, 6 x limit / units traded on the busiest measured day), which also caps sells. No short selling exists. Prices are gp; converting gp to real money breaks the game's rules, so results are research/sandbox numbers for a market that is genuinely tradable in-game.",
+     "settlement": "T+0 (items and coins exchange instantly)",
+     "sources": [
+      "https://oldschool.runescape.wiki/w/Grand_Exchange",
+      "https://oldschool.runescape.wiki/w/Update:Grand_Exchange_Tax_%26_Item_Sink",
+      "https://oldschool.runescape.wiki/w/Update:Yama_CAs_%26_More!",
+      "https://oldschool.runescape.wiki/w/Grand_Exchange/Buying_limits",
+      "https://oldschool.runescape.wiki/w/RuneScape:Real-time_Prices",
+      "https://oldschool.runescape.wiki/w/Old_school_bond"
+     ]
+    },
+    "osrs_ge:4151": {
+     "fee_formula": true,
+     "half_spread_bps": 91.2,
+     "impact_coeff": 0.02,
+     "max_participation": 0.03921934821178448,
+     "notes": "Published facts: Grand Exchange tax 2 % of the sale price per item, rounded down, capped at 5,000,000 gp per item (2 % since 2025-05-29; 1 % from 2021-12-09; none before), paid by the seller - charged here as half per side because the engine fee hook has no trade direction; buy limit 70 units per 4 hours. Measured: half-spread = median of 365 daily buckets of (instant-buy avg - instant-sell avg) / 2. Assumptions: the 10 % cap on a bucket's volume, the impact coefficient, taker fills on both sides, and mapping the buy limit to max_participation = min(10 %, 6 x limit / units traded on the busiest measured day), which also caps sells. No short selling exists. Prices are gp; converting gp to real money breaks the game's rules, so results are research/sandbox numbers for a market that is genuinely tradable in-game.",
+     "settlement": "T+0 (items and coins exchange instantly)",
+     "sources": [
+      "https://oldschool.runescape.wiki/w/Grand_Exchange",
+      "https://oldschool.runescape.wiki/w/Update:Grand_Exchange_Tax_%26_Item_Sink",
+      "https://oldschool.runescape.wiki/w/Update:Yama_CAs_%26_More!",
+      "https://oldschool.runescape.wiki/w/Grand_Exchange/Buying_limits",
+      "https://oldschool.runescape.wiki/w/RuneScape:Real-time_Prices",
+      "https://oldschool.runescape.wiki/w/Old_school_bond"
+     ]
+    },
+    "osrs_ge:536": {
+     "fee_formula": true,
+     "half_spread_bps": 70.1,
+     "impact_coeff": 0.02,
+     "max_participation": 0.00712413198388553,
+     "notes": "Published facts: Grand Exchange tax 2 % of the sale price per item, rounded down, capped at 5,000,000 gp per item (2 % since 2025-05-29; 1 % from 2021-12-09; none before), paid by the seller - charged here as half per side because the engine fee hook has no trade direction; buy limit 7500 units per 4 hours. Measured: half-spread = median of 365 daily buckets of (instant-buy avg - instant-sell avg) / 2. Assumptions: the 10 % cap on a bucket's volume, the impact coefficient, taker fills on both sides, and mapping the buy limit to max_participation = min(10 %, 6 x limit / units traded on the busiest measured day), which also caps sells. No short selling exists. Prices are gp; converting gp to real money breaks the game's rules, so results are research/sandbox numbers for a market that is genuinely tradable in-game.",
+     "settlement": "T+0 (items and coins exchange instantly)",
+     "sources": [
+      "https://oldschool.runescape.wiki/w/Grand_Exchange",
+      "https://oldschool.runescape.wiki/w/Update:Grand_Exchange_Tax_%26_Item_Sink",
+      "https://oldschool.runescape.wiki/w/Update:Yama_CAs_%26_More!",
+      "https://oldschool.runescape.wiki/w/Grand_Exchange/Buying_limits",
+      "https://oldschool.runescape.wiki/w/RuneScape:Real-time_Prices",
+      "https://oldschool.runescape.wiki/w/Old_school_bond"
+     ]
+    },
+    "osrs_ge:560": {
+     "fee_formula": true,
+     "half_spread_bps": 84.03,
+     "impact_coeff": 0.02,
+     "max_participation": 0.0019161367739451182,
+     "notes": "Published facts: Grand Exchange tax 2 % of the sale price per item, rounded down, capped at 5,000,000 gp per item (2 % since 2025-05-29; 1 % from 2021-12-09; none before), paid by the seller - charged here as half per side because the engine fee hook has no trade direction; buy limit 25000 units per 4 hours. Measured: half-spread = median of 365 daily buckets of (instant-buy avg - instant-sell avg) / 2. Assumptions: the 10 % cap on a bucket's volume, the impact coefficient, taker fills on both sides, and mapping the buy limit to max_participation = min(10 %, 6 x limit / units traded on the busiest measured day), which also caps sells. No short selling exists. Prices are gp; converting gp to real money breaks the game's rules, so results are research/sandbox numbers for a market that is genuinely tradable in-game.",
+     "settlement": "T+0 (items and coins exchange instantly)",
+     "sources": [
+      "https://oldschool.runescape.wiki/w/Grand_Exchange",
+      "https://oldschool.runescape.wiki/w/Update:Grand_Exchange_Tax_%26_Item_Sink",
+      "https://oldschool.runescape.wiki/w/Update:Yama_CAs_%26_More!",
+      "https://oldschool.runescape.wiki/w/Grand_Exchange/Buying_limits",
+      "https://oldschool.runescape.wiki/w/RuneScape:Real-time_Prices",
+      "https://oldschool.runescape.wiki/w/Old_school_bond"
+     ]
+    },
+    "osrs_ge:561": {
+     "fee_formula": true,
+     "half_spread_bps": 76.92,
+     "impact_coeff": 0.02,
+     "max_participation": 0.0018515004096444655,
+     "notes": "Published facts: Grand Exchange tax 2 % of the sale price per item, rounded down, capped at 5,000,000 gp per item (2 % since 2025-05-29; 1 % from 2021-12-09; none before), paid by the seller - charged here as half per side because the engine fee hook has no trade direction; buy limit 18000 units per 4 hours. Measured: half-spread = median of 365 daily buckets of (instant-buy avg - instant-sell avg) / 2. Assumptions: the 10 % cap on a bucket's volume, the impact coefficient, taker fills on both sides, and mapping the buy limit to max_participation = min(10 %, 6 x limit / units traded on the busiest measured day), which also caps sells. No short selling exists. Prices are gp; converting gp to real money breaks the game's rules, so results are research/sandbox numbers for a market that is genuinely tradable in-game.",
+     "settlement": "T+0 (items and coins exchange instantly)",
+     "sources": [
+      "https://oldschool.runescape.wiki/w/Grand_Exchange",
+      "https://oldschool.runescape.wiki/w/Update:Grand_Exchange_Tax_%26_Item_Sink",
+      "https://oldschool.runescape.wiki/w/Update:Yama_CAs_%26_More!",
+      "https://oldschool.runescape.wiki/w/Grand_Exchange/Buying_limits",
+      "https://oldschool.runescape.wiki/w/RuneScape:Real-time_Prices",
+      "https://oldschool.runescape.wiki/w/Old_school_bond"
+     ]
+    }
+   },
+   "costs": {
+    "borrow": 0.0,
+    "fees": 44131448.18182221,
+    "financing": 0.0,
+    "funding": 0.0,
+    "spread_slippage_impact": 11952156.094894676
+   },
+   "currency": "gp (in-game; not convertible to money under the game's rules)",
+   "data": [
+    {
+     "fetched_at": "2026-11-21T00:58:55Z",
+     "first_ts": "2025-12-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 335,
+     "sha256": "00e0074069711193f0bdfc386a6abbf1956d3010d180d5cd3353b983a9d75f2c",
+     "symbol": "13190"
+    },
+    {
+     "fetched_at": "2026-11-21T00:58:56Z",
+     "first_ts": "2025-12-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 335,
+     "sha256": "469023d6a7ac192438495a2e84a92995669f6e11443abd15404d07d94522af18",
+     "symbol": "4151"
+    },
+    {
+     "fetched_at": "2026-11-21T00:58:57Z",
+     "first_ts": "2025-12-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 335,
+     "sha256": "04ef3e6432e90d60938aa8a13d2e4edf9ba79a0121dd42304376c9eba311dbe5",
+     "symbol": "2363"
+    },
+    {
+     "fetched_at": "2026-11-21T00:58:58Z",
+     "first_ts": "2025-12-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 335,
+     "sha256": "7718cf4bd770022bb0a3eae68d168c4b4dba87c044a10d1a405471458ff3b44e",
+     "symbol": "561"
+    },
+    {
+     "fetched_at": "2026-11-21T00:58:59Z",
+     "first_ts": "2025-12-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 335,
+     "sha256": "d00e3b36755b3a240f0fede2504431980a7c55f26d6c108614e29ee6e98cf9f9",
+     "symbol": "560"
+    },
+    {
+     "fetched_at": "2026-11-21T00:59:00Z",
+     "first_ts": "2025-12-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 335,
+     "sha256": "3868621a0a4bc4aa8a102c7f27240e55dc31b943bb3aa40547239bfd3c94fabb",
+     "symbol": "536"
+    }
+   ],
+   "engines": [
+    "vector"
+   ],
+   "fidelity": "bars",
+   "ge_tax_and_bond_fee_paid_gp": 44131448.0,
+   "instruments": [
+    "osrs_ge:13190",
+    "osrs_ge:4151",
+    "osrs_ge:2363",
+    "osrs_ge:561",
+    "osrs_ge:560",
+    "osrs_ge:536"
+   ],
+   "margin_flip_after_tax": {
+    "Abyssal whip": {
+     "days": 335,
+     "median_gp_per_day_at_buy_limit": -482625.0,
+     "median_gross_spread_pct": 1.795,
+     "median_net_margin_gp_per_unit": -2490.0,
+     "median_net_margin_pct": -0.241,
+     "median_sell_cost_pct_of_sale": 2.0,
+     "share_of_days_profitable": 0.194,
+     "tax_exempt": false
+    },
+    "Death rune": {
+     "days": 335,
+     "median_gp_per_day_at_buy_limit": 0.0,
+     "median_gross_spread_pct": 1.685,
+     "median_net_margin_gp_per_unit": 0.0,
+     "median_net_margin_pct": 0.0,
+     "median_sell_cost_pct_of_sale": 1.596,
+     "share_of_days_profitable": 0.394,
+     "tax_exempt": false
+    },
+    "Dragon bones": {
+     "days": 335,
+     "median_gp_per_day_at_buy_limit": -765000.0,
+     "median_gross_spread_pct": 1.387,
+     "median_net_margin_gp_per_unit": -17.0,
+     "median_net_margin_pct": -0.619,
+     "median_sell_cost_pct_of_sale": 1.982,
+     "share_of_days_profitable": 0.039,
+     "tax_exempt": false
+    },
+    "Nature rune": {
+     "days": 335,
+     "median_gp_per_day_at_buy_limit": 0.0,
+     "median_gross_spread_pct": 1.493,
+     "median_net_margin_gp_per_unit": 0.0,
+     "median_net_margin_pct": 0.0,
+     "median_sell_cost_pct_of_sale": 1.46,
+     "share_of_days_profitable": 0.31,
+     "tax_exempt": false
+    },
+    "Old school bond": {
+     "days": 335,
+     "median_gp_per_day_at_buy_limit": -494992477.0,
+     "median_gross_spread_pct": 0.526,
+     "median_net_margin_gp_per_unit": -1257319.3,
+     "median_net_margin_pct": -9.527,
+     "median_sell_cost_pct_of_sale": 10.0,
+     "share_of_days_profitable": 0.0,
+     "tax_exempt": true
+    },
+    "Runite bar": {
+     "days": 335,
+     "median_gp_per_day_at_buy_limit": -12211518.0,
+     "median_gross_spread_pct": 0.041,
+     "median_net_margin_gp_per_unit": -240.0,
+     "median_net_margin_pct": -1.953,
+     "median_sell_cost_pct_of_sale": 1.996,
+     "share_of_days_profitable": 0.0,
+     "tax_exempt": false
+    }
+   },
+   "market": "virtual_economy",
+   "metrics": {
+    "annual_turnover": 31.81081466052466,
+    "avg_gross_exposure": 0.2844466849288006,
+    "cagr": -0.5506099383190268,
+    "calmar": -1.051987616328536,
+    "hit_rate": 0.2185430463576159,
+    "kurtosis": 17.608820936703992,
+    "max_drawdown": -0.5233996387150162,
+    "n_periods": 334,
+    "psr_vs_zero": 0.0,
+    "sharpe": -9.529997422541005,
+    "sharpe_per_period": -0.49882286331810394,
+    "skew": -1.8882146332608292,
+    "sortino": -10.558393596448198,
+    "total_cost_frac_of_capital": 0.5608360427671689,
+    "total_return": -0.519020378358261,
+    "unfilled_turnover": 0.794429940227995,
+    "volatility": 0.0834719715158779,
+    "years": 0.915
+   },
+   "n_trades": 943,
+   "rows": 334,
+   "spread_and_impact_gp": 11952156.0,
+   "unfilled_turnover": 0.794429940227995,
+   "window": {
+    "end": "2026-11-01",
+    "interval": "1d",
+    "start": "2025-12-01"
+   }
+  }
+ }
+}

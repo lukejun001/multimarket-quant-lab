@@ -1,0 +1,178 @@
+{
+ "data": {
+  "adapter": "ercot",
+  "checked_at": "2026-11-21T06:42:10Z",
+  "checks": [
+   {
+    "end": "2021-03-01",
+    "first_ts": "2021-02-01T00:00:00+00:00",
+    "interval": "1h",
+    "kind": "curve",
+    "last_ts": "2021-02-28T23:00:00+00:00",
+    "ok": true,
+    "rows": 672,
+    "sha256": "e9287005e91d3b79f0514e4617e8f20bb5c1322128d9e78624dd720fe8d34bb8",
+    "start": "2021-02-01",
+    "symbol": "HB_NORTH"
+   },
+   {
+    "end": "2021-11-15",
+    "first_ts": "2021-11-01T00:00:00+00:00",
+    "interval": "15m",
+    "kind": "curve",
+    "last_ts": "2021-11-14T23:45:00+00:00",
+    "ok": true,
+    "rows": 1344,
+    "sha256": "eec948c4af262b325acad8f11ab7fc292ba45921595d9c80ddc4645a0647406d",
+    "start": "2021-11-01",
+    "symbol": "LZ_HOUSTON"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "spread"
+  ],
+  "n_periods": 17520,
+  "n_trades": 17136,
+  "ok": true,
+  "ran_at": "2026-11-21T06:42:26Z",
+  "seconds": 1.0,
+  "summary": {
+   "comparison": {
+    "always_long_da_net": {
+     "fees_usd": 1751.9999999999995,
+     "gross_pnl_usd": 4299.5724999999875,
+     "hour_win_rate": 0.33373287671232876,
+     "mwh_traded": 17520.0,
+     "pnl_per_mwh_usd": 0.1454093892694059,
+     "ruined": false,
+     "total_pnl_usd": 2547.572500005248,
+     "worst_hour_pnl_usd": -8477.935,
+     "worst_hour_utc": "2021-02-19T16:00:00+00:00"
+    },
+    "always_short_da_net": {
+     "fees_usd": 1751.9999999999995,
+     "gross_pnl_usd": -4299.5724999999875,
+     "hour_win_rate": 0.657134703196347,
+     "mwh_traded": 17520.0,
+     "pnl_per_mwh_usd": -0.3454093892694069,
+     "ruined": false,
+     "total_pnl_usd": -6051.572499997332,
+     "worst_hour_pnl_usd": -5835.1875,
+     "worst_hour_utc": "2021-02-15T06:00:00+00:00"
+    },
+    "rule_net": {
+     "fees_usd": 1713.5999999999997,
+     "gross_pnl_usd": -37719.55249999999,
+     "hour_win_rate": 0.5588235294117647,
+     "mwh_traded": 17136.0,
+     "pnl_per_mwh_usd": -2.301187704248367,
+     "ruined": false,
+     "total_pnl_usd": -39433.15249999252,
+     "worst_hour_pnl_usd": -8477.935,
+     "worst_hour_utc": "2021-02-19T16:00:00+00:00"
+    },
+    "rule_without_uplift_estimate": {
+     "fees_usd": 0.0,
+     "gross_pnl_usd": -37719.55249999999,
+     "hour_win_rate": 0.5631419234360411,
+     "mwh_traded": 17136.0,
+     "pnl_per_mwh_usd": -2.2011877042483654,
+     "ruined": false,
+     "total_pnl_usd": -37719.55250000546,
+     "worst_hour_pnl_usd": -8477.835,
+     "worst_hour_utc": "2021-02-19T16:00:00+00:00"
+    }
+   },
+   "cost_model": {
+    "fee_per_unit": 0.1,
+    "max_participation": 1.0,
+    "notes": "ESTIMATE, NOT A TARIFF RATE. ERCOT publishes no per-MWh transaction fee for DAM energy-only bids and offers; what such a position pays beyond the price difference is uplift: the DAM make-whole charge (on cleared DAM purchases) and the RUC capacity-short charge (on sellers with no physical cover). Published facts used: the Independent Market Monitor's 2024 State of the Market report, Table 6, gives RUC make-whole payments of $0.40M (2020), $5.38M (2021), $42.78M (2022), $3.63M (2023) and $2.69M (2024), and says capacity-short QSEs bear a portion and the rest is shared by load ratio. Assumption: the worst of those years spread over roughly 430 TWh of annual ERCOT load (round figure, not re-verified) is about $0.10/MWh; other years work out near $0.001-0.013/MWh. The real charge is hourly, lumpy and falls first on capacity-short sellers, so in scarcity hours it can be far higher than this flat rate. The ERCOT System Administration Fee ($0.63/MWh from 2024, PUCT-approved) is charged on load, not on DAM-only positions, and is not included. No spread or slippage is modelled because positions settle at the published clearing prices; the unmodelled risk is the bid not clearing. COLLATERAL (general knowledge of the Nodal Protocols, sections 4.4.10 and 16.11; not re-verified this session): a Counter-Party must be registered, meet minimum capitalisation and post collateral against its total potential exposure; every DAM bid and offer is credit-checked at submission against available credit, with exposure for energy-only bids/offers set from the bid price and high percentiles of recent day-ahead vs real-time price differences. The spread engine does not simulate collateral.",
+    "settlement": "cash, per delivery hour, on ERCOT's daily settlement statements (collateral posted in advance)",
+    "sources": [
+     "https://potomaceconomics.com/wp-content/uploads/2025/06/2024-State-of-the-Market-Report.pdf",
+     "https://www.ercot.com/mktrules/nprotocols/current",
+     "https://www.ercot.com/services/comm/mkt_notices/M-A010924-01"
+    ]
+   },
+   "costs": {
+    "fees": 1713.5999999999997,
+    "spread_slippage_impact": 0.0
+   },
+   "data": [
+    {
+     "fetched_at": "2026-11-21T00:59:58Z",
+     "first_ts": "2021-01-01T06:00:00+00:00",
+     "last_ts": "2023-01-01T05:00:00+00:00",
+     "rows": 17520,
+     "sha256": "e6350a01e8b85dff2947cb538934b2d4e7dc5992b2d6762e43b98afc8dafcdfb",
+     "symbol": "HB_NORTH"
+    }
+   ],
+   "engines": [
+    "spread"
+   ],
+   "fidelity": "settlement",
+   "headline": {
+    "fees_usd": 1713.5999999999997,
+    "gross_pnl_usd": -37719.55249999999,
+    "hour_win_rate": 0.5588235294117647,
+    "mwh_traded": 17136.0,
+    "pnl_per_mwh_usd": -2.301187704248367,
+    "ruined": false,
+    "total_pnl_usd": -39433.15249999252,
+    "worst_hour_pnl_usd": -8477.935,
+    "worst_hour_utc": "2021-02-19T16:00:00+00:00"
+   },
+   "instrument": "ercot:HB_NORTH",
+   "limitation": "Research on public settlement prices: an individual cannot place these trades (ERCOT market-participant registration and collateral are required; ERCOT has no formal virtual-bid product). Every bid is assumed to clear at the published price.",
+   "market": "power",
+   "metrics": {
+    "cagr": -0.01991487742135145,
+    "calmar": -0.2705249523389726,
+    "gross_pnl": -37719.55249999999,
+    "hit_rate": 0.5587720322166453,
+    "kurtosis": 313.6742234285291,
+    "max_drawdown": -0.07361567666555857,
+    "n_periods": 17520,
+    "period_win_rate": 0.5588235294117647,
+    "pnl_per_unit": -2.301187704248367,
+    "psr_vs_zero": 0.11957435777353476,
+    "ruined": false,
+    "sharpe": -0.818169068616521,
+    "sharpe_per_period": -0.008741601480450627,
+    "skew": -4.553938546076114,
+    "sortino": -0.6998499655644915,
+    "total_pnl": -39433.15249999252,
+    "total_return": -0.03943315249999546,
+    "units_traded": 17136.0,
+    "volatility": 0.024227421214330132,
+    "worst_period_pnl": -8477.935,
+    "years": 2.0
+   },
+   "n_trades": 17136,
+   "price_facts": {
+    "hours": 17520,
+    "hours_flat": 384,
+    "hours_long": 6459,
+    "hours_short": 10677,
+    "hours_with_both_prices": 17520,
+    "hours_with_negative_real_time": 301,
+    "max_real_time": 9203.575,
+    "mean_day_ahead": 105.618350456621,
+    "mean_real_time": 105.86375984589043,
+    "mean_rt_minus_da": 0.24540938926940567,
+    "share_of_hours_rt_above_da": 0.33801369863013697
+   },
+   "rule": "per local hour-of-day: sign of the trailing 30-day mean of (real-time - day-ahead), 1 MW, decided from data through D-2",
+   "window": {
+    "end": "2023-01-01T06:00",
+    "interval": "1h",
+    "start": "2021-01-01T06:00"
+   }
+  }
+ }
+}

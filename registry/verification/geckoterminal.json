@@ -1,0 +1,374 @@
+{
+ "data": {
+  "adapter": "geckoterminal",
+  "checked_at": "2026-11-21T06:42:49Z",
+  "checks": [
+   {
+    "end": "2026-11-01",
+    "first_ts": "2026-09-01T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2026-10-31T00:00:00+00:00",
+    "ok": true,
+    "rows": 61,
+    "sha256": "85c8970123e4e79514a119a5abd1cdc91745486335e9ee40d5c9a56ad5bb8e8e",
+    "start": "2026-09-01",
+    "symbol": "eth:0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640"
+   },
+   {
+    "end": "2026-11-01",
+    "first_ts": "2026-09-01T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2026-10-31T00:00:00+00:00",
+    "ok": true,
+    "rows": 61,
+    "sha256": "4e866d7079aeb51787e1ea3bc91abf22d31ee65b89316bf5887d9fded074e230",
+    "start": "2026-09-01",
+    "symbol": "solana:Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE"
+   },
+   {
+    "end": "2026-11-01",
+    "first_ts": "2026-10-25T00:00:00+00:00",
+    "interval": "1h",
+    "kind": "bars",
+    "last_ts": "2026-10-31T23:00:00+00:00",
+    "ok": true,
+    "rows": 168,
+    "sha256": "8e5fa5b0b73575fcc2f24193727c9bbca3890437d8af3356b53d0e50eed58c07",
+    "start": "2026-10-25",
+    "symbol": "eth:0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "vector"
+  ],
+  "n_periods": 122,
+  "n_trades": 141,
+  "ok": true,
+  "ran_at": "2026-11-21T06:43:22Z",
+  "seconds": 101.9,
+  "summary": {
+   "attribution_method": "each component's cost is the total charged when the same backtest is run with that component alone; the four runs trade almost, not exactly, the same sizes, so the shares are of their sum",
+   "caveat": "pool depth, reserves and the native-token price behind gas are today's snapshot applied to the whole window; gas is a typical per-chain figure, not a per-block series",
+   "comparison_three_pool_portfolio": {
+    "buy_and_hold_net_1m_usd": {
+     "annual_turnover": 2.9572600501086526,
+     "max_drawdown": -0.19171624710683222,
+     "sharpe": 1.6635307129793075,
+     "total_return": 0.26564950264630927
+    },
+    "mean_reversion_frictionless": {
+     "annual_turnover": 34.44535302898939,
+     "max_drawdown": -0.09692416489113809,
+     "sharpe": 0.26597355838157527,
+     "total_return": 0.010851360828226131
+    },
+    "mean_reversion_net_1k_usd": {
+     "annual_turnover": 34.4411751831616,
+     "max_drawdown": -0.10335565317238227,
+     "sharpe": -0.07082525921906675,
+     "total_return": -0.009939779008028449
+    },
+    "mean_reversion_net_1m_usd": {
+     "annual_turnover": 34.375432656292155,
+     "max_drawdown": -0.1042865893198166,
+     "sharpe": -0.8152741420594978,
+     "total_return": -0.05390905632916587
+    }
+   },
+   "cost_attribution_per_pool": {
+    "1,000 USD": {
+     "base_univ3_weth_usdc": {
+      "cost_pct_of_capital": 0.6991,
+      "cost_usd_by_component_run_alone": {
+       "gas": 0.2627,
+       "impact": 0.2434,
+       "lp_fee": 5.41,
+       "mev": 1.0843
+      },
+      "cost_usd_full_model": 6.9914,
+      "dominant": "lp_fee",
+      "n_swaps": 38,
+      "net_total_return": 0.009947608350212578,
+      "share_pct": {
+       "gas": 3.8,
+       "impact": 3.5,
+       "lp_fee": 77.3,
+       "mev": 15.5
+      },
+      "unfilled_turnover": 0.0
+     },
+     "ethereum_univ3_weth_usdc": {
+      "cost_pct_of_capital": 1.9932,
+      "cost_usd_by_component_run_alone": {
+       "gas": 11.1271,
+       "impact": 0.1639,
+       "lp_fee": 5.437,
+       "mev": 3.2657
+      },
+      "cost_usd_full_model": 19.9318,
+      "dominant": "gas",
+      "n_swaps": 39,
+      "net_total_return": -0.004531684297538918,
+      "share_pct": {
+       "gas": 55.7,
+       "impact": 0.8,
+       "lp_fee": 27.2,
+       "mev": 16.3
+      },
+      "unfilled_turnover": 0.0
+     },
+     "solana_orca_sol_usdc": {
+      "cost_pct_of_capital": 0.9895,
+      "cost_usd_by_component_run_alone": {
+       "gas": 0.1659,
+       "impact": 0.1581,
+       "lp_fee": 5.4701,
+       "mev": 4.126
+      },
+      "cost_usd_full_model": 9.8947,
+      "dominant": "lp_fee",
+      "n_swaps": 45,
+      "net_total_return": -0.011680321103284319,
+      "share_pct": {
+       "gas": 1.7,
+       "impact": 1.6,
+       "lp_fee": 55.1,
+       "mev": 41.6
+      },
+      "unfilled_turnover": 0.0
+     }
+    },
+    "1,000,000 USD": {
+     "base_univ3_weth_usdc": {
+      "cost_pct_of_capital": 19.4116,
+      "cost_usd_by_component_run_alone": {
+       "gas": 0.2696,
+       "impact": 189361.1182,
+       "lp_fee": 5408.9531,
+       "mev": 1084.0986
+      },
+      "cost_usd_full_model": 194116.4246,
+      "dominant": "impact",
+      "n_swaps": 40,
+      "net_total_return": -0.17405931679514652,
+      "share_pct": {
+       "gas": 0.0,
+       "impact": 96.7,
+       "lp_fee": 2.8,
+       "mev": 0.6
+      },
+      "unfilled_turnover": 0.0
+     },
+     "ethereum_univ3_weth_usdc": {
+      "cost_pct_of_capital": 14.4313,
+      "cost_usd_by_component_run_alone": {
+       "gas": 11.1271,
+       "impact": 137335.9253,
+       "lp_fee": 5437.0326,
+       "mev": 3265.734
+      },
+      "cost_usd_full_model": 144313.1583,
+      "dominant": "impact",
+      "n_swaps": 40,
+      "net_total_return": -0.1266770763025008,
+      "share_pct": {
+       "gas": 0.0,
+       "impact": 94.0,
+       "lp_fee": 3.7,
+       "mev": 2.2
+      },
+      "unfilled_turnover": 0.0
+     },
+     "solana_orca_sol_usdc": {
+      "cost_pct_of_capital": 14.2512,
+      "cost_usd_by_component_run_alone": {
+       "gas": 0.1659,
+       "impact": 134766.3817,
+       "lp_fee": 5470.106,
+       "mev": 4125.9594
+      },
+      "cost_usd_full_model": 142511.7499,
+      "dominant": "impact",
+      "n_swaps": 47,
+      "net_total_return": -0.14118046275448648,
+      "share_pct": {
+       "gas": 0.0,
+       "impact": 93.4,
+       "lp_fee": 3.8,
+       "mev": 2.9
+      },
+      "unfilled_turnover": 0.0
+     }
+    }
+   },
+   "cost_model_notes": {
+    "base_univ3_weth_usdc": "Per swap of notional N USD: LP fee 5 bps [pool fee tier from the API] + gas 0.0069 USD [200,000 gas x 0.006 gwei x 1,593.20 USD + 0.005 USD L1 data fee; typical figures, see _GAS] + impact N/(D+N) with D = 21,387,193 USD [swaps (virtual in-range reserve fitted from the last swaps); fit R2 1.000 on 242 swaps, implied fee 5.01 bps; half the reported reserves is 4,799,285 USD] + MEV allowance 1 bps [assumption]. Published or measured: the fee tier, the reserves, the swaps behind D, gas units and gas prices. Assumed: liquidity is flat across the ticks a trade crosses and equal to today's for the whole backtest; the L1 data fee on Base; Solana priority fee; the MEV allowance; the 10 % volume cap; and that each order is ONE swap in ONE pool (no splitting across blocks, no routing across pools), so impact at large size is an upper bound for a patient trader. fee_fn carries fee + gas + impact (fee_bps and min_fee are shown for reference only).",
+    "ethereum_univ3_weth_usdc": "Per swap of notional N USD: LP fee 5 bps [pool fee tier from the API] + gas 0.2853 USD [200,000 gas x 0.9 gwei x 1,585.06 USD; typical figures, see _GAS] + impact N/(D+N) with D = 31,811,851 USD [swaps (virtual in-range reserve fitted from the last swaps); fit R2 1.000 on 242 swaps, implied fee 5.00 bps; half the reported reserves is 33,036,439 USD] + MEV allowance 3 bps [assumption]. Published or measured: the fee tier, the reserves, the swaps behind D, gas units and gas prices. Assumed: liquidity is flat across the ticks a trade crosses and equal to today's for the whole backtest; the L1 data fee on Base; Solana priority fee; the MEV allowance; the 10 % volume cap; and that each order is ONE swap in ONE pool (no splitting across blocks, no routing across pools), so impact at large size is an upper bound for a patient trader. fee_fn carries fee + gas + impact (fee_bps and min_fee are shown for reference only).",
+    "solana_orca_sol_usdc": "Per swap of notional N USD: LP fee 3.98 bps [fee implied by the pool's last swaps (the API gives none)] + gas 0.0037 USD [5.5e-05 native x 67.02 USD; typical figures, see _GAS] + impact N/(D+N) with D = 48,521,791 USD [swaps (virtual in-range reserve fitted from the last swaps); fit R2 0.968 on 242 swaps, implied fee 3.98 bps; half the reported reserves is 7,989,224 USD] + MEV allowance 3 bps [assumption]. Published or measured: the fee tier, the reserves, the swaps behind D, gas units and gas prices. Assumed: liquidity is flat across the ticks a trade crosses and equal to today's for the whole backtest; the L1 data fee on Base; Solana priority fee; the MEV allowance; the 10 % volume cap; and that each order is ONE swap in ONE pool (no splitting across blocks, no routing across pools), so impact at large size is an upper bound for a patient trader. fee_fn carries fee + gas + impact (fee_bps and min_fee are shown for reference only)."
+   },
+   "costs": {
+    "borrow": 0.0,
+    "fees": 63475.225749389836,
+    "financing": 0.0,
+    "funding": 0.0,
+    "spread_slippage_impact": 2745.914134466689
+   },
+   "data": [
+    {
+     "fetched_at": "2026-11-21T05:53:23Z",
+     "first_ts": "2026-07-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 123,
+     "sha256": "d80a0a7fd33c74754a1549a3491362690996eb509f7c160f7b44ef72369c297b",
+     "symbol": "eth:0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640"
+    },
+    {
+     "fetched_at": "2026-11-21T05:53:39Z",
+     "first_ts": "2026-07-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 123,
+     "sha256": "fd19dbf67e3336ed9c58e4bbb69b96a4187d9bdca1c221b37911bf5e33a5681c",
+     "symbol": "base:0xd0b53d9277642d899df5c87a3966a349a798f224"
+    },
+    {
+     "fetched_at": "2026-11-21T05:55:37Z",
+     "first_ts": "2026-07-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 123,
+     "sha256": "3700c0cbc82cc669245a0b775ca8365a5baf4782e46e953695518f94e0eb40ce",
+     "symbol": "solana:Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE"
+    }
+   ],
+   "engines": [
+    "vector"
+   ],
+   "fidelity": "bars",
+   "instruments": [
+    "geckoterminal:eth:0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+    "geckoterminal:base:0xd0b53d9277642d899df5c87a3966a349a798f224",
+    "geckoterminal:solana:Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE"
+   ],
+   "market": "dex_spot",
+   "metrics": {
+    "annual_turnover": 34.375432656292155,
+    "avg_gross_exposure": 0.2425434936588259,
+    "cagr": -0.15278053097042532,
+    "calmar": -1.4650064976417239,
+    "hit_rate": 0.4032258064516129,
+    "kurtosis": 21.7654791240941,
+    "max_drawdown": -0.1042865893198166,
+    "n_periods": 122,
+    "psr_vs_zero": 0.3214570844529603,
+    "sharpe": -0.8152741420594978,
+    "sharpe_per_period": -0.042673398942315345,
+    "skew": 0.37963728718279555,
+    "sortino": -0.7304388309539088,
+    "total_cost_frac_of_capital": 0.06622113988385653,
+    "total_return": -0.05390905632916587,
+    "unfilled_turnover": 0.0,
+    "volatility": 0.18297295438409916,
+    "years": 0.334
+   },
+   "n_trades": 141,
+   "one_swap_cost_usd": {
+    "base_univ3_weth_usdc": {
+     "333 USD swap": {
+      "gas": 0.0069,
+      "impact": 0.0052,
+      "lp_fee": 0.1665,
+      "mev": 0.0333,
+      "total": 0.2119
+     },
+     "333,333 USD swap": {
+      "gas": 0.0069,
+      "impact": 5115.4786,
+      "lp_fee": 166.6665,
+      "mev": 33.3333,
+      "total": 5315.4853
+     }
+    },
+    "ethereum_univ3_weth_usdc": {
+     "333 USD swap": {
+      "gas": 0.2853,
+      "impact": 0.0035,
+      "lp_fee": 0.1665,
+      "mev": 0.0999,
+      "total": 0.5552
+     },
+     "333,333 USD swap": {
+      "gas": 0.2853,
+      "impact": 3456.533,
+      "lp_fee": 166.6665,
+      "mev": 99.9999,
+      "total": 3723.4847
+     }
+    },
+    "solana_orca_sol_usdc": {
+     "333 USD swap": {
+      "gas": 0.0037,
+      "impact": 0.0023,
+      "lp_fee": 0.1325,
+      "mev": 0.0999,
+      "total": 0.2384
+     },
+     "333,333 USD swap": {
+      "gas": 0.0037,
+      "impact": 2274.2934,
+      "lp_fee": 132.6665,
+      "mev": 99.9999,
+      "total": 2506.9636
+     }
+    }
+   },
+   "pool_depth": {
+    "base_univ3_weth_usdc": {
+     "depth_usd": 21387193.416084677,
+     "fee_bps": 5.0063758629184925,
+     "half_reserve_usd": 4799285.4958,
+     "last_ts": "2026-11-21T06:40:22+00:00",
+     "n_fit": 242,
+     "r2": 0.9998837576565563,
+     "source": "swaps (virtual in-range reserve fitted from the last swaps)"
+    },
+    "ethereum_univ3_weth_usdc": {
+     "depth_usd": 31811851.234878913,
+     "fee_bps": 4.999063464789309,
+     "half_reserve_usd": 33036438.5349,
+     "last_ts": "2026-11-21T06:43:59+00:00",
+     "n_fit": 242,
+     "r2": 0.9999385935431083,
+     "source": "swaps (virtual in-range reserve fitted from the last swaps)"
+    },
+    "solana_orca_sol_usdc": {
+     "depth_usd": 48521791.1954192,
+     "fee_bps": 3.976244565144164,
+     "half_reserve_usd": 7989223.63935,
+     "last_ts": "2026-11-21T06:44:34+00:00",
+     "n_fit": 242,
+     "r2": 0.9678969772060727,
+     "source": "swaps (virtual in-range reserve fitted from the last swaps)"
+    }
+   },
+   "rows": 122,
+   "strategy": {
+    "name": "mean_reversion",
+    "params": {
+     "allow_short": false,
+     "entry_z": 1.5,
+     "lookback": 20
+    }
+   },
+   "window": {
+    "end": "2026-11-01",
+    "interval": "1d",
+    "start": "2026-07-01"
+   }
+  }
+ }
+}

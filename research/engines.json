@@ -1,0 +1,434 @@
+{
+  "topic": "engines",
+  "checked_at": "2026-11-20",
+  "environment": {
+    "os": "Windows 11 Home 10.0.26300 (native, no WSL shell used)",
+    "python": "3.12.6 (only interpreter installed; no 3.13/3.14, no uv)",
+    "venv": "<repo>/.venv",
+    "key_versions_after_installs": {"pandas": "3.1.1", "numpy": "2.5.5", "pyarrow": "26.0.1", "numba": "0.68.1", "scipy": "1.18.1"},
+    "pandas_numpy_changed_by_installs": false,
+    "pip_check": "No broken requirements found (after installing nautilus_trader, vectorbt, backtesting, bt)",
+    "venv_site_packages_size_gb": 1.08,
+    "free_disk_c_gib_at_end": 28.6,
+    "legend": "verified = executed in this session on this machine. reported = taken from PyPI/GitHub/Docker Hub metadata, source code reading, or vendor docs fetched in this session, NOT executed. Anything not labelled verified is untested."
+  },
+  "engines": [
+    {
+      "id": "nautilus_trader",
+      "name": "NautilusTrader (v1 legacy Cython core)",
+      "version": "1.231.0",
+      "last_release": "2026-08-02",
+      "licence": "LGPL-3.0-or-later",
+      "maintained": true,
+      "py312_windows": "verified",
+      "markets_modelled": [
+        "crypto spot (CurrencyPair, CASH account)",
+        "crypto perpetuals and dated futures (CryptoPerpetual, CryptoFuture, MARGIN account, inverse and linear)",
+        "crypto options (CryptoOption, option spreads)",
+        "equities, ETFs, indices, commodities, CFDs, FX (Equity, IndexInstrument, Commodity, Cfd, CurrencyPair)",
+        "futures and listed options (FuturesContract, FuturesSpread, OptionContract, OptionSpread)",
+        "prediction markets / binary outcome contracts (BinaryOption, InstrumentClass.BINARY_OPTION)",
+        "betting exchange back/lay (BettingInstrument, AccountType.BETTING, InstrumentClass.SPORTS_BETTING)",
+        "synthetic instruments, tokenized assets"
+      ],
+      "mechanics": {
+        "account_types": "CASH, MARGIN, BETTING; OMS NETTING or HEDGING; multi-venue, multi-currency in one engine run",
+        "fees": "Venue-level FeeModel: MakerTakerFeeModel (instrument.maker_fee/taker_fee on notional), FixedFeeModel, PerContractFeeModel; adapters/polymarket/fee_model.py has PolymarketFeeModel (fee = qty * rate * p * (1-p), optional maker rebates). Custom FeeModel subclass = one method get_commission(order, fill_qty, fill_px, instrument). VERIFIED: taker fee 0.0005 charged on every market fill in the smoke test (57.79 USDT over 30 fills of 0.1 BTC at ~40k).",
+        "fills_slippage": "Order-book matching engine per instrument; book_type L1_MBP / L2_MBP / L3_MBO; executes against quotes, trades, bars (bar_execution, optional adaptive high/low ordering) or full depth deltas. FillModel(prob_fill_on_limit, prob_slippage, random_seed) plus BestPrice / OneTickSlippage / TwoTier / ThreeTier / Probabilistic / SizeAware / LimitOrderPartial / MarketHours / VolumeSensitive / CompetitionAware fill models; LatencyModel; queue_position and liquidity_consumption flags on add_venue. Order types include market, limit, stop, stop-limit, trailing, bracket/OCO/OTO contingent, post-only, reduce-only, GTD.",
+        "funding": "NOT applied automatically in 1.231.0. FundingRateUpdate is a first-class data type (loadable, subscribable via subscribe_funding_rates/on_funding_rate) and PositionAdjustmentType.FUNDING exists, but no code in backtest/engine.pyx, modules.pyx, accounting, portfolio or execution applies it. VERIFIED empirically: held long 10-15 LTCUSDT-PERP through the 08:00 and 16:00 UTC funding times on real Tardis data with 77,462 funding updates delivered; final balance == start + position realized PnL exactly, 0 PositionAdjusted events. Our adapter must apply funding itself (SimulationModule or post-hoc ledger).",
+        "margin": "StandardMarginModel / LeveragedMarginModel, per-instrument margin_init/margin_maint, default_leverage and per-instrument leverages. No liquidation engine (0 occurrences of 'liquidat' in backtest/engine.pyx): margin breaches reject orders, positions are never force-closed.",
+        "settlement_expiry": "Built-in expiration only for FUTURE, FUTURES_SPREAD, OPTION, OPTION_SPREAD: futures positions closed at market or at add_venue(settlement_prices={id: px}); options go through _process_option_expiry (ITM exercise cash/physical, OTM expire worthless) - source-read, not run. BINARY_OPTION is NOT in ENGINE_EXPIRING_INSTRUMENT_CLASSES. VERIFIED: a BinaryOption position held past expiration_ns stayed open, with and without settlement_prices -> the adapter must settle prediction markets at 0/1 itself.",
+        "binary_outcome": "VERIFIED synthetic run: BUY 100 YES @0.407, SELL @0.645 on a CASH USDC account, 2% taker fee -> realized 21.696 USDC, commissions 2.104. Also VERIFIED: a naked SELL of 100 YES with no inventory on a CASH account was filled (not rejected) -> adapter must enforce no-short / use the NO token.",
+        "back_lay": "BACK = OrderSide.SELL, LAY = OrderSide.BUY (order_side_to_bet_side in model/instruments/betting.pyx). BettingAccount has stake/liability/win_payoff/lose_payoff/exposure helpers. VERIFIED synthetic run: back 10 @1.99 then lay 10 @1.84 -> position closed, realized 1.50 GBP, no commission. Observations to validate before trusting: (a) equal-stake back+lay is booked as a closed position with fixed PnL 1.50, whereas the real outcome-dependent PnL is +1.50 if the selection wins and 0 if it loses; (b) an open LAY 10 @2.01 reduced account total by 20.10 GBP (true lay liability is 10.10); (c) Betfair commission on net market winnings and market settlement are not in the base engine.",
+        "amm_pools": "None in the 1.231.0 wheel (no Pool/Uniswap/AMM types in nautilus_pyo3). The v2 README lists a 'Blockchain' DeFi data provider; untested.",
+        "fx_rollover": "FXRolloverInterestModule (SimulationModule) exists - source-read."
+      },
+      "api_shape": {
+        "low_level": "engine = BacktestEngine(config=BacktestEngineConfig(trader_id=TraderId('X-001'), logging=LoggingConfig(log_level='ERROR'))); engine.add_venue(venue=Venue('SIM'), oms_type=OmsType.NETTING, account_type=AccountType.MARGIN, base_currency=USDT, starting_balances=[Money(100_000, USDT)], default_leverage=Decimal(5), fill_model=FillModel(...), fee_model=MakerTakerFeeModel(), bar_execution=True); engine.add_instrument(instrument); engine.add_data(list_of_Bar_or_ticks); engine.add_strategy(strategy); engine.run(); reports via engine.trader.generate_order_fills_report() / generate_positions_report() / generate_account_report(venue), engine.cache.orders(), engine.get_result(); engine.dispose().",
+        "add_venue_full_signature": "add_venue(venue, oms_type, account_type, starting_balances, base_currency=None, default_leverage=None, leverages=None, margin_model=None, modules=None, fill_model=None, fee_model=None, latency_model=None, book_type=BookType.L1_MBP, routing=False, reject_stop_orders=True, support_gtd_orders=True, support_contingent_orders=True, oto_trigger_mode=PARTIAL, use_position_ids=True, use_random_ids=False, use_reduce_only=True, use_message_queue=True, use_market_order_acks=False, bar_execution=True, bar_adaptive_high_low_ordering=False, trade_execution=True, liquidity_consumption=False, queue_position=False, allow_cash_borrowing=False, frozen_account=False, price_protection_points=None, settlement_prices=None)",
+        "instrument": "Explicit constructors, e.g. CryptoPerpetual(instrument_id=InstrumentId(Symbol('BTCUSDT-PERP'), venue), raw_symbol, base_currency, quote_currency, settlement_currency, is_inverse, price_precision, price_increment, size_precision, size_increment, max_quantity, min_quantity, max_notional, min_notional, max_price, min_price, margin_init, margin_maint, maker_fee, taker_fee, ts_event, ts_init). Precisions/increments, margin and fee rates live on the instrument; account/fill/fee models live on the venue. Ready-made examples: nautilus_trader.test_kit.providers.TestInstrumentProvider (btcusdt_perp_binance, equity, es_future, aapl_option, betting_instrument, binary_option, crypto_option, ...).",
+        "data": "BarType.from_str('<instrument_id>-1-MINUTE-LAST-EXTERNAL') (INTERNAL = engine aggregates bars from ticks). Bars/ticks are objects with ts_event/ts_init in UNIX nanoseconds. Wranglers in nautilus_trader.persistence.wranglers: BarDataWrangler(bar_type, instrument).process(df[open,high,low,close,volume], UTC index), QuoteTickDataWrangler(instrument).process(df[bid_price,ask_price,bid_size,ask_size]), TradeTickDataWrangler(instrument).process(df[price,quantity,buyer_maker,trade_id]).",
+        "strategy": "class MyCfg(StrategyConfig, frozen=True) with typed fields; class My(Strategy): on_start (cache.instrument, subscribe_bars/quote_ticks/trade_ticks/funding_rates, register_indicator_for_bars), on_bar/on_quote_tick/on_trade_tick/on_funding_rate/on_event, order_factory.market()/limit(), submit_order, close_all_positions, portfolio.is_flat/is_net_long.",
+        "high_level": "ParquetDataCatalog(path).write_data([...]) + BacktestNode(configs=[BacktestRunConfig(engine=BacktestEngineConfig(strategies=[ImportableStrategyConfig(strategy_path, config_path, config={...})]), venues=[BacktestVenueConfig(name, oms_type, account_type, base_currency, starting_balances=['100000 USDT'], default_leverage)], data=[BacktestDataConfig(catalog_path, data_cls=Bar, instrument_id, bar_spec='1-MINUTE-LAST')])]).run() -> list[BacktestResult]. Fully config/JSON driven, good fit for our own API."
+      },
+      "builtin_adapters_in_1_231_0_wheel": {
+        "list": ["architect_ax", "betfair", "binance", "bitmex", "bybit", "databento", "deribit", "dydx", "hyperliquid", "interactive_brokers (+ interactive_brokers_pyo3)", "kraken", "okx", "polymarket", "sandbox", "tardis"],
+        "also_in_rust_pyo3_layer_only": ["coinbase", "derive", "lighter"],
+        "import_status_here": "VERIFIED by importing each module: all import with the base install EXCEPT betfair (ModuleNotFoundError: betfair_parser -> needs nautilus_trader[betfair]), polymarket (py_clob_client_v2 -> needs nautilus_trader[polymarket]; a dry-run shows the two extras add 28 packages incl. the eth-account stack and change no existing package), interactive_brokers data/execution/providers (ibapi -> needs nautilus_trader[ib]).",
+        "historical_loaders_usable_for_backtests": {
+          "tardis": "TardisCSVDataLoader: load_deltas, load_depth10, load_quotes, load_trades, load_funding_rates, load_options_chain (+ stream_* variants). Reads Tardis CSV(.gz) files; NO credentials needed for the free first-day-of-month files at https://datasets.tardis.dev/v1/<exchange>/<type>/YYYY/MM/01/<SYMBOL>.csv.gz. VERIFIED here with real data.",
+          "polymarket": "PolymarketDataLoader.from_market_slug()/from_event_slug() + load_trades(): public Gamma/CLOB/Data APIs, no credentials per its docstring (100 req/min public limit); has sanitize_info to hide resolution fields and resolution_metadata for settlement. NOT run here (extra not installed).",
+          "databento": "DatabentoDataLoader.from_dbn_file(): local DBN files only; obtaining files needs a Databento account/API key. Not run.",
+          "binance": "BinanceOrderBookDeltaDataLoader.load(): Binance order-book CSV files (T_DEPTH style); files must be supplied. Not run.",
+          "bybit": "BybitOrderBookDeltaDataLoader.load(): Bybit public order-book archive files; files must be supplied. Not run.",
+          "betfair": "No loaders.py; adapters/betfair/parsing parses Betfair historic stream files (requires the betfair extra and Betfair historic data, which needs a Betfair account). Not run.",
+          "interactive_brokers": "historical/client.py (HistoricInteractiveBrokersClient) needs a logged-in TWS/Gateway. Not run.",
+          "no_file_loader": "okx, dydx, hyperliquid, kraken, deribit, bitmex, architect_ax: live data/execution clients and instrument providers only; historical data would come via their request_* methods against live public endpoints or via Tardis files.",
+          "generic": "persistence/loaders.py: CSVTickDataLoader, CSVBarDataLoader, ParquetTickDataLoader, ParquetBarDataLoader (return DataFrames for the wranglers)."
+        }
+      },
+      "data_loading": "Own data: pandas DataFrame -> wrangler or direct Bar/QuoteTick/TradeTick construction -> engine.add_data(list); or write once into ParquetDataCatalog and replay through BacktestNode. Our cached parquet maps 1:1 (UTC ns timestamps, OHLCV or bid/ask/trade columns).",
+      "verified": true,
+      "verification": "(1) '.venv/Scripts/python.exe -m pip install nautilus_trader' -> nautilus_trader-1.231.0-cp312-cp312-win_amd64.whl (112.8 MB, 322 MB installed) + click, fsspec, msgspec, portion, pytz, sortedcontainers, tqdm; pandas/numpy/pyarrow untouched. (2) 'python research/nautilus_smoke.py 500': 500 synthetic 1-minute bars, CryptoPerpetual on Venue SIM, MARGIN/NETTING, 5x leverage, MakerTakerFeeModel, FillModel(prob_slippage=0.5), EMA(10/30) cross with market orders -> bars_seen 500, orders 30, fills 30, positions 15, exec events 60, commissions 57.79494500 USDT, final balance 100016.59505500 USDT, engine.run() 0.09 s, total 0.35 s. Same script with 20000 bars: 1536 orders/fills, 768 positions, run 2.64 s. (3) scratch nt_tardis_real.py: downloaded binance-futures trades + derivative_ticker for LTCUSDT 2024-01-01 from datasets.tardis.dev without any key (2.9 MB + 1.2 MB), TardisCSVDataLoader loaded 266,255 TradeTicks and 77,462 FundingRateUpdates in 0.62 s; BacktestEngine replayed them in 2.46 s, built 1439 internal 1-minute bars, 7 orders (1 market, 5 post-only limits, 1 close) all FILLED, commissions 0.99893438 USDT, final 10024.94354562 USDT. (4) scratch nt_bet_binary.py: 4 BinaryOption cases and 2 BettingInstrument cases ran (results under mechanics). (5) scratch nt_catalog_node.py: ParquetDataCatalog write/read of 1 instrument + 5000 bars OK on Windows; BacktestNode run OK in 0.93 s -> 400 orders, 200 positions, 800 events. (6) scratch nt_adapters.py imported every adapter submodule.",
+      "pip_packages": ["nautilus_trader==1.231.0"],
+      "caveats": "A. pandas 3 incompatibility (hit here): BarDataWrangler.process(df) raises 'ValueError: buffer source array is read-only' at persistence/wranglers.pyx:779 (_build_bar takes a writable double[:] memoryview; pandas 3.1.1 copy-on-write makes DataFrame.values read-only for a single-dtype frame; df.copy() does not help). QuoteTickDataWrangler and TradeTickDataWrangler worked. Workaround used in research/nautilus_smoke.py: construct Bar objects directly (bars_from_frame). nautilus declares pandas>=2.3.3,<4.0.0 so pip does not flag this. Also emits Pandas4Warning 'Timestamp.utcnow is deprecated' during engine.run(). B. BacktestNode gotcha (hit here): with the default dispose_on_completion=True, BacktestResult.total_orders and total_positions read 0 (cache already cleared) while total_events is correct (800); set dispose_on_completion=False to get 400/200. C. STRATEGIC: 1.231.0 is announced as the final 1.x release of the legacy Cython core; develop is now v2-only and v1 gets only critical security backports for ~3 months after cutover. See the nautilus_trader_v2 entry. D. Funding, liquidation, binary-outcome resolution and Betfair settlement/commission are not simulated by the engine (see mechanics) - they are adapter work. E. Windows wheels are amd64 only."
+    },
+    {
+      "id": "nautilus_trader_v2",
+      "name": "NautilusTrader v2 (Rust core + PyO3) release candidates",
+      "version": "2.0.0rc9",
+      "last_release": "2026-11-10",
+      "licence": "LGPL-3.0-only",
+      "maintained": true,
+      "py312_windows": "no",
+      "markets_modelled": ["same instrument families as v1", "adds Kalshi adapter (beta) and FinFeedAPI prediction-market data adapter in rc9", "README integration table also lists Coinbase, Derive, Lighter, a 'Blockchain' DeFi data provider, CoinAPI"],
+      "mechanics": {
+        "notes": "Not installed, not run. Per the 1.231.0 release notes and MIGRATION_V2.md: both packages import as nautilus_trader and must never share an environment; import paths change (nautilus_trader.backtest.engine.BacktestEngine -> nautilus_trader.backtest.BacktestEngine, nautilus_trader.model.enums.OrderSide -> nautilus_trader.model.OrderSide, LoggingConfig -> LoggerConfig, ActorConfig -> DataActorConfig, TradingNode -> LiveNode); configs become Rust/PyO3 types and annotated custom fields on StrategyConfig subclasses do not carry over; v2 prefers mark prices by default; old catalog order-event data must be regenerated."
+      },
+      "data_loading": "ParquetDataCatalog retained; rc9 adds Python Parquet funding-rate write/query and BacktestNodeBuilder with custom catalog factories (release notes).",
+      "verified": false,
+      "verification": "Metadata only: PyPI JSON for 2.0.0rc9 shows requires_python '<3.16,>=3.13' and Windows wheels only for cp313/cp314/cp315 (72 MB). This machine has only Python 3.12.6, so it cannot be installed without adding a new interpreter (not done).",
+      "pip_packages": ["nautilus_trader==2.0.0rc9 (needs --pre and Python >= 3.13, separate venv)"],
+      "caveats": "Requires Python >= 3.13: the project's Python 3.12 venv is locked to the 1.x line. Keep every Nautilus import behind our adapter boundary so the v1 -> v2 port is one module, and plan a Python 3.13/3.14 venv. vectorbt 1.2.1 (requires_python <3.15,>=3.11), bt 1.4.1 (cp313/cp314 win wheels) and backtesting 0.6.6 (pure Python) all declare support for newer Pythons - untested."
+    },
+    {
+      "id": "lean",
+      "name": "QuantConnect LEAN (engine in Docker) + lean CLI",
+      "version": "engine image quantconnect/lean:latest == tag 18279; lean CLI 1.0.234",
+      "last_release": "image pushed 2026-11-20; CLI 2026-11-18",
+      "licence": "Apache-2.0",
+      "maintained": true,
+      "py312_windows": "reported",
+      "markets_modelled": ["Equity (USA, India)", "Option (equity options)", "Index", "IndexOption", "Future", "FutureOption", "Forex", "Cfd", "Crypto", "CryptoFuture", "Commodity", "custom/alternative data"],
+      "mechanics": {
+        "security_types": "Common/Global.cs SecurityType enum: Base, Equity, Option, Commodity, Forex, Future, Cfd, Crypto, FutureOption, Index, IndexOption, CryptoFuture. Repo tree has 0 files matching kalshi, polymarket, betfair, hyperliquid -> no prediction markets, betting exchanges or AMM pools.",
+        "fees": "37 files under Common/Orders/Fees: per-brokerage fee models (InteractiveBrokers, Binance, BinanceFutures, BinanceCoinFutures, Bybit, BybitFutures, Coinbase, Kraken, Bitfinex, dYdX, Alpaca, TradeStation, Tastytrade, CharlesSchwab, Zerodha, ...), ConstantFeeModel.",
+        "fills_slippage": "EquityFillModel, FutureFillModel, FutureOptionFillModel, ImmediateFillModel, LatestPriceFillModel; ConstantSlippageModel, VolumeShareSlippageModel, MarketImpactSlippageModel, NullSlippageModel. Bar/quote-bar/tick driven; no L2 order-book queue simulation.",
+        "funding": "CryptoFuture margin interest (funding) is modelled: MarginInterestRate data type, Data/cryptofuture/<market>/margin_interest/<symbol>.csv ('YYYYMMDD HH:mm:ss,rate'), dYdXFutureMarginInterestRateModel and Binance/Bybit equivalents, regression algorithms CryptoFuture{Daily,Hourly}MarginInterestRegressionAlgorithm.",
+        "margin": "Brokerage-model buying power models; per-contract futures margin files Data/future/<market>/margins/<ROOT>.csv; 39 brokerage models in Common/Brokerages.",
+        "options": "Option exercise and assignment models (OptionExerciseRegressionAlgorithm, OptionAssignmentRegressionAlgorithm, CustomOptionExerciseModel..., CustomOptionAssignment...), option chains/universes, equity + index + future options. Strongest open-source option lifecycle modelling of the engines reviewed (reported, not run).",
+        "corporate_actions": "factor_files (splits/dividends) and map_files (ticker changes) for equities; continuous futures via future map/factor files."
+      },
+      "data_loading": "Flat files only: zipped CSV under a fixed folder convention (see lean.data_format_notes). Our cached data must be converted to that layout; custom data can also be read through a Python PythonData subclass with get_source/reader.",
+      "verified": false,
+      "verification": "Nothing executed (image deliberately not pulled; lean CLI not installed). Evidence gathered: Docker Hub tags API; anonymous registry manifest + image config for digest sha256:2d0408e49677585e6a5b85613638c34d875c2729ccd9c89cbe660661c987c737; 4-byte gzip ISIZE trailers of each of the 35 layers via HTTP range requests; lean-1.0.234 wheel downloaded with 'pip download lean==1.0.234 --no-deps' and its source read (commands/init.py, commands/backtest.py, components/docker/lean_runner.py, components/config/lean_config_manager.py, components/util/organization_manager.py); GitHub tree API + raw readmes of QuantConnect/Lean master (Data/, Launcher/config.json, Dockerfile, Configuration/LeanArgumentParser.cs).",
+      "pip_packages": ["lean==1.0.234 (optional CLI; pulls docker, textual, quantconnect-stubs, pydantic, lxml, ...)"],
+      "caveats": "Heavy (14 GB compressed image), Linux-container only, Python 3.11.11 inside the image (not our 3.12), strategies must be QCAlgorithm subclasses, results come back as JSON files in a mounted folder - so driving it from our API means: write algorithm file + config, docker run, parse /Results. The pull is very unlikely to fit on this machine as it stands - see lean.disk_warning."
+    },
+    {
+      "id": "vectorbt",
+      "name": "vectorbt (open-source edition)",
+      "version": "1.2.1",
+      "last_release": "2026-11-11",
+      "licence": "Apache-2.0 with Commons Clause (may not be sold as a product/service; LICENSE.md read from the installed dist-info). vectorbtpro is not on PyPI (paid, private).",
+      "maintained": true,
+      "py312_windows": "verified",
+      "markets_modelled": ["any price series: equities, ETFs, crypto spot, FX, index - instrument-agnostic", "long/short with size, leverage-free cash accounting"],
+      "mechanics": {
+        "fees": "fees (proportional), fixed_fees per order; array-valued per bar/column",
+        "slippage": "proportional slippage parameter; fills at close (or supplied price) of the signal bar",
+        "funding_margin": "none (no funding, no margin/liquidation, no expiry, no order book)",
+        "strength": "numba-compiled Portfolio.from_signals / from_orders / from_order_func over 2-D arrays -> parameter sweeps across thousands of columns"
+      },
+      "data_loading": "pandas Series/DataFrame straight in (our parquet cache as-is).",
+      "verified": true,
+      "verification": "'python -m pip install vectorbt backtesting bt' (dry-run first confirmed pandas 3.1.1 / numpy 2.5.5 untouched; installed numba 0.68.1, llvmlite 0.50.0, scipy 1.18.1, scikit-learn, plotly 7.1.0, matplotlib, ipywidgets ...). scratch smoke_light.py vectorbt: 2000 synthetic business-day bars, vbt.MA.run(10)/vbt.MA.run(50) crossover, Portfolio.from_signals(fees=0.001, slippage=0.0005, init_cash=10000, freq='1D') -> 61 orders, 31 trades, total_return 0.0637, fees paid 566.10; 4-column MA sweep 4.0-4.4 s; pf.stats() returned 28 rows. First run: import 15.4 s, whole script 54 s (numba JIT + cache); second run: import 3.25 s, script 19.4 s.",
+      "pip_packages": ["vectorbt==1.2.1"],
+      "caveats": "No incompatibility with pandas 3.1.1 / numpy 2.5.5 (it requires pandas>=3.0.3,<4.0 and numpy>=2.4.6). Only NumbaPendingDeprecationWarning ('reflected list' in ma_cache_nb). JIT warm-up dominates small runs (tens of seconds even with cache in a fresh process). Heavy dependency set (~60 packages). Licence forbids commercial resale. requires numpy>=2.4.6, which conflicts with hftbacktest (numpy<2.3) in the same venv."
+    },
+    {
+      "id": "backtesting_py",
+      "name": "backtesting.py",
+      "version": "0.6.6",
+      "last_release": "2026-07-22",
+      "licence": "AGPL-3.0",
+      "maintained": true,
+      "py312_windows": "verified",
+      "markets_modelled": ["single instrument OHLCV at a time (equity, FX, crypto, futures as a price series)"],
+      "mechanics": {
+        "fees": "commission (relative, or callable(size, price)), spread parameter",
+        "margin": "margin ratio parameter (leverage) with simple margin-call close-out; long/short; SL/TP; trade_on_close; exclusive_orders; hedging flag",
+        "slippage": "via spread only; fills at next bar open (or close)",
+        "missing": "no portfolio of instruments, no funding, no expiry, no order book"
+      },
+      "data_loading": "one pandas DataFrame with Open/High/Low/Close/Volume columns and a DatetimeIndex.",
+      "verified": true,
+      "verification": "scratch smoke_light.py backtesting: SMA(10)/SMA(50) crossover with reversal, Backtest(ohlc, cash=10000, commission=0.001, spread=0.0005, margin=1.0, finalize_trades=True).run() -> 61 trades, Return -27.247 %, Commissions 1109.12, 1.42 s total.",
+      "pip_packages": ["backtesting==0.6.6"],
+      "caveats": "Works on pandas 3.1.1; one Pandas4Warning ('DatetimeIndex.dayofweek is deprecated', backtesting/_stats.py:125) that will become an error in pandas 4. AGPL-3.0: fine for private research, problematic if the platform is ever offered as a network service. Pulls bokeh. Single-asset only."
+    },
+    {
+      "id": "bt",
+      "name": "bt (flexible backtesting, on ffn)",
+      "version": "1.4.1",
+      "last_release": "2026-10-10",
+      "licence": "MIT",
+      "maintained": true,
+      "py312_windows": "verified",
+      "markets_modelled": ["multi-asset portfolios on daily/periodic bars: equities, ETFs, bonds/fixed income nodes, futures-like securities, any price panel"],
+      "mechanics": {
+        "fees": "commissions=callable(quantity, price) per transaction; bid/offer spread cost support",
+        "model": "tree of Strategy/Security nodes driven by composable Algos (RunMonthly, SelectAll, WeighEqually, WeighInvVol, Rebalance, ...); integer or fractional positions; fills at the bar's price",
+        "missing": "no order book, no intrabar fills, no funding/margin/expiry"
+      },
+      "data_loading": "pandas DataFrame of prices (columns = assets).",
+      "verified": true,
+      "verification": "scratch smoke_light.py bt: 2 synthetic assets x 2000 business days, monthly equal-weight rebalance, commissions=lambda q,p: abs(q)*p*0.001, integer_positions=False -> 184 transactions, total_return 0.4068, fees 405.51, 9.6 s total (includes import). Compiled cp312 win_amd64 wheel installed without a compiler.",
+      "pip_packages": ["bt==1.4.1", "ffn==1.4.1"],
+      "caveats": "Works on pandas 3.1.1; one Pandas4Warning from ffn/core.py:2742 (infer_freq return type will change). Portfolio-allocation oriented, not signal/order oriented."
+    },
+    {
+      "id": "zipline_reloaded",
+      "name": "zipline-reloaded",
+      "version": "3.2.1",
+      "last_release": "2026-10-25",
+      "licence": "Apache-2.0",
+      "maintained": true,
+      "py312_windows": "reported",
+      "markets_modelled": ["US-style equities daily/minute with calendars, splits/dividends", "futures (continuous futures) in the data model"],
+      "mechanics": {
+        "fees": "PerShare / PerTrade / PerDollar commission models",
+        "slippage": "VolumeShareSlippage, FixedSlippage, FixedBasisPointsSlippage",
+        "other": "Pipeline factor API; exchange calendars; no funding, options, order book"
+      },
+      "data_loading": "must ingest data into its own 'bundle' (bcolz/HDF5 + SQLite adjustments) via a registered ingest function; cannot read our parquet directly.",
+      "verified": false,
+      "verification": "Not installed. 'pip install --dry-run --only-binary=:all: zipline-reloaded' in this venv resolves but lists 'pandas-2.3.3' in 'Would install' (its metadata: pandas<3.0 for python<3.14), i.e. it would DOWNGRADE pandas 3.1.1 -> 2.3.3, plus ~50 packages (bcolz-zipline, tables, h5py, statsmodels, sqlalchemy, alembic, exchange_calendars, yfinance ...). A cp312 win_amd64 wheel exists.",
+      "pip_packages": ["zipline-reloaded==3.2.1"],
+      "caveats": "Incompatible with pandas 3.x, therefore mutually exclusive with vectorbt 1.2.1 (pandas>=3.0.3) in one venv. Bundle ingestion is friction for a multi-market platform. Not recommended."
+    },
+    {
+      "id": "backtrader",
+      "name": "backtrader",
+      "version": "1.9.78.123",
+      "last_release": "2023-04-19",
+      "licence": "GPL-3.0-or-later",
+      "maintained": false,
+      "py312_windows": "reported",
+      "markets_modelled": ["equities, futures (margin/mult commission schemes), FX, crypto as generic data feeds"],
+      "mechanics": {
+        "fees": "CommissionInfo (percentage/fixed, futures margin+multiplier, interest on shorts)",
+        "slippage": "slip_perc / slip_fixed, volume fillers, cheat-on-open/close",
+        "missing": "no funding, no order book, no options lifecycle"
+      },
+      "data_loading": "PandasData feed or CSV feeds.",
+      "verified": false,
+      "verification": "Not installed. PyPI: single py2.py3-none-any wheel, no dependencies; dry-run resolves ('Would install backtrader-1.9.78.123'). GitHub mementum/backtrader: last push 2024-08-19, last release 2023.",
+      "pip_packages": ["backtrader==1.9.78.123"],
+      "caveats": "Effectively unmaintained (no release in 3.5 years), GPL, slow pure-Python event loop. Do not build on it."
+    },
+    {
+      "id": "hftbacktest",
+      "name": "hftbacktest",
+      "version": "2.4.4",
+      "last_release": "2025-12-10",
+      "licence": "MIT",
+      "maintained": false,
+      "py312_windows": "reported",
+      "markets_modelled": ["crypto perps/spot at tick + L2/L3 order-book level (Binance Futures, Bybit focus)", "multi-asset, multi-exchange market making / HFT"],
+      "mechanics": {
+        "fills": "queue-position models (provided or custom), full L2 market-by-price and L3 market-by-order book reconstruction (README)",
+        "latency": "feed latency and order latency models (README)",
+        "fees": "maker/taker fee per asset",
+        "missing": "no funding accrual, options, or non-crypto venue rules built in"
+      },
+      "data_loading": "its own normalized numpy (npz) event format; converters from raw exchange feed captures and Tardis CSV.",
+      "verified": false,
+      "verification": "Not installed. 'pip install --dry-run --only-binary=:all: hftbacktest' lists 'numpy-2.2.6' in 'Would install' (metadata numpy<2.3,>=2.0; numba~=0.61), i.e. it would DOWNGRADE numpy 2.5.5 and break vectorbt (numpy>=2.4.6). A cp312 win_amd64 wheel exists. GitHub nkaz001/hftbacktest: last push 2025-12-23.",
+      "pip_packages": ["hftbacktest==2.4.4 (own venv)"],
+      "caveats": "'maintained': false reflects ~11 months without a release or push, not an archived repo. Needs a separate venv because of the numpy<2.3 pin. Strategies must be numba-jitted functions. Use only if queue-position fidelity beyond Nautilus is required."
+    },
+    {
+      "id": "qlib",
+      "name": "Microsoft Qlib (pyqlib)",
+      "version": "0.9.7",
+      "last_release": "2025-08-15",
+      "licence": "MIT",
+      "maintained": true,
+      "py312_windows": "reported",
+      "markets_modelled": ["daily (and some 1-min) cash equities, CN and US, as an ML factor-research pipeline"],
+      "mechanics": {
+        "backtest": "portfolio-level Exchange simulator with open/close cost, min cost, limit-up/down thresholds, deal price choice; TopkDropout and similar strategies; nested (multi-frequency) executor",
+        "missing": "no order book, margin, funding, derivatives lifecycle"
+      },
+      "data_loading": "own binary format built with scripts/dump_bin.py from CSV; provider URI points at that directory.",
+      "verified": false,
+      "verification": "Not installed. 'pip install --dry-run pyqlib==0.9.7' resolves on Windows/py3.12 but would install ~130 packages (mlflow, jupyter, lightgbm, cvxpy, pymongo, redis, gym from sdist ...) and DOWNGRADE python-dateutil 4.0.0 -> 2.9.0.post0. A cp312 win_amd64 wheel exists. Repo pushed 2026-11-04 but no PyPI release for 15 months.",
+      "pip_packages": ["pyqlib==0.9.7"],
+      "caveats": "A research-workflow framework, not an execution simulator; very heavy dependency footprint. Optional, separate venv only."
+    },
+    {
+      "id": "freqtrade",
+      "name": "freqtrade",
+      "version": "2026.10",
+      "last_release": "2026-10-30",
+      "licence": "GPL-3.0",
+      "maintained": true,
+      "py312_windows": "reported",
+      "markets_modelled": ["crypto spot and USDT/USDC-margined perpetual futures on ccxt exchanges"],
+      "mechanics": {
+        "fees": "exchange fee from ccxt market info or --fee override",
+        "funding": "futures-mode backtests add/subtract funding fees from downloaded funding-rate history; a futures_funding_rate fallback exists where history is missing (freqtrade leverage docs)",
+        "margin": "isolated and cross configurable; liquidation PRICE is calculated, liquidation fees are not; docs warn cross-position influence may not be fully simulated in dry-run/backtesting",
+        "fills": "candle-based (OHLCV), optional --timeframe-detail for intra-candle ordering; no order book"
+      },
+      "data_loading": "'freqtrade download-data' from public exchange endpoints via ccxt (no credentials for public OHLCV/funding); stored as feather/parquet/json in user_data. External data must be converted into that layout.",
+      "verified": false,
+      "verification": "Not installed. 'pip install --dry-run freqtrade==2026.10' resolves on this venv without touching pandas/numpy (would add ccxt 4.5.93, TA-Lib 0.8.3, fastapi, sqlalchemy, ... and downgrade charset-normalizer and idna); with --only-binary=:all: it fails only on sdnotify (sdist-only). requires_python >=3.12.",
+      "pip_packages": ["freqtrade==2026.10"],
+      "caveats": "It is a bot application: strategies are IStrategy classes run through its CLI/config, results via its own JSON - awkward to embed behind our Python API. GPL. Useful as an independent cross-check of perp backtests (funding included), not as a core engine."
+    },
+    {
+      "id": "hummingbot",
+      "name": "hummingbot",
+      "version": "20261118",
+      "last_release": "2026-11-18",
+      "licence": "Apache-2.0",
+      "maintained": true,
+      "py312_windows": "no",
+      "markets_modelled": ["crypto CEX spot/perp and DEX/AMM connectors (via Gateway) for LIVE market making", "candle-based backtesting of V2 controllers only"],
+      "mechanics": {
+        "paper_trade": "paper-trade connectors simulate fills against live order books",
+        "backtest": "V2 strategy backtesting engine replays candles for executors (position/grid/DCA); no historical order-book replay, simplified fees"
+      },
+      "data_loading": "candles feeds from exchange public APIs; no general loader for external tick data.",
+      "verified": false,
+      "verification": "Not installed. PyPI file list for 20261118: wheels only for cp312 macosx_11_0_arm64, cp312 manylinux_2_39 (x86_64, aarch64) and cp313 manylinux x86_64, plus an sdist with Cython/C++ extensions -> no native Windows wheel.",
+      "pip_packages": ["hummingbot==20261118 (Linux/macOS or Docker/WSL only)"],
+      "caveats": "No native Windows install path without a compiler toolchain; a live-trading bot framework rather than a research backtester. Not recommended as an engine here; its connector list is useful reference only."
+    },
+    {
+      "id": "flumine",
+      "name": "flumine (+ betfairlightweight)",
+      "version": "3.4.1",
+      "last_release": "2026-11-14",
+      "licence": "MIT",
+      "maintained": true,
+      "py312_windows": "reported",
+      "markets_modelled": ["Betfair Exchange back/lay markets (main venue); Betconnect execution; README roadmap lists Smarkets, Matchbook, Polymarket, Kalshi, BetDEX"],
+      "mechanics": {
+        "simulation": "README: simulate strategies/execution using historical data, event simulation across multiple markets, paper trading. Matching/queue/commission details not stated on the README - check docs before relying on it."
+      },
+      "data_loading": "Betfair historic stream files (requires a Betfair account to obtain); smart-open for large/S3 files.",
+      "verified": false,
+      "verification": "Not installed. PyPI: flumine 3.4.1 (2026-11-14, py>=3.10, pure-Python wheel), betfairlightweight 2.24.0 (2026-09-04). GitHub betcode-org/flumine pushed 2026-11-14, 253 stars.",
+      "pip_packages": ["flumine==3.4.1", "betfairlightweight==2.24.0"],
+      "caveats": "Betfair-specific; candidate second engine to validate Nautilus betting P&L semantics. Untested."
+    },
+    {
+      "id": "demeter",
+      "name": "demeter (zelos-demeter) - DeFi/AMM backtesting",
+      "version": "1.3.0",
+      "last_release": "2026-04-29",
+      "licence": "MIT",
+      "maintained": true,
+      "py312_windows": "reported",
+      "markets_modelled": ["Uniswap V3 concentrated-liquidity LP positions", "Aave V3 lending/borrowing", "GMX V1/V2", "Deribit options, Squeeth, Boros (experimental) per README"],
+      "mechanics": {
+        "amm": "replays decoded on-chain pool events (swaps, mint/burn) minute by minute; LP fee accrual and position value for tick ranges"
+      },
+      "data_loading": "companion tool demeter-fetch downloads event logs from an RPC endpoint or Google BigQuery; prices from CoinGecko/CEX.",
+      "verified": false,
+      "verification": "Not installed. PyPI zelos-demeter 1.3.0 (2026-04-29, requires_python >=3.11, sdist only - no wheel listed). GitHub zelos-alpha/demeter: 91 stars, pushed 2026-10-24.",
+      "pip_packages": ["zelos-demeter==1.3.0"],
+      "caveats": "Small project; data acquisition needs an RPC provider or BigQuery (accounts). The only purpose-built AMM/LP simulator found; evaluate before writing our own pool simulator."
+    },
+    {
+      "id": "optopsy",
+      "name": "optopsy - option-chain strategy statistics",
+      "version": "2.3.0",
+      "last_release": "2026-03-04",
+      "licence": "AGPL-3.0-or-later",
+      "maintained": true,
+      "py312_windows": "reported",
+      "markets_modelled": ["listed options strategies (singles, verticals, straddles, condors ...) evaluated from historical option-chain snapshots"],
+      "mechanics": {"model": "vectorized entry/exit statistics by DTE/delta buckets from bid/ask chain data; not an order-level simulator; no early exercise/assignment modelling"},
+      "data_loading": "pandas DataFrame / CSV of option chains (quote date, expiry, strike, type, bid, ask, underlying price, optional greeks).",
+      "verified": false,
+      "verification": "Not installed. PyPI optopsy 2.3.0 (requires_python <3.14,>=3.12, pure-Python wheel).",
+      "pip_packages": ["optopsy==2.3.0"],
+      "caveats": "AGPL. A screening tool, complementary to LEAN/Nautilus for options."
+    },
+    {
+      "id": "prediction_market_backtesting",
+      "name": "evan-kolberg/prediction-market-backtesting (NautilusTrader-based Kalshi/Polymarket backtesting)",
+      "version": "GitHub only (no PyPI package found)",
+      "last_release": "last push 2026-05-16",
+      "licence": "unclear (GitHub reports NOASSERTION)",
+      "maintained": true,
+      "py312_windows": "reported",
+      "markets_modelled": ["Kalshi and Polymarket binary markets on top of NautilusTrader"],
+      "mechanics": {"notes": "Not inspected beyond repository metadata (1270 stars). Worth reading for settlement/fee handling ideas before writing our prediction-market adapter."},
+      "data_loading": "not inspected",
+      "verified": false,
+      "verification": "GitHub repo API only.",
+      "pip_packages": [],
+      "caveats": "Licence must be checked before reusing code."
+    }
+  ],
+  "also_seen_not_evaluated": {
+    "lib-pybroker 2.0.3 (2026-11-15)": "Apache-2.0 with Commons Clause, numba-accelerated equity strategy/ML backtester; sdist only on PyPI.",
+    "jesse 3.6.1 (2026-11-10)": "crypto framework, needs its own services; app-style like freqtrade.",
+    "lumibot 4.6.92 (2026-11-20)": "GPL-3.0, broker-oriented stocks/options/crypto bot framework.",
+    "cvxportfolio 1.5.1 (2025-07-06)": "GPLv3, portfolio-optimization backtests.",
+    "QuantLib 1.44 (2026-10-13)": "BSD-3, pricing library (options/rates) - a building block, not an engine.",
+    "tardis-dev 5.1.1 (2026-10-28)": "MPL-2.0 client for Tardis downloads (data, not an engine)."
+  },
+  "lean": {
+    "image": "quantconnect/lean:latest (== tag 18279), linux/amd64 digest sha256:2d0408e49677585e6a5b85613638c34d875c2729ccd9c89cbe660661c987c737, pushed 2026-11-20T18:38Z; rebuilt several times per day (3267 tags)",
+    "image_size_compressed_gb": 14.05,
+    "image_size_compressed_note": "14,048,553,853 bytes = 14.05 GB decimal = 13.08 GiB (Docker Hub shows '13.08 GB'), 35 gzip layers, one layer alone is 10.62 GB (the conda/ML Python environment). linux/arm64 variant is 5.07 GB but would run emulated on this amd64 machine.",
+    "image_size_uncompressed_gb": null,
+    "image_size_uncompressed_estimate": {
+      "exact_value_available_without_pulling": false,
+      "hard_lower_bound_gb": 19.2,
+      "most_likely_range_gb": [27.8, 36.4],
+      "method": "Read the 4-byte gzip ISIZE trailer of every layer with HTTP range requests (140 bytes total, no pull). 34 layers are < 4 GiB uncompressed so their sizes are exact: 7.40 GB from 3.43 GB compressed (ratio 2.16). The 10.62 GB layer's ISIZE is only known modulo 2^32: 3.187 GB + k x 4.295 GB with k >= 2 -> totals of 19.2 (k=2), 23.5 (k=3), 27.8 (k=4), 32.1 (k=5), 36.4 (k=6), 40.7 (k=7) GB. k=4..6 corresponds to compression ratios 1.9-2.7, in line with the other layers."
+    },
+    "disk_warning": "C: is the only drive and had 28.6 GiB (30.7 GB) free at the end of this session. Docker here is Engine 29.9.3 with the containerd image store (docker info: driver=overlayfs, driver-type io.containerd.snapshotter.v1), which keeps the compressed layers AND the unpacked snapshots: required space is roughly 14.05 GB + uncompressed = at least 33 GB and more likely 42-50 GB, all inside <home>/AppData/Local/Docker/wsl/disk/docker_data.vhdx (currently 1.43 GB; it grows and does not shrink automatically). The pull is therefore expected to FAIL or fill the disk unless ~25-30 GB more is freed first. The Docker VM has 8.1 GB RAM and 20 CPUs, which is adequate. A web search result summarising QuantConnect's local-platform install docs quotes a 60 GB disk recommendation (not opened directly).",
+    "no_account_workflow": "CLI: 'lean init' cannot be used without an account - in lean 1.0.234 commands/init.py calls get_credentials() + validate_credentials() and then lists organizations through the QuantConnect API before doing anything else; QuantConnect's CLI authentication page (fetched) adds that CLI use requires membership of an organization on a paid tier. 'lean backtest' itself only needs a lean.json (requires_lean_config=True) that contains a non-empty job-organization-id (OrganizationManager.try_get_working_organization_id raises otherwise) - credentials default to job-user-id '0' and an empty api-access-token - so a hand-written lean.json is a plausible but unofficial and untested workaround. Clean no-account path: run the image directly. Its ENTRYPOINT is ['dotnet','QuantConnect.Lean.Launcher.dll'] with WORKDIR /Lean/Launcher/bin/Debug, the repo's sample Data folder is baked in at /Lean/Data (Dockerfile: COPY ./Lean/Data/ /Lean/Data/), the baked config.json already has environment=backtesting, job-user-id '0', LocalDisk map/factor providers and data-folder '../../../Data/' (= /Lean/Data), and the launcher accepts --config, --algorithm-language, --algorithm-location, --algorithm-type-name, --data-folder, --results-destination-folder, --close-automatically, --algorithm-id (Configuration/LeanArgumentParser.cs). Mount the algorithm at /LeanCLI and a results folder at /Results (the same container paths the CLI uses). No QuantConnect account, token or network access is needed for backtests on local data.",
+    "sample_data_asset_classes": {
+      "source": "QuantConnect/Lean master, folder Data/: 1145 files, 233 MB (GitHub tree API); identical folder baked into the image at /Lean/Data",
+      "equity": "usa: daily (21 zips incl. aapl, aig, bac, spy, ibm, goog ...), hour, minute/second/tick for a few tickers and dates (spy, aig, bac, ibm, aapl, goog ...), factor_files, map_files, fundamental/coarse, universes, shortable; india: daily + minute (juniorbees, yesbank)",
+      "option": "usa: minute trade/quote/openinterest for aapl, goog, spy, twx, foxa, nwsa (few dates), daily and hour for aapl etc., universes",
+      "index_and_indexoption": "index usa (spx minute/hour/daily), eurex sx5e, india nifty50, ose n225, hkfe; indexoption usa spx/spxw minute, hour, daily, universes (spx, spxw, nqx)",
+      "future_and_futureoption": "future cme (es minute, daily, hour), comex (gc minute + tick), cbot (zc, zs, zw), eurex (fesx), hkfe (hsi) + margins files for cme/cbot/comex/nymex/ice/eurex/...; futureoption cme es and comex og",
+      "forex_cfd": "forex fxcm and oanda (eurusd, nzdusd: tick/second/minute/hour/daily); cfd oanda (xauusd tick/second/minute, de30eur)",
+      "crypto": "coinbase (btcusd, ethusd, ltcusd, btceur minute; btcusd second; daily), binance (btcbusd minute, hour), bybit (btcusdt minute), bitfinex (hour)",
+      "cryptofuture": "binance (adausdt, btcusd minute/hour/daily + margin_interest), bybit (btcusd, btcusdt minute + margin_interest), dydx (btcusd minute, 2026-01-01)",
+      "alternative": "small samples (estimize, sec, trading-economics, interest-rate/usa, alphastreams)",
+      "reference": "market-hours/market-hours-database.json, symbol-properties/symbol-properties-database.csv and security-database.csv (required for any custom data too)"
+    },
+    "data_format_notes": "Everything is zipped CSV under <data-folder>/<securityType>/<market>/<resolution>/... (lower-case tickers). Times in the exchange's data time zone from market-hours-database.json (US equities New York; crypto/forex UTC). HIGH RESOLUTION (tick/second/minute): one zip per symbol per day, <type>/<market>/<res>/<ticker>/<YYYYMMDD>_<trade|quote>.zip containing <YYYYMMDD>_<ticker>_<res>_<trade|quote>.csv; first column = milliseconds since midnight; no header. LOW RESOLUTION (hour/daily): one zip per symbol with all history, <type>/<market>/<res>/<ticker>.zip (equity) or <ticker>_<trade|quote>.zip (crypto, cryptofuture, future), inner <ticker>.csv; first column 'YYYYMMDD HH:mm'. TRADE bars: time,open,high,low,close,volume. QUOTE bars: time,bid_open,bid_high,bid_low,bid_close,last_bid_size,ask_open,ask_high,ask_low,ask_close,last_ask_size. EQUITY and EQUITY OPTION prices are integers in deci-cents (price x 10000); crypto, forex, cfd, futures prices are plain decimals. EQUITY also needs equity/<market>/map_files/<ticker>.csv and factor_files/<ticker>.csv (splits/dividends), otherwise prices are treated as raw. OPTIONS: option/usa/minute/<underlying>/<YYYYMMDD>_<trade|quote|openinterest>_american.zip, one CSV per contract named <YYYYMMDD>_<underlying>_minute_<tickType>_<style>_<call|put>_<strike x 10000>_<expiryYYYYMMDD>.csv; openinterest rows are time,open_interest; plus option/usa/universes/<underlying>/<YYYYMMDD>.csv chain files. FUTURES: future/<market>/minute/<root>/<YYYYMMDD>_<tickType>.zip with one CSV per expiry <YYYYMMDD>_<root>_minute_<tickType>_<expiryYYYYMM or YYYYMMDD>.csv; margins in future/<market>/margins/<ROOT>.csv; map_files/factor_files for continuous contracts. FOREX/CFD: quote bars only; tick files are time,bid,ask. CRYPTOFUTURE funding: cryptofuture/<market>/margin_interest/<symbol>.csv with rows 'YYYYMMDD HH:mm:ss,rate' (sample: '20221213 00:00:00,0.00010000'). New symbols must also exist in symbol-properties-database.csv (lot size, tick size, quote currency) and their market in market-hours-database.json. Converting our cache = per symbol/day groupby -> CSV -> zip with the right names; daily bars are the easy case (one zip per symbol).",
+    "commands_untested": [
+      "UNTESTED - prerequisite: free disk first (see disk_warning), then: & 'C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe' pull quantconnect/lean:latest",
+      "UNTESTED - built-in C# sample algorithm on the baked sample data (no mounts): docker run --rm quantconnect/lean:latest --close-automatically true",
+      "UNTESTED - copy the sample Data folder out of the image to seed our own data folder: docker create --name leantmp quantconnect/lean:latest ; docker cp leantmp:/Lean/Data '<home>\\lean-work\\data' ; docker rm leantmp",
+      "UNTESTED - Python algorithm (file <home>\\lean-work\\algo\\main.py containing 'from AlgorithmImports import *' and 'class MyAlgo(QCAlgorithm)') on baked sample data (PowerShell): docker run --rm -v '<home>\\lean-work\\algo:/LeanCLI:ro' -v '<home>\\lean-work\\results:/Results' quantconnect/lean:latest --algorithm-language Python --algorithm-location /LeanCLI/main.py --algorithm-type-name MyAlgo --data-folder /Lean/Data --results-destination-folder /Results --close-automatically true",
+      "UNTESTED - same with our converted data: add  -v '<home>\\lean-work\\data:/Lean/Data'  (the folder must include market-hours/ and symbol-properties/ copied from the sample Data folder)",
+      "UNTESTED - results: /Results/<algorithm-id>.json (statistics, charts), <algorithm-id>-order-events.json, <algorithm-id>-log.txt in the mounted results folder; parse these from our adapter",
+      "UNTESTED, UNOFFICIAL - CLI without login: pip install lean ; in an empty folder create lean.json by hand (copy QuantConnect/Lean Launcher/config.json, set \"data-folder\": \"data\" and \"job-organization-id\": \"local\") plus a data/ folder ; lean backtest <project-dir> --image quantconnect/lean:latest --no-update   (do NOT run 'lean init' or 'lean login'; they require a QuantConnect user id + API token)",
+      "UNTESTED - native alternative without Docker: build QuantConnect/Lean from source; master targets net10.0 (image label target_framework=net10.0) and this machine has .NET SDK 8.0.301 only (runtime 10.0.15 present), so a .NET 10 SDK and a Python 3.11 for pythonnet would have to be installed first"
+    ]
+  },
+  "recommendation": {
+    "primary_event_engine": "NautilusTrader. Pin nautilus_trader==1.231.0 today (the only line that installs on Python 3.12; verified end-to-end here on native Windows with synthetic bars, real Tardis ticks, binary-outcome and back/lay instruments, and the Parquet catalog + BacktestNode path). Wrap it completely behind our adapter interface because v2 (2.0.0rc9, Python >= 3.13, new import paths and config types) replaces the 1.x Cython core, which only gets ~3 months of security backports after the cutover; schedule a Python 3.13/3.14 venv and port the single adapter module when 2.0.0 final ships.",
+    "vectorized_engine": "vectorbt 1.2.1 for fast daily/intraday-bar signal research and parameter sweeps (verified on pandas 3.1.1 / numpy 2.5.5; mind the Commons Clause and JIT warm-up). bt 1.4.1 (MIT) as the portfolio-rebalancing companion; backtesting.py 0.6.6 only as a tiny single-asset sanity checker (AGPL).",
+    "per_market_engine_map": {
+      "crypto_spot": "NautilusTrader (CurrencyPair, CASH account, maker/taker fees) for event-driven work; vectorbt for bar-level sweeps. Data: our cached OHLCV/trades via direct Bar/TradeTick construction or Tardis CSV loader.",
+      "crypto_perps_cex (Binance/Bybit/OKX)": "NautilusTrader CryptoPerpetual on a MARGIN venue - but our adapter must add a funding SimulationModule/ledger (funding is delivered as data, never charged: verified) and a liquidation check (none in engine). Cross-check funding-inclusive results against freqtrade or LEAN CryptoFuture if needed.",
+      "crypto_perps_dex (Hyperliquid/dYdX)": "NautilusTrader (adapters exist for live + instruments; no file loaders) fed by our own loaders from venue public APIs or Tardis files; same funding/liquidation add-ons.",
+      "orderbook_hft": "NautilusTrader L2/L3 matching with TardisCSVDataLoader (load_deltas/load_depth10, queue_position flag). hftbacktest in its own venv only if latency/queue-position modelling proves insufficient.",
+      "equities_etfs_daily": "vectorbt / bt for research; NautilusTrader Equity for order-level simulation. Use LEAN only if split/dividend-adjusted factor files and US equity market rules must be exact and the disk problem is solved.",
+      "futures": "NautilusTrader FuturesContract (built-in expiry close at market or settlement_prices; DBN files via DatabentoDataLoader). LEAN if continuous-contract rolls and exchange margin tables are needed out of the box.",
+      "listed_options (equity/index)": "LEAN is the highest-fidelity choice (exercise/assignment models, chains/universes, option fill models) once the image fits on disk; NautilusTrader OptionContract (engine exercises ITM / expires OTM at expiry - source-read, not run) for unified-stack work; optopsy for quick chain-level statistics.",
+      "crypto_options (Deribit)": "NautilusTrader CryptoOption + Deribit adapter + TardisCSVDataLoader.load_options_chain.",
+      "fx_cfd": "NautilusTrader (CurrencyPair/Cfd, FXRolloverInterestModule); vectorbt for bar research.",
+      "prediction_markets (Polymarket, Kalshi)": "NautilusTrader BinaryOption + PolymarketFeeModel + PolymarketDataLoader (needs the [polymarket] extra; public APIs, untested here). Adapter must (1) settle open positions at 0/1 on resolution - not automatic, verified; (2) forbid naked shorts on the CASH account - not rejected by the engine, verified. Kalshi adapter exists only in v2 rc9 (beta).",
+      "sports_betting_exchange (Betfair)": "NautilusTrader BettingInstrument + AccountType.BETTING (BACK = SELL, LAY = BUY; runs, verified with synthetic quotes) with the [betfair] extra for historic stream files. Validate P&L, liability and commission semantics against flumine (Betfair-native simulator, MIT, untested) before trusting results.",
+      "defi_amm": "No engine installed here models AMM pools (none in nautilus 1.231.0). Evaluate demeter (zelos-demeter 1.3.0, Uniswap V3 / Aave V3 / GMX, MIT, untested) or write a small constant-product / concentrated-liquidity pool simulator behind our API; revisit Nautilus v2's Blockchain data provider later.",
+      "ml_factor_research": "Optional: Qlib in a separate venv; not part of the core stack."
+    },
+    "venv_layout": "Main venv (Python 3.12 now): nautilus_trader 1.231.0 + vectorbt + bt + backtesting coexist with pandas 3.1.1 / numpy 2.5.5 (pip check clean). Do NOT add zipline-reloaded (forces pandas 2.3.3) or hftbacktest (forces numpy 2.2.6) to it; give them, Qlib, freqtrade and Nautilus v2 their own environments if ever needed."
+  }
+}

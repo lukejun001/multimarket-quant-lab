@@ -1,0 +1,161 @@
+{
+ "data": {
+  "adapter": "elexon",
+  "checked_at": "2026-11-21T06:41:34Z",
+  "checks": [
+   {
+    "end": "2021-01-10",
+    "first_ts": "2021-01-07T00:00:00+00:00",
+    "interval": "30m",
+    "kind": "curve",
+    "last_ts": "2021-01-09T23:30:00+00:00",
+    "ok": true,
+    "rows": 144,
+    "sha256": "f583a1d974637cb9b34059f5898cb54e89c268fd9bbb36b911d5f912e5ccab3a",
+    "start": "2021-01-07",
+    "symbol": "GB"
+   },
+   {
+    "end": "2023-11-01",
+    "first_ts": "2023-10-01T00:00:00+00:00",
+    "interval": "30m",
+    "kind": "curve",
+    "last_ts": "2023-10-31T23:30:00+00:00",
+    "ok": true,
+    "rows": 1488,
+    "sha256": "fdde429352245f479f76fa21465ec6eca9b117797b2dcb6d5f3407b8b5a8ec7f",
+    "start": "2023-10-01",
+    "symbol": "GB-MID"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "spread"
+  ],
+  "n_periods": 5808,
+  "n_trades": 4625,
+  "ok": true,
+  "ran_at": "2026-11-21T06:41:35Z",
+  "seconds": 0.9,
+  "summary": {
+   "assumptions": {
+    "fee_gbp_per_mwh": 0.05,
+    "not_modelled": "credit cover, BSC Party charges, market access (licensed parties only), settlement-run revisions",
+    "size_mwh_per_period": 1.0,
+    "slippage_bps_of_index_price": 100.0
+   },
+   "attribution": "Contains BMRS data \u00a9 Elexon Limited copyright and database right",
+   "comparison": {
+    "always_long_net": {
+     "fees_gbp": 231.25,
+     "mwh": 4625.0,
+     "period_win_rate": 0.5699,
+     "pnl_per_mwh_gbp": 2.798,
+     "slippage_gbp": 2772.29,
+     "total_pnl_gbp": 12941.77,
+     "worst_period_pnl_gbp": -1013.95
+    },
+    "always_short_net": {
+     "fees_gbp": 231.25,
+     "mwh": 4625.0,
+     "period_win_rate": 0.3907,
+     "pnl_per_mwh_gbp": -4.097,
+     "slippage_gbp": 2772.29,
+     "total_pnl_gbp": -18948.84,
+     "worst_period_pnl_gbp": -3855.29
+    },
+    "rule_net": {
+     "fees_gbp": 231.25,
+     "mwh": 4625.0,
+     "period_win_rate": 0.5315,
+     "pnl_per_mwh_gbp": 4.323,
+     "slippage_gbp": 2772.29,
+     "total_pnl_gbp": 19996.14,
+     "worst_period_pnl_gbp": -1013.95
+    },
+    "rule_no_costs": {
+     "fees_gbp": 0.0,
+     "mwh": 4625.0,
+     "period_win_rate": 0.5373,
+     "pnl_per_mwh_gbp": 4.973,
+     "slippage_gbp": 0.0,
+     "total_pnl_gbp": 22999.68,
+     "worst_period_pnl_gbp": -1003.27
+    }
+   },
+   "costs": {
+    "fees": 231.25,
+    "spread_slippage_impact": 2772.2856115939376
+   },
+   "data": [
+    {
+     "fetched_at": "2026-11-21T01:02:56Z",
+     "first_ts": "2020-12-01T00:00:00+00:00",
+     "last_ts": "2021-03-31T23:30:00+00:00",
+     "rows": 5808,
+     "sha256": "6e7a8c3012b312aa92bdfa2a6c7a63420d7de7fa0518866769f415931ce5b16d",
+     "symbol": "GB"
+    }
+   ],
+   "engines": [
+    "spread"
+   ],
+   "fidelity": "settlement",
+   "instrument": "elexon:GB",
+   "market": "power",
+   "metrics": {
+    "cagr": 0.7330471895471224,
+    "calmar": 25.932945913628615,
+    "gross_pnl": 22999.676556201473,
+    "hit_rate": 0.5314594594594595,
+    "kurtosis": 1223.4190090440684,
+    "max_drawdown": -0.028267023422197557,
+    "n_periods": 5808,
+    "period_win_rate": 0.5314594594594595,
+    "pnl_per_unit": 4.323489933969196,
+    "psr_vs_zero": 0.9999999108330317,
+    "ruined": false,
+    "sharpe": 5.101349508201282,
+    "sharpe_per_period": 0.03854056068127479,
+    "skew": 29.51077142821158,
+    "sortino": 10.360296524166735,
+    "total_pnl": 19996.14094460786,
+    "total_return": 0.19996140944607466,
+    "units_traded": 4625.0,
+    "volatility": 0.10893759084427487,
+    "worst_period_pnl": -1013.9526999999999,
+    "years": 0.332
+   },
+   "n_trades": 4625,
+   "rows": 5808,
+   "spread_facts": {
+    "first_traded_period": "2020-12-15T00:00:00+00:00",
+    "max_system_price": 4000.0,
+    "mean_market_index": 59.48,
+    "mean_spread": 3.447,
+    "mean_system_price": 62.93,
+    "periods_long": 3035,
+    "periods_short": 2101,
+    "periods_with_both_prices": 5297,
+    "share_system_above_index": 0.5699
+   },
+   "window": {
+    "end": "2021-04-01",
+    "interval": "30m",
+    "start": "2020-12-01"
+   },
+   "worst_period": {
+    "market_index": 1063.27,
+    "pnl_gbp": -1013.95,
+    "quantity_mwh": 1.0,
+    "settlement_date": "2021-01-13",
+    "settlement_period": 35,
+    "system_price": 60.0,
+    "ts": "2021-01-13T17:00:00+00:00"
+   }
+  }
+ }
+}

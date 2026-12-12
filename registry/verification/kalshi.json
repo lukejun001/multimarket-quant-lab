@@ -1,0 +1,190 @@
+{
+ "data": {
+  "adapter": "kalshi",
+  "checked_at": "2026-11-21T06:45:14Z",
+  "checks": [
+   {
+    "end": "2026-03-05",
+    "first_ts": null,
+    "interval": "12h",
+    "kind": "events",
+    "last_ts": null,
+    "ok": true,
+    "rows": 24,
+    "sha256": "ba522bf00101220033b997d5fce6fbb89a37f0bd7bc694bd2b2273636b83c48f",
+    "start": "2026-03-01",
+    "symbol": "KXHIGHNY"
+   },
+   {
+    "end": "2025-09-19",
+    "first_ts": "2025-08-01T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2025-09-17T19:01:42.007699+00:00",
+    "ok": true,
+    "rows": 49,
+    "sha256": "590c9590bcc212a967559dbd6b503189ac6ea52048e33125a11de3af5d75dbca",
+    "start": "2025-08-01",
+    "symbol": "KXFEDDECISION-25SEP-C25"
+   },
+   {
+    "end": "2026-03-04",
+    "first_ts": "2026-03-01T16:00:00+00:00",
+    "interval": "1h",
+    "kind": "quotes",
+    "last_ts": "2026-03-03T05:00:00+00:00",
+    "ok": true,
+    "rows": 38,
+    "sha256": "7e68249da20efb3fa82fa35f98423028b6731695da35372978c9cd0a817cb226",
+    "start": "2026-03-01",
+    "symbol": "KXHIGHNY-26MAR02-B32.5"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "event"
+  ],
+  "n_periods": 57,
+  "n_trades": 8,
+  "ok": true,
+  "ran_at": "2026-11-21T06:45:22Z",
+  "seconds": 2.3,
+  "summary": {
+   "bands": {
+    "favourite": [
+     0.85,
+     0.97
+    ],
+    "longshot": [
+     0.03,
+     0.15
+    ]
+   },
+   "comparison": {
+    "fade_longshots_sell_yes_at_bid": {
+     "avg_price_paid": 0.934943820224719,
+     "avg_stake": 97.23587564366318,
+     "bets_capped_by_liquidity": 0,
+     "fees": 39.87,
+     "fees_frac_of_stakes": 0.004607121858310556,
+     "final_bankroll": 9824.797963892895,
+     "n_bets": 89,
+     "pnl": -175.2020361071057,
+     "roi_on_stakes": -0.020245225236256884,
+     "skipped_no_cash": 0,
+     "total_staked": 8653.992932286023,
+     "win_rate": 0.9213483146067416,
+     "win_rate_minus_price": -0.0135955056179774
+    },
+    "favourites_buy_yes_at_ask": {
+     "avg_price_paid": 0.9099999999999999,
+     "avg_stake": 99.76433631957013,
+     "bets_capped_by_liquidity": 0,
+     "fees": 5.07,
+     "fees_frac_of_stakes": 0.006352470465697683,
+     "final_bankroll": 9963.54033649678,
+     "n_bets": 8,
+     "pnl": -36.45966350321655,
+     "roi_on_stakes": -0.04568223581725027,
+     "skipped_no_cash": 0,
+     "total_staked": 798.1146905565611,
+     "win_rate": 0.875,
+     "win_rate_minus_price": -0.03499999999999992
+    },
+    "longshots_buy_yes_at_ask": {
+     "avg_price_paid": 0.07912087912087912,
+     "avg_stake": 63.12094368990673,
+     "bets_capped_by_liquidity": 68,
+     "fees": 363.3900000000001,
+     "fees_frac_of_stakes": 0.06326421105036881,
+     "final_bankroll": 8910.587130349555,
+     "n_bets": 91,
+     "pnl": -1089.4128696504438,
+     "roi_on_stakes": -0.18966082089918154,
+     "skipped_no_cash": 0,
+     "total_staked": 5744.005875781512,
+     "win_rate": 0.07692307692307693,
+     "win_rate_minus_price": -0.00219780219780219
+    }
+   },
+   "costs": {
+    "fees": 5.07,
+    "profit_commission": 0.0,
+    "spread_slippage_impact": 0.0
+   },
+   "data": {
+    "fetched_at": "2026-11-21T01:03:59Z",
+    "rows": 366,
+    "sha256": "b3cf8edf3b757fd552a2f01b3edffe39094a161f6b29f83112093cd002f48e35",
+    "source": "https://api.elections.kalshi.com/trade-api/v2",
+    "symbol": "KXHIGHNY"
+   },
+   "engines": [
+    "event"
+   ],
+   "favourites_frictionless": {
+    "final_bankroll": 9968.607284496806,
+    "roi_on_stakes": -0.039325055194356154
+   },
+   "fee_model": {
+    "formula": "ceil_to_cent(0.07 * contracts * P * (1 - P)) per order, taker",
+    "half_spread_added": 0.0,
+    "max_participation_of_24h_volume": 0.05,
+    "sources": [
+     "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+     "https://docs.kalshi.com/getting_started/fee_rounding",
+     "https://docs.kalshi.com/api-reference/market/get-series",
+     "https://help.kalshi.com/trading/fees"
+    ]
+   },
+   "fidelity": "quotes",
+   "horizon_before_close": "12h",
+   "market": "prediction_market",
+   "metrics": {
+    "avg_price": 0.9099999999999999,
+    "bet_win_rate": 0.875,
+    "cagr": -0.023118224940001375,
+    "calmar": -2.287639467656709,
+    "final_bankroll": 9963.54033649678,
+    "hit_rate": 0.4375,
+    "kurtosis": 52.22295435503754,
+    "max_drawdown": -0.010105711702763198,
+    "n_bets": 8,
+    "n_periods": 57,
+    "psr_vs_zero": 0.3447971491259535,
+    "roi_on_stakes": -0.04568223581725027,
+    "sharpe": -0.869230914878852,
+    "sharpe_per_period": -0.045497625510256885,
+    "skew": -6.719239201138827,
+    "skipped_no_cash": 0,
+    "skipped_no_edge": 0,
+    "sortino": -0.3640945409003306,
+    "total_return": -0.00364596635032155,
+    "total_staked": 798.1146905565611,
+    "volatility": 0.02650804349469084,
+    "years": 0.156
+   },
+   "n_trades": 8,
+   "series": "KXHIGHNY",
+   "universe": {
+    "base_rate_yes": 0.16666666666666666,
+    "events_days": 61,
+    "first_close": "2026-03-01 04:59:00+00:00",
+    "last_close": "2026-04-30 04:59:00+00:00",
+    "longshots_skipped_no_bid_for_the_fade": 2,
+    "max_quote_age_hours": 0.0,
+    "median_quoted_spread": 0.010000000000000009,
+    "no_bid_at_entry": 137,
+    "settled_markets": 366,
+    "skipped_no_ask_at_entry": 4
+   },
+   "window": {
+    "end": "2026-05-01",
+    "start": "2026-03-01"
+   }
+  }
+ }
+}

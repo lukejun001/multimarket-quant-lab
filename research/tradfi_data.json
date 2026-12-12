@@ -1,0 +1,2200 @@
+{
+ "topic": "tradfi_data",
+ "checked_at": "2026-11-20",
+ "method": {
+  "machine": "Windows 11, Python 3.12.6, requests 2.34.2 from the repo .venv; raw HTTP only, nothing installed; no accounts, logins or personal identifiers used.",
+  "user_agents": "browser-like generic UA 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36' by default; default 'python-requests/2.34.2' where noted (FRED requires a non-spoofed UA: Chrome-looking UA from requests hangs).",
+  "verified_rule": "verified=true only when a request made from this machine in this session returned real HISTORICAL data; rows/first_ts/last_ts are what was observed in that response (or the documented partial read). snapshot_verified=true marks sources that returned live data but have no history. Vendor limits/prices in signup/unlocks fields are documentation or search-result claims, not tested.",
+  "public_demo_keys_used": "Alpha Vantage 'demo', Twelve Data 'demo', EODHD 'demo', EIA/api.data.gov 'DEMO_KEY' - all publicly documented sample keys; no key was registered.",
+  "probe_log": "<scratch>\\tradfi\\probes.jsonl (every request with status/bytes; session-temporary)",
+  "sample_downloads": "<scratch>\\tradfi_downloads (about 29 MB; untrusted data, parsed only)"
+ },
+ "sources": [
+  {
+   "id": "yahoo_chart_v8",
+   "name": "Yahoo Finance chart API (v8)",
+   "market_types": [
+    "us_equities",
+    "intl_equities",
+    "etfs",
+    "indices",
+    "futures_continuous",
+    "futures_single_contract_listed_only",
+    "fx_spot",
+    "rates_indices",
+    "volatility_indices",
+    "closed_end_funds",
+    "adrs",
+    "mutual_funds",
+    "commodity_futures"
+   ],
+   "data_kinds": [
+    "ohlcv",
+    "dividends",
+    "splits",
+    "adjusted_close"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://query2.finance.yahoo.com/v8/finance/chart/{sym}?period1=0&period2=<now>&interval=1d&events=div,splits  (User-Agent: browser-like; query1 and query2 hosts both work)",
+    "status": 200,
+    "rows": 11579,
+    "first_ts": "1980-12-12",
+    "last_ts": "2026-11-20",
+    "notes": "AAPL daily: 11,579 rows 1980-12-12..2026-11-20 with adjclose, 93 dividends, 5 splits. Other daily probes (all HTTP 200, same URL form): ^GSPC 24,841 rows 1927-12-30..2026-11-20 (period1=-2208988800); ^SPX 14,345 rows from 1970-01-02; ^VIX 9,624 rows 1990-01-02..; ^TNX and ^IRX 14,345 rows 1970-01-02..; ^N225 14,532 rows 1970-01-05..; ^STOXX50E 4,940 rows 2007-03-30..; DX-Y.NYB 17,318 rows 1971-01-04.. Intl equities: 7203.T 6,879 rows 1999-05-06.. (JPY, 55 divs, 1 split); VOD.L (currency GBp = pence), SAP.DE, 0700.HK all 200. Continuous futures: ES=F 6,653 rows 2000-09-18..; NQ=F 6,653; CL=F 6,671 rows 2000-08-23..; GC=F 6,666 rows 2000-08-30..; ZN=F 6,650 rows 2000-09-21..; 6E=F 6,657 rows 2000-09-12..; BZ=F 4,867 rows 2007-07-30.. Single listed contracts: ESZ26.CME 1,307 rows 2021-09-16..2026-11-20; ESH27.CME and CLF27.NYM also 200. EXPIRED contract ESZ25.CME -> 404 'No data found, symbol may be delisted'. VX=F -> 404. FX: EURUSD=X 5,995 rows 2003-12-01..2026-11-20. ETFs/CEF/ADR: TLT, LQD (6,119 rows 2002-07-30..), HYG, BIL, PDI (CEF), TSM (ADR) all 200 with dividend events; CEF NAV ticker XPDIX 3,644 rows 2012-05-25..; mutual fund VFIAX 6,544 rows 2000-11-13.. Intraday: SPY 1m range=5d 1,951 rows; 1m older than 30 days -> HTTP 422 'The requested range must be within the last 30 days'; SPY 2m range=60d 6,046 rows (first 2026-10-09); 5m range=60d 4,681 rows 2026-08-28..; 15m range=60d 1,561 rows; 1h range=730d 5,099 rows 2023-12-26..; 1h older than 730 days -> 422. ES=F 1m range=7d 9,646 rows; ES=F 1h 730d 17,401 rows 2024-07-01..; EURUSD=X 1m 5d 7,107 rows. Delisted tickers LEHMQ and TWTR -> 404."
+   },
+   "history_depth": "Daily: full listing history (equities to 1960s-80s, ^GSPC to 1927, =F futures to 2000, FX to ~2003). Intraday: 1m last 30 days (max ~8 days per call), 2m/5m/15m/30m last 60 days, 1h last 730 days.",
+   "granularity": "1m,2m,5m,15m,30m,60m/1h,1d,1wk,1mo,3mo",
+   "rate_limits": "Undocumented; unofficial API. No 429 seen across ~60 requests at ~0.6 s spacing. Community reports of 429 with default python UA; use browser-like UA.",
+   "python_lib": {
+    "name": "yfinance",
+    "maintained": true,
+    "note": "PyPI 1.8.0 released 2026-11-03 (checked this session). yahooquery 2.4.1 (2025-05-15) is an alternative."
+   },
+   "signup": null,
+   "unlocks": "",
+   "caveats": "GOTCHA: range=max with interval=1d silently returns COARSE bars (dataGranularity 3mo/1mo/1wk) - always use period1/period2 for true daily. No delisted names (survivorship bias). =F continuous series is an unadjusted front-month splice (roll gaps), not a tradable return series. Expired single futures contracts are removed. Yahoo ToS restricts automated/commercial use; unofficial endpoint can change without notice. LSE prices in pence (GBp). Volume for FX is 0. Some null bars (e.g. ^VIX 331 null closes of 9,624)."
+  },
+  {
+   "id": "yahoo_options_v7",
+   "name": "Yahoo Finance options chain endpoint (v7, needs anonymous cookie+crumb)",
+   "market_types": [
+    "equity_options",
+    "index_options"
+   ],
+   "data_kinds": [
+    "chains",
+    "quotes_snapshot",
+    "implied_vol"
+   ],
+   "access": "keyless",
+   "verified": false,
+   "verification": {
+    "request": "GET https://fc.yahoo.com (sets cookie A3; page itself 404) -> GET https://query2.finance.yahoo.com/v1/test/getcrumb -> GET https://query2.finance.yahoo.com/v7/finance/options/SPY?crumb=<crumb>",
+    "status": 200,
+    "rows": 440,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "Without crumb: HTTP 401 'Invalid Crumb'. With anonymous cookie+crumb (no login): 28 expirations 2026-11-20..2029-01-19, 237 strikes; front expiry 227 calls + 213 puts; fields ask,bid,impliedVolatility,lastPrice,lastTradeDate,openInterest,strike,volume. NO HISTORY: &date=<past expiry> returns 0 contracts. A live contract (SPY261120C00743000) has a daily chart via v8 (41 rows 2026-10-05..2026-11-20, only 26 non-null) but an expired contract (SPY251219C00600000) -> 404."
+   },
+   "history_depth": "None - current snapshot only. Per-contract daily OHLC only while the contract is listed.",
+   "granularity": "snapshot (delayed ~15 min); per-contract 1d bars while listed",
+   "rate_limits": "Undocumented",
+   "python_lib": {
+    "name": "yfinance",
+    "maintained": true,
+    "note": "Ticker.option_chain()"
+   },
+   "signup": null,
+   "unlocks": "A go-forward daily snapshot job could accumulate our own chain history (bid/ask/IV/OI) for any optionable US name.",
+   "caveats": "verified=false because no HISTORICAL chain data is obtainable; the live snapshot WAS verified this session. v7/quote and v7/download return 401 without crumb/login.",
+   "snapshot_verified": true
+  },
+  {
+   "id": "fred_graph_csv",
+   "name": "FRED fredgraph.csv keyless export (St. Louis Fed)",
+   "market_types": [
+    "rates",
+    "yield_curve",
+    "money_markets",
+    "fx_reference",
+    "commodities_spot",
+    "corporate_bond_indices",
+    "volatility_indices",
+    "equity_indices"
+   ],
+   "data_kinds": [
+    "yields",
+    "reference_rates",
+    "index_levels",
+    "spot_prices"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10  (default python-requests User-Agent)",
+    "status": 200,
+    "rows": 16928,
+    "first_ts": "1962-01-02",
+    "last_ts": "2026-11-19",
+    "notes": "IMPORTANT: with a spoofed Chrome User-Agent the request hangs / connection reset (read timeout x5, curl reset); with default python-requests or curl UA it returns in 0.3 s. Other series (all 200): SOFR 2,253 rows 2018-04-03..2026-11-19; DFF 26,440 rows 1954-07-01..; DTB3 19,014 rows 1954-01-04..; DGS1MO 6,603 rows 2001-07-31..; DEXUSEU 7,270 rows 1999-01-04..2026-11-13; DCOILWTICO 10,664 rows 1986-01-02..2026-11-17; DCOILBRENTEU 10,305 rows 1987-05-20..; DHHNGSP 7,791 rows 1997-01-07..; PCOPPUSDM (monthly copper) 417 rows 1992-01..2026-09; VIXCLS 9,623 rows 1990-01-02..; DAAA 11,449 rows 1983-01-03..; DBAA 10,666 rows 1986-01-02..; DCPF3M (3M financial CP) 7,795 rows 1997-01-02..; HQMCB10YR (monthly HQM corporate 10y) 514 rows 1984-01..2026-10. RESTRICTED: SP500 only 2,609 rows (10 years, 2016-11-21..); ICE BofA series BAMLH0A0HYM2, BAMLC0A0CM, BAMLHYH0A0HYM2TRIV only 794 rows (3 years, 2023-11-21..). REMOVED: GOLDAMGBD228NLBM and GOLDPMGBD228NLBM -> 404 (LBMA gold no longer on FRED). Multi-series id=DGS2,DGS10,DGS30 works (cosd/coed params were ignored: full history returned). ALFRED vintage CSV https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=GDPC1&vintage_date=2015-01-30 -> 200, starts 1947-01-01. api.stlouisfed.org without key -> 400 'Variable api_key is not set'."
+   },
+   "history_depth": "Series-dependent: Treasury CMT from 1962, fed funds 1954, FX 1971/1999, WTI 1986. Licensed third-party series truncated (S&P 10y, ICE BofA 3y).",
+   "granularity": "daily / weekly / monthly per series",
+   "rate_limits": "No published limit for the graph CSV endpoint; be polite (1 req/s).",
+   "python_lib": {
+    "name": "pandas-datareader",
+    "maintained": true,
+    "note": "PyPI 0.11.1 released 2026-06-24. fredapi 0.5.2 (2024-05-05) needs an API key."
+   },
+   "signup": null,
+   "unlocks": "",
+   "caveats": "Not an official API (it is the website's download button). Third-party copyrighted series carry reuse restrictions. Use an honest (non-browser) User-Agent."
+  },
+  {
+   "id": "ust_daily_rates",
+   "name": "US Treasury daily par yield curve / real yield / bill rates (home.treasury.gov)",
+   "market_types": [
+    "government_bonds",
+    "yield_curve",
+    "money_markets"
+   ],
+   "data_kinds": [
+    "yields"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page=&_format=csv",
+    "status": 200,
+    "rows": 249,
+    "first_ts": "2025-01-02",
+    "last_ts": "2025-12-31",
+    "notes": "Columns 1 Mo,1.5 Month,2 Mo,3 Mo,4 Mo,6 Mo,1 Yr,2,3,5,7,10,20,30 Yr. Same URL with type=daily_treasury_real_yield_curve -> 249 rows (5,7,10,20,30 YR TIPS); type=daily_treasury_bill_rates -> 249 rows (bank discount + coupon equivalent per tenor). XML feed https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=1990 -> 200, 250 rows 1990-01-02..1990-12-31. FAILED: the all-years CSV (.../daily-treasury-rates.csv/all/all?...field_tdr_date_value=all) -> HTTP 403 Access Denied; loop year by year instead."
+   },
+   "history_depth": "Par yield curve from 1990-01-02; real (TIPS) curve from 2003; bill rates from 2002.",
+   "granularity": "daily",
+   "rate_limits": "None published; year-per-request.",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "",
+   "caveats": "Par (CMT) yields are interpolated curve points, not tradable bond prices. Newest file order is descending by date."
+  },
+  {
+   "id": "fiscaldata_api",
+   "name": "US Treasury Fiscal Data API",
+   "market_types": [
+    "government_bonds",
+    "auctions",
+    "reference"
+   ],
+   "data_kinds": [
+    "auctions",
+    "reference",
+    "tips_index_ratios",
+    "frn_indexes",
+    "debt_outstanding"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query?sort=auction_date&page[size]=5",
+    "status": 200,
+    "rows": 11154,
+    "first_ts": "1979-10-31",
+    "last_ts": "2026-10-22",
+    "notes": "meta.total-count=11,154 auction records; oldest auction_date 1979-10-31 (10-Year Note CUSIP 912827KC5), newest 2026-10-22. ~100+ fields per record (high_yield, high_discnt_rate, bid_to_cover_ratio, allocation_pctage, total_accepted...). Some newest rows had null result fields. Also 200: v2/accounting/od/avg_interest_rates (5,041 rows from 2001-01-31); v2/accounting/od/debt_to_penny (8,438 rows, latest 2026-11-19); v1/accounting/od/frn_daily_indexes (2,481 rows, latest 2026-10-15); v1/accounting/od/tips_cpi_data_detail (139,116 rows, index_date up to 2026-11-30)."
+   },
+   "history_depth": "Auctions from 1979; TIPS CPI index ratios from 1997/98; debt to the penny from 1993.",
+   "granularity": "per auction / daily",
+   "rate_limits": "No key; documented page sizes up to 10,000.",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "",
+   "caveats": "Strings 'null' used for missing values."
+  },
+  {
+   "id": "treasurydirect_ta_ws",
+   "name": "TreasuryDirect securities web service (TA_WS)",
+   "market_types": [
+    "government_bonds",
+    "auctions"
+   ],
+   "data_kinds": [
+    "auctions",
+    "reference"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://www.treasurydirect.gov/TA_WS/securities/Bond?format=json",
+    "status": 200,
+    "rows": 250,
+    "first_ts": "2012-10-15",
+    "last_ts": "2026-11-30",
+    "notes": "Returns only the most recent 250 securities of the type (issueDate 2012-10-15..2026-11-30 for Bonds), 187 fields each incl. highYield (5.459), bidToCoverRatio (2.63), highPrice. /securities/auctioned?format=json&type=Note&days=60 -> 200, 10 rows. /securities/{cusip}/{issueDate} -> 200. FAILED: /securities/search?startDate=..&endDate=..&dateFieldName=auctionDate -> HTTP 500 Internal Server Error (tried MM/DD/YYYY and ISO dates, 4 attempts)."
+   },
+   "history_depth": "Last 250 securities per type via the type endpoint; use Fiscal Data auctions_query for full 1979+ history.",
+   "granularity": "per auction",
+   "rate_limits": "None published",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "",
+   "caveats": "Date-range search endpoint was broken (500) on test day."
+  },
+  {
+   "id": "treasurydirect_fedinvest",
+   "name": "TreasuryDirect FedInvest end-of-day Treasury security prices (per CUSIP)",
+   "market_types": [
+    "government_bonds"
+   ],
+   "data_kinds": [
+    "bond_prices_eod"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://www.treasurydirect.gov/GA-FI/FedInvest/selectSecurityPriceDate (session cookie + hidden _csrf) then POST same URL with priceDate=2025-11-14&submit=Show Prices&_csrf=<token>",
+    "status": 200,
+    "rows": 458,
+    "first_ts": "2025-11-14",
+    "last_ts": "2025-11-14",
+    "notes": "HTML table (CUSIP, SECURITY TYPE, RATE, MATURITY DATE, CALL DATE, BUY, SELL, END OF DAY): 458 CUSIPs for 2025-11-14 (first row 912797RP4 MARKET BASED BILL, sell 99.957333, EOD 99.989167). priceDate=2010-06-15 -> 268 CUSIPs. priceDate=1995-06-15 -> 0 rows. Direct POST to /securityPriceDetail without the session/CSRF -> 403. It is an ordinary anonymous web form (no login)."
+   },
+   "history_depth": "At least 2010-06-15 to present confirmed; 1995 empty (exact start not determined).",
+   "granularity": "daily EOD, every outstanding bill/note/bond/TIPS/FRN",
+   "rate_limits": "None published; one date per request.",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "The only free per-CUSIP US Treasury price history found: lets us build bond-level total returns and fit our own curves.",
+   "caveats": "HTML scraping + CSRF token handling required. Prices are Treasury's FedInvest (government account series) evaluations, not executable quotes."
+  },
+  {
+   "id": "nyfed_markets_api",
+   "name": "New York Fed Markets Data API (reference rates)",
+   "market_types": [
+    "money_markets",
+    "rates"
+   ],
+   "data_kinds": [
+    "reference_rates",
+    "volumes",
+    "percentiles"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=2018-04-01&endDate=2018-06-30",
+    "status": 200,
+    "rows": 64,
+    "first_ts": "2018-04-02",
+    "last_ts": "2018-06-29",
+    "notes": "Fields effectiveDate,type,percentRate,percentPercentile1/25/75/99,volumeInBillions,revisionIndicator. EFFR https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2000-07-01&endDate=2000-08-31 -> 43 rows 2000-07-03..2000-08-31 with targetRateFrom/To, intraDayLow/High. /api/rates/all/latest.json -> 200 (SOFR averages & index, EFFR, OBFR, BGCR, TGCR)."
+   },
+   "history_depth": "SOFR/BGCR/TGCR from 2018-04; EFFR from 2000-07; OBFR from 2016.",
+   "granularity": "daily",
+   "rate_limits": "None published",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "",
+   "caveats": ""
+  },
+  {
+   "id": "fed_gsw_curves",
+   "name": "Federal Reserve GSW fitted zero-coupon yield curves (nominal + TIPS)",
+   "market_types": [
+    "government_bonds",
+    "yield_curve"
+   ],
+   "data_kinds": [
+    "yields",
+    "zero_curve",
+    "forward_rates",
+    "curve_parameters"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv",
+    "status": 200,
+    "rows": 17068,
+    "first_ts": "1961-06-14",
+    "last_ts": "2026-11-13",
+    "notes": "16.7 MB CSV, ~100 columns (SVENY01..30 zero yields, SVENPY par, SVENF forwards, Svensson BETA/TAU). TIPS curve https://www.federalreserve.gov/data/yield-curve-tables/feds200805.csv -> 200, 7,270 rows 1999-01-04..2026-11-13."
+   },
+   "history_depth": "Nominal from 1961-06-14; TIPS from 1999-01-04.",
+   "granularity": "daily (updated weekly)",
+   "rate_limits": "None",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "Zero-coupon curve for discounting / synthetic bond pricing without bootstrapping.",
+   "caveats": "Header note: 'not an official Federal Reserve statistical release'. Fitted values, not traded prices."
+  },
+  {
+   "id": "ofr_stfm",
+   "name": "OFR Short-term Funding Monitor / Money Market Fund Monitor API",
+   "market_types": [
+    "money_markets",
+    "repo"
+   ],
+   "data_kinds": [
+    "reference_rates",
+    "volumes",
+    "mmf_aggregates"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://data.financialresearch.gov/v1/series/timeseries?mnemonic=REPO-TRI_AR_OO-P",
+    "status": 200,
+    "rows": 3038,
+    "first_ts": "2014-08-22",
+    "last_ts": "2026-11-18",
+    "notes": "Tri-party overnight repo average rate, JSON [[date,value],...]. mnemonic=MMF-MMF_TOT-M -> 192 monthly rows 2010-11-30..2026-10-31 (total MMF assets)."
+   },
+   "history_depth": "Tri-party repo from 2014-08; MMF aggregates from 2010-11.",
+   "granularity": "daily / monthly",
+   "rate_limits": "None published",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "",
+   "caveats": ""
+  },
+  {
+   "id": "ecb_reference_rates",
+   "name": "ECB euro reference rates + ECB Data Portal API (FX, ESTR, euro-area yield curve)",
+   "market_types": [
+    "fx_reference",
+    "money_markets",
+    "yield_curve"
+   ],
+   "data_kinds": [
+    "fx_fixings",
+    "reference_rates",
+    "yields"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+    "status": 200,
+    "rows": 7141,
+    "first_ts": "1999-01-04",
+    "last_ts": "2026-11-20",
+    "notes": "Zip CSV: 7,141 daily rows x 42 currency columns vs EUR. SDMX REST: https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?format=csvdata&startPeriod=1999-01-01&endPeriod=1999-03-31 -> 63 rows; ESTR https://data-api.ecb.europa.eu/service/data/EST/B.EU000A2X2A25.WT?format=csvdata&lastNObservations=5 -> 5 rows 2026-11-13..2026-11-19; AAA govt spot curve https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y?format=csvdata&startPeriod=2004-09-01&endPeriod=2004-12-31 -> 85 rows 2004-09-06..2004-12-31."
+   },
+   "history_depth": "FX fixings from 1999-01-04; ESTR from 2019-10; yield curve from 2004-09-06.",
+   "granularity": "daily (one 16:00 CET fixing)",
+   "rate_limits": "None published",
+   "python_lib": {
+    "name": "sdmx1",
+    "maintained": true,
+    "note": "PyPI 2.28.0 released 2026-10-18"
+   },
+   "signup": null,
+   "unlocks": "",
+   "caveats": "Daily fixing, not OHLC; unsuitable for intraday FX backtests."
+  },
+  {
+   "id": "frankfurter",
+   "name": "Frankfurter API (JSON wrapper over ECB reference rates)",
+   "market_types": [
+    "fx_reference"
+   ],
+   "data_kinds": [
+    "fx_fixings"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://api.frankfurter.dev/v1/1999-01-04..1999-03-31?base=EUR&symbols=USD,JPY",
+    "status": 200,
+    "rows": 63,
+    "first_ts": "1999-01-04",
+    "last_ts": "1999-03-31",
+    "notes": ""
+   },
+   "history_depth": "1999-01-04 to present",
+   "granularity": "daily",
+   "rate_limits": "No key, no stated cap",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "",
+   "caveats": "Third-party open-source service; same data as ECB."
+  },
+  {
+   "id": "central_bank_fx_rates_misc",
+   "name": "Other central-bank keyless series (BoC Valet, BoE IADB, Norges Bank, RBA, SNB, BIS)",
+   "market_types": [
+    "fx_reference",
+    "rates",
+    "money_markets"
+   ],
+   "data_kinds": [
+    "fx_fixings",
+    "reference_rates",
+    "policy_rates"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=2017-01-01&end_date=2017-03-31",
+    "status": 200,
+    "rows": 63,
+    "first_ts": "2017-01-03",
+    "last_ts": "2017-03-31",
+    "notes": "BoE: https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2020&Dateto=31/Mar/2020&SeriesCodes=XUDLUSS,IUDSOIA&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N -> 200, 64 rows 02 Jan 2020..31 Mar 2020 (GBP/USD spot + SONIA). BoE yield-curve zip https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/latest-yield-curve-data.zip -> 200, 360,821 B (xlsx inside, not parsed). Norges Bank: https://data.norges-bank.no/api/data/EXR/B.USD.NOK.SP?format=csv&startPeriod=1990-01-01&endPeriod=1990-03-01&locale=en -> 200, 43 rows 1990-01-02..1990-03-01. RBA: https://www.rba.gov.au/statistics/tables/csv/f11.1-data.csv -> 200, 2,185 lines (AUD vs USD/TWI/CNY/JPY/EUR...). SNB: https://data.snb.ch/api/cube/devkum/data/csv/en -> 200, 2.05 MB monthly FX from 1914-01. BIS: https://stats.bis.org/api/v1/data/WS_CBPOL/D.US?startPeriod=1960-01-01&endPeriod=1960-03-01&format=csv -> 200, 61 daily policy-rate rows from 1960-01-01; WS_XRU/D.JP.JPY.A 1975 window -> 200 but values NaN. FAILED: IMF https://www.imf.org/external/np/fin/data/rms_mth.aspx -> 403 Access Denied; Fed DDP Output.aspx with guessed series hash -> 200 empty body."
+   },
+   "history_depth": "BoC FX from 2017; BoE decades; Norges Bank from 1980s; BIS policy rates from 1946+.",
+   "granularity": "daily / monthly",
+   "rate_limits": "None published",
+   "python_lib": {
+    "name": "sdmx1",
+    "maintained": true
+   },
+   "signup": null,
+   "unlocks": "",
+   "caveats": "Each has its own format; all are fixings."
+  },
+  {
+   "id": "mof_japan_jgb",
+   "name": "Japan MoF JGB yield curve history",
+   "market_types": [
+    "government_bonds",
+    "yield_curve"
+   ],
+   "data_kinds": [
+    "yields"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv",
+    "status": 200,
+    "rows": 13330,
+    "first_ts": "1974-09-24",
+    "last_ts": "2026-10-30",
+    "notes": "Columns 1Y..10Y,15Y,20Y,25Y,30Y,40Y; '-' for tenors not yet issued."
+   },
+   "history_depth": "1974-09-24 to end of previous month (current month in a separate jgbcme.csv)",
+   "granularity": "daily",
+   "rate_limits": "None",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "",
+   "caveats": ""
+  },
+  {
+   "id": "bundesbank_api",
+   "name": "Deutsche Bundesbank time-series REST (Bund term-structure yields)",
+   "market_types": [
+    "government_bonds",
+    "yield_curve"
+   ],
+   "data_kinds": [
+    "yields"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://api.statistiken.bundesbank.de/rest/download/BBSIS/D.I.ZAR.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A?format=csv&lang=en",
+    "status": 200,
+    "rows": 10704,
+    "first_ts": "1997-08-01",
+    "last_ts": "2026-11-20",
+    "notes": "10y zero yield derived from the term structure of listed Federal securities; earliest rows 'No value available'; last value 3.37 on 2026-11-20."
+   },
+   "history_depth": "1997-08 to present",
+   "granularity": "daily",
+   "rate_limits": "None",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "",
+   "caveats": ""
+  },
+  {
+   "id": "dukascopy_datafeed",
+   "name": "Dukascopy historical tick datafeed (.bi5)",
+   "market_types": [
+    "fx_spot_tick",
+    "precious_metals_spot",
+    "cfd_indices_unverified"
+   ],
+   "data_kinds": [
+    "quotes",
+    "ticks_bid_ask",
+    "ohlcv_derivable"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://datafeed.dukascopy.com/datafeed/EURUSD/2024/05/12/14h_ticks.bi5  (month is 0-indexed => 2024-06-12 14:00 UTC)",
+    "status": 200,
+    "rows": 7128,
+    "first_ts": "2024-06-12T14:00:00.420Z",
+    "last_ts": "2024-06-12T14:59:59.668Z",
+    "notes": "LZMA-compressed 20-byte records (>IIIff: ms offset, ask, bid, ask vol, bid vol); 7,128 ticks; first ask 1.08367 / bid 1.08366 (0.1 pip spread). Other hours (200): EURUSD 2003-05-05 14h 831 ticks; EURUSD 2004-06-15 14h 998 ticks (1.0 pip spread); EURUSD 2026-11-18 14h 7,036 ticks; USDJPY 2015-01-15 09h 13,459 ticks; XAUUSD 2020-03-16 14h 29,103 ticks (ask 1471.452 / bid 1470.728); GBPUSD 2023-03-15 15h 16,145 ticks. THROTTLING: requests ~0.6 s apart returned HTTP 503 after the first two; with 8-12 s spacing FX succeeded. FAILED: CFD symbols USA500IDXUSD, AAPLUSUSD, BRENTCMDUSD -> 503 on 4 attempts plus one connect timeout (not confirmed whether throttle or unavailable); BID_candles_min_1.bi5 -> 503 (single attempt)."
+   },
+   "history_depth": "Majors from 2003 (EURUSD verified 2003-05-05); to within days of today.",
+   "granularity": "tick (bid/ask + volumes), one file per instrument-hour",
+   "rate_limits": "Unpublished but aggressive: 503 on bursts. A full pair-year is ~6,200 hourly files, so budget roughly a day per pair-year at polite pacing.",
+   "python_lib": {
+    "name": "dukascopy-python",
+    "maintained": true,
+    "note": "PyPI 7.0.0 released 2026-11-17 (checked this session; not installed/tested)"
+   },
+   "signup": null,
+   "unlocks": "Real bid/ask tick history for spot FX and gold: lets the backtester model actual spreads instead of assuming them.",
+   "caveats": "Single broker's (Swiss ECN) feed, not interbank consolidated; volumes are Dukascopy's own. Terms of use on dukascopy.com restrict redistribution. CFD coverage unverified."
+  },
+  {
+   "id": "histdata_com",
+   "name": "HistData.com free FX M1 / tick archives",
+   "market_types": [
+    "fx_spot"
+   ],
+   "data_kinds": [
+    "ohlcv",
+    "ticks"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "GET https://www.histdata.com/download-free-forex-historical-data/?/ascii/1-minute-bar-quotes/eurusd/2023 (read hidden form field tk) then POST https://www.histdata.com/get.php with tk,date=2023,datemonth=2023,platform=ASCII,timeframe=M1,fxpair=EURUSD and Referer",
+    "status": 200,
+    "rows": 322638,
+    "first_ts": "2023-01-01T17:04 EST",
+    "last_ts": "2023-12-29T16:58 EST",
+    "notes": "2.9 MB zip -> DAT_ASCII_EURUSD_M1_2023.csv, 322,638 bars 'YYYYMMDD HHMMSS;O;H;L;C;V' (bid quotes, volume always 0)."
+   },
+   "history_depth": "Majors from 2000-2002; yearly files for past years, monthly for current year.",
+   "granularity": "1-minute bars (also tick 'last quotes' files)",
+   "rate_limits": "None published; one file per request",
+   "python_lib": {
+    "name": "histdata",
+    "maintained": true,
+    "note": "PyPI 1.1 released 2023-05-19 (low activity; wraps the same form POST)"
+   },
+   "signup": null,
+   "unlocks": "",
+   "caveats": "Timestamps are fixed EST (UTC-5, no DST). Bid-only for M1 (no spread). Download requires the page token + Referer (normal browser form flow)."
+  },
+  {
+   "id": "cboe_index_history",
+   "name": "Cboe index daily history CSVs (VIX family, SKEW, BXM, PUT...)",
+   "market_types": [
+    "volatility_indices",
+    "strategy_benchmark_indices"
+   ],
+   "data_kinds": [
+    "ohlc",
+    "index_levels"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+    "status": 200,
+    "rows": 9320,
+    "first_ts": "1990-01-02",
+    "last_ts": "2026-11-19",
+    "notes": "DATE,OPEN,HIGH,LOW,CLOSE. Same URL pattern (all 200): VIX9D 3,995 rows 2011-01-04..2026-11-20; VIX3M 4,321 rows 2009-09-18..; VVIX 5,152 rows 2006-03-06..; SKEW 9,274 rows 1990-01-02..; BXM 6,205 rows 2002-03-22..; PUT 5,011 rows 1991-03-04..; OVX and GVZ 4,319 rows 2009-09-18.."
+   },
+   "history_depth": "VIX from 1990-01-02; others from their launch/backfill dates.",
+   "granularity": "daily",
+   "rate_limits": "None published (static CDN files)",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "",
+   "caveats": "No Referer needed for these files (unlike delayed_quotes)."
+  },
+  {
+   "id": "cboe_vx_futures",
+   "name": "Cboe Futures Exchange VX (VIX futures) per-contract history + daily settlements",
+   "market_types": [
+    "volatility_futures",
+    "futures_single_contract"
+   ],
+   "data_kinds": [
+    "ohlcv",
+    "settlement",
+    "open_interest"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://cdn.cboe.com/data/us/futures/market_statistics/historical_data/VX/VX_2020-03-18.csv",
+    "status": 200,
+    "rows": 186,
+    "first_ts": "2019-06-24",
+    "last_ts": "2020-03-18",
+    "notes": "Trade Date,Futures,Open,High,Low,Close,Settle,Change,Total Volume,EFP,Open Interest. Contract index JSON https://www.cboe.com/us/futures/market_statistics/historical_data/product/list/VX/ -> 200, 634 contracts (monthly + weekly) keyed by year 2013..2027. VX_2013-06-19.csv 117 rows 2013-01-02..2013-06-19; VX_2026-11-18.csv 188 rows 2026-02-23..2026-11-18. Pre-2013 archive https://cdn.cboe.com/resources/futures/archive/volume-and-price/CFE_F06_VX.csv -> 200, 40 rows 11/18/2005..01/18/2006 (pattern CFE_{monthcode}{yy}_VX.csv). Daily settlement CSV https://www.cboe.com/us/futures/market_statistics/settlement/csv?dt=2026-11-18 -> 200, 55 rows (Product,Symbol,Expiration Date,Price)."
+   },
+   "history_depth": "Every VX contract since launch (2004) incl. expired ones.",
+   "granularity": "daily per contract",
+   "rate_limits": "None published",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "The one futures market where free, complete, expired-contract history exists: build properly rolled VX term-structure backtests.",
+   "caveats": "Early rows of a contract can show 0 OHLC with a settle. Pre-2007 prices were quoted x10 (VIX futures rescaled in March 2007) - normalise."
+  },
+  {
+   "id": "cboe_delayed_option_chain",
+   "name": "Cboe delayed option-chain JSON (cdn.cboe.com delayed_quotes)",
+   "market_types": [
+    "equity_options",
+    "index_options"
+   ],
+   "data_kinds": [
+    "chains",
+    "quotes_snapshot",
+    "greeks",
+    "implied_vol"
+   ],
+   "access": "keyless",
+   "verified": false,
+   "verification": {
+    "request": "https://cdn.cboe.com/api/global/delayed_quotes/options/SPY.json with headers Referer: https://www.cboe.com/delayed_quotes/spy/quote_table and Origin: https://www.cboe.com",
+    "status": 200,
+    "rows": 12766,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "Timestamp 2026-11-20 23:27:43; 12,766 SPY contracts in one 5.7 MB JSON (bid/ask/iv/greeks/OI/volume). WITHOUT the Referer header: HTTP 403 (Cloudflare block page) for SPY, _SPX, _VIX, AAPL with both browser-like and python-requests UAs. Sibling paths /delayed_quotes/quotes/SPY.json and /delayed_quotes/charts/historical/_SPX.json -> 403 (tested without Referer only)."
+   },
+   "history_depth": "None - 15-minute delayed snapshot only.",
+   "granularity": "snapshot",
+   "rate_limits": "Unpublished; Cloudflare-protected",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "Full-chain snapshots (all expiries/strikes with greeks, incl. SPX and VIX index options) for a go-forward collector.",
+   "caveats": "verified=false for HISTORY (snapshot was verified). Access depends on hotlink-style Referer check: this is the website's internal endpoint, Cboe terms likely prohibit automated collection - owner should decide before building on it.",
+   "snapshot_verified": true
+  },
+  {
+   "id": "cboe_options_market_stats",
+   "name": "Cboe options market statistics (per-series daily volume file, put/call ratios)",
+   "market_types": [
+    "equity_options",
+    "index_options"
+   ],
+   "data_kinds": [
+    "volume_by_series",
+    "put_call_ratios"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2021-03-10_daily_options",
+    "status": 200,
+    "rows": null,
+    "first_ts": "2021-03-10",
+    "last_ts": "2021-03-10",
+    "notes": "JSON of put/call ratios and volume/OI tables for the requested date (2026-11-18 also 200; 2012-03-14 -> 403 AccessDenied, so the dated archive does not reach 2012). Archive CSV https://cdn.cboe.com/resources/options/volume_and_call_put_ratios/totalpc.csv -> 200, 3,253 rows 11/1/2006..10/04/2019 (total P/C). Per-series file https://www.cboe.com/us/options/market_statistics/symbol_data/csv/?mkt=cone&dt=2026-11-18 -> 200, 202,763 series rows / 3,483 underlyings incl. SPX (Symbol,Call/Put,Expiration,Strike,Volume,Matched,Routed,Bid/Ask size+price,Last Price); mkt=opt 96,693 rows, ctwo 51,850, exo 88,070. BUT the dt parameter is IGNORED: dt=2026-11-13, 2025-11-19, 2023-06-14, 2019-06-12 all returned the byte-identical 10,646,706 B latest-day file, so there is no history there."
+   },
+   "history_depth": "P/C ratio JSON by date: at least 2021 to present; totalpc.csv 2006-11..2019-10. Per-series volume: latest session only.",
+   "granularity": "daily",
+   "rate_limits": "None published",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "",
+   "caveats": "Per-series file bid/ask columns were 0 in samples (volume and last only). Only Cboe-group exchanges' own volume."
+  },
+  {
+   "id": "occ_marketdata",
+   "name": "OCC public market data (volume statistics, series search)",
+   "market_types": [
+    "equity_options",
+    "index_options"
+   ],
+   "data_kinds": [
+    "volume",
+    "reference",
+    "listed_series"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://marketdata.theocc.com/daily-volume-statistics?reportDate=20261118&format=csv",
+    "status": 200,
+    "rows": null,
+    "first_ts": "2026-11-01",
+    "last_ts": "2026-11-19",
+    "notes": "Month-to-date daily OCC cleared contract volume (Equity, Index/Others, Debt, Futures, Total): e.g. 11/19/2026 total 86,539,485. https://marketdata.theocc.com/series-search?symbolType=U&symbol=SPY -> 200, 8,837 lines listing every currently listed SPY series with OI. /open-interest-report?reportDate=..&format=csv -> 404."
+   },
+   "history_depth": "Volume by month via reportDate; series search current only.",
+   "granularity": "daily",
+   "rate_limits": "None published",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "",
+   "caveats": "Aggregates only - no prices."
+  },
+  {
+   "id": "cftc_cot",
+   "name": "CFTC Commitments of Traders (Socrata API + yearly zips)",
+   "market_types": [
+    "futures",
+    "positioning"
+   ],
+   "data_kinds": [
+    "cot_positions",
+    "open_interest"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://publicreporting.cftc.gov/resource/6dca-aqww.json?$select=count(*),min(report_date_as_yyyy_mm_dd),max(report_date_as_yyyy_mm_dd)",
+    "status": 200,
+    "rows": 292665,
+    "first_ts": "1986-01-15",
+    "last_ts": "2026-11-17",
+    "notes": "Legacy futures-only: 292,665 rows. E-mini S&P (cftc_contract_market_code 13874A) first report 1997-09-16, 130 fields. TFF futures-only gpe5-46if: 47,517 rows 2006-06-13..2026-11-17. Disaggregated 72hh-3qpy: 187,587 rows 2006-06-13..2026-11-17. Bulk: https://www.cftc.gov/files/dea/history/fut_fin_txt_2024.zip -> 200, 3,163 rows 2024-01-02..2024-12-31, 87 columns."
+   },
+   "history_depth": "Legacy from 1986; TFF/disaggregated from 2006-06.",
+   "granularity": "weekly (Tuesday positions, released Friday)",
+   "rate_limits": "Socrata anonymous throttling (app token optional)",
+   "python_lib": {
+    "name": "cot-reports",
+    "maintained": false,
+    "note": "PyPI 0.1.3 released 2023-12-29; trivial to replace with requests"
+   },
+   "signup": null,
+   "unlocks": "",
+   "caveats": "3-day publication lag must be modelled (use release date, not report date)."
+  },
+  {
+   "id": "nasdaq_public_api",
+   "name": "Nasdaq.com public API (api.nasdaq.com)",
+   "market_types": [
+    "us_equities",
+    "etfs",
+    "equity_options",
+    "reference"
+   ],
+   "data_kinds": [
+    "ohlcv",
+    "chains_snapshot",
+    "reference",
+    "dividend_calendar",
+    "earnings_calendar"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://api.nasdaq.com/api/quote/AAPL/historical?assetclass=stocks&fromdate=2016-11-21&todate=2026-11-20&limit=9999  (headers Accept: application/json, Origin/Referer: https://www.nasdaq.com)",
+    "status": 200,
+    "rows": 2513,
+    "first_ts": "2016-11-21",
+    "last_ts": "2026-11-19",
+    "notes": "Exactly 10 years of daily OHLCV; fromdate=2005-01-01..2005-03-01 -> 200 with totalRecords 0 (hard 10-year cap). option-chain?assetclass=stocks&fromdate=all&money=at... -> 200, totalRecord 393 (current snapshot only). /api/screener/stocks?download=true -> 7,301 listed stocks with sector/industry/marketCap/ipoyear. /api/calendar/dividends?date=2024-06-12 -> 21 rows; /api/calendar/earnings?date=2020-01-28 -> 80 rows (historical calendars work). Symbol directory https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqtraded.txt -> 200, 13,300 securities (ETF flag, listing exchange, round lot size, test-issue flag)."
+   },
+   "history_depth": "Daily prices: rolling 10 years. Calendars: historical by date.",
+   "granularity": "daily",
+   "rate_limits": "Unpublished; Akamai-protected (needs browser-like headers)",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "",
+   "caveats": "Unofficial site API. Prices are split-adjusted but not dividend-adjusted. Option chain has no history."
+  },
+  {
+   "id": "eia_open_data",
+   "name": "EIA petroleum & natural gas price history (keyless HTML/XLS; API v2 with public DEMO_KEY)",
+   "market_types": [
+    "commodities_spot",
+    "energy_futures_continuous"
+   ],
+   "data_kinds": [
+    "spot_prices",
+    "futures_settlement_front_months"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RWTC&f=D",
+    "status": 200,
+    "rows": 9546,
+    "first_ts": "1986-01-02",
+    "last_ts": "2026-11-20",
+    "notes": "HTML table: 2,131 week-rows (1985 Dec-30 week .. 2026 Nov-16 week), 9,546 daily WTI Cushing spot values. XLS equivalents https://www.eia.gov/dnav/pet/hist_xls/RWTCd.xls (472 KB), RCLC1d.xls, ng/hist_xls/RNGC1d.xls all 200 (not parsed: xlrd not installed). NYMEX futures 'contract 1' series RCLC1: 2,140 week-rows 1983-04-04..2024-04-05 - EIA STOPPED publishing futures prices in April 2024. API v2: without key -> 403 API_KEY_MISSING; with the public api_key=DEMO_KEY -> 200: https://api.eia.gov/v2/petroleum/pri/spt/data/?api_key=DEMO_KEY&frequency=daily&data[0]=value&facets[series][]=RWTC&length=5000 total=10,296, returned 5,000 rows 2006-12-27..2026-11-17; x-ratelimit-limit header = 10."
+   },
+   "history_depth": "WTI/Brent spot from 1986/1987; Henry Hub from 1997; NYMEX contract 1-4 from 1983 but frozen at 2024-04-05.",
+   "granularity": "daily / weekly / monthly",
+   "rate_limits": "DEMO_KEY: 10 requests per window (header). Registered key: throttled per second/hour (numbers not published on the docs page); 5,000 rows per JSON response.",
+   "python_lib": {
+    "name": "myeia",
+    "maintained": true,
+    "note": "PyPI 0.4.8 released 2025-05-16"
+   },
+   "signup": {
+    "url": "https://www.eia.gov/opendata/register.php",
+    "requires": [
+     "email"
+    ],
+    "automation_forbidden_in_terms": "no (docs explicitly allow automated retrieval if throttled; nothing found about automated registration)",
+    "free_tier_limits": "Free; 5,000 rows/request; throttled per second and per hour"
+   },
+   "unlocks": "A registered key removes the DEMO_KEY cap; no extra data.",
+   "caveats": "Energy futures history is not maintained after April 2024 - use Yahoo CL=F/NG=F for recent continuous prices."
+  },
+  {
+   "id": "worldbank_pink_sheet",
+   "name": "World Bank Commodity Price Data ('Pink Sheet') monthly",
+   "market_types": [
+    "commodities_benchmarks"
+   ],
+   "data_kinds": [
+    "spot_prices_monthly"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Historical-Data-Monthly.xlsx",
+    "status": 200,
+    "rows": 780,
+    "first_ts": "1960-01",
+    "last_ts": "2024-12",
+    "notes": "765 KB xlsx parsed via zipfile/XML (openpyxl not installed): 5 sheets; 780 distinct months 1960M01..2024M12 for ~70 commodities (energy, metals, agriculture, fertilizers)."
+   },
+   "history_depth": "1960-01 onward, monthly",
+   "granularity": "monthly averages",
+   "rate_limits": "None",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "",
+   "caveats": "This document URL's file ended at 2024M12 on test day (may be a stale revision - check the Commodity Markets page for the current link). Monthly averages only."
+  },
+  {
+   "id": "ken_french_library",
+   "name": "Kenneth French Data Library (factor returns)",
+   "market_types": [
+    "us_equities",
+    "factors"
+   ],
+   "data_kinds": [
+    "factor_returns",
+    "risk_free_rate"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip",
+    "status": 200,
+    "rows": 26338,
+    "first_ts": "1926-07-01",
+    "last_ts": "2026-09-30",
+    "notes": "Mkt-RF, SMB, HML, RF daily."
+   },
+   "history_depth": "1926-07 onward",
+   "granularity": "daily / monthly",
+   "rate_limits": "None",
+   "python_lib": {
+    "name": "pandas-datareader",
+    "maintained": true,
+    "note": "famafrench reader"
+   },
+   "signup": null,
+   "unlocks": "",
+   "caveats": "Updated with ~2 month lag."
+  },
+  {
+   "id": "finra_equity_short_data",
+   "name": "FINRA equity short-sale volume (CDN files + keyless Query API datasets)",
+   "market_types": [
+    "us_equities"
+   ],
+   "data_kinds": [
+    "short_volume",
+    "short_interest",
+    "ats_otc_weekly_volume"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20241115.txt",
+    "status": 200,
+    "rows": 10138,
+    "first_ts": "2024-11-15",
+    "last_ts": "2024-11-15",
+    "notes": "Date|Symbol|ShortVolume|ShortExemptVolume|TotalVolume|Market for 10,138 symbols. CNMSshvol20150615.txt -> 403 AccessDenied (older files not retained on CDN). Query API WITHOUT credentials (GET ?limit=5 -> 200): https://api.finra.org/data/group/otcMarket/name/regShoDaily (sample tradeReportDate 2026-01-06), .../weeklySummary (ATS/OTC weekly, sample week 2023-11-06), .../consolidatedShortInterest (sample settlementDate 2020-04-15, AAPL-style rows with currentShortPositionQuantity, averageDailyVolumeQuantity). POST with sortFields but without partition-key EQUAL filters -> 400 (must filter on settlementDate / tradeReportDate). Fixed-income datasets need OAuth: /fixedIncomeMarket/treasuryDailyAggregates, corporateAndAgencyCapMarketBreadth, agencyMarketBreadth -> 401 'Failed to authenticate'. finra.org web pages -> 403 Cloudflare 'Just a moment'."
+   },
+   "history_depth": "Short-volume CDN files: recent ~1-2 years (2024-11 OK, 2015 gone). Short interest via API: at least 2020 onward.",
+   "granularity": "daily (short volume), twice-monthly (short interest), weekly (ATS)",
+   "rate_limits": "Unauthenticated API limits unpublished",
+   "python_lib": null,
+   "signup": {
+    "url": "https://developer.finra.org/",
+    "requires": [
+     "email",
+     "finra_account"
+    ],
+    "automation_forbidden_in_terms": "unknown",
+    "free_tier_limits": "API credentials free for public datasets; fixed-income (TRACE aggregates) datasets require OAuth client credentials - org/entitlement requirements not verified"
+   },
+   "unlocks": "With FINRA API credentials: TRACE Treasury/corporate/agency aggregate statistics.",
+   "caveats": "No trade-level TRACE without entitlements."
+  },
+  {
+   "id": "dolthub_post_no_preference",
+   "name": "DoltHub public SQL API - post-no-preference/options, stocks, rates, earnings",
+   "market_types": [
+    "equity_options",
+    "us_equities",
+    "government_bonds",
+    "fundamentals"
+   ],
+   "data_kinds": [
+    "chains",
+    "greeks",
+    "implied_vol",
+    "ohlcv",
+    "dividends",
+    "splits",
+    "yields",
+    "earnings"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://www.dolthub.com/api/v1alpha1/post-no-preference/options/master?q=SELECT * FROM option_chain WHERE act_symbol='SPY' AND `date`='2021-06-11' LIMIT 3",
+    "status": 200,
+    "rows": 132,
+    "first_ts": "2019-02-09",
+    "last_ts": "2026-11-19",
+    "notes": "option_chain columns: date, act_symbol, expiration, strike, call_put, bid, ask, vol (IV), delta, gamma, theta, vega, rho. PARTIAL chains: SPY on 2019-02-09 = 66 rows / 3 expirations (2019-02-22..2019-03-29); 2021-06-11 = 132 rows / 3 expirations (44 each); 2023-06-16 = 146 rows / 3 exp; 2026-11-13 = 210 rows / 4 exp; 2026-11-19 = 214 rows / 4 exp (2026-12-02..2027-01-15). Whole market on 2026-11-13: 131,808 rows, 1,525 underlyings. 2019-06-14 had 0 SPY rows (early period is not every day). Also table volatility_history. stocks DB (tables ohlcv, dividend, split, symbol): AAPL rows for 2011-01-03 (open 325.90 = UNADJUSTED), 2018-01-02, 2026-11-18; 12,603 symbols on 2026-11-18. rates DB us_treasury: 9,214 rows 1990-01-02..2026-11-20. earnings DB: eps_history, estimates, income_statement, balance sheets, earnings_calendar. Aggregates without a date filter (MIN/MAX(date), ORDER BY date LIMIT 1) -> 'query error: context deadline exceeded' on the web API."
+   },
+   "history_depth": "Options: 2019-02 to present (daily in recent years). Stocks OHLCV: at least 2011 to present. Treasury curve 1990+.",
+   "granularity": "daily EOD",
+   "rate_limits": "Web SQL API has a short query deadline; for bulk use `dolt clone post-no-preference/options` (multi-GB).",
+   "python_lib": {
+    "name": "doltpy",
+    "maintained": false,
+    "note": "PyPI 2.0.14 released 2023-01-30 (stale); use the dolt CLI or plain HTTP"
+   },
+   "signup": null,
+   "unlocks": "Largest free, multi-year, ~1,500-underlying EOD option dataset with bid/ask + greeks, plus unadjusted equity OHLCV with separate split/dividend tables.",
+   "caveats": "Only ~3-4 near expirations and a limited strike band per underlying (not full chains); no volume/open interest/last trade; single daily snapshot. Community-maintained scrape - provenance and licence not stated in the API; validate before trusting."
+  },
+  {
+   "id": "kaggle_option_datasets",
+   "name": "Kaggle public datasets of historical EOD option chains (keyless download endpoint)",
+   "market_types": [
+    "equity_options"
+   ],
+   "data_kinds": [
+    "chains",
+    "greeks",
+    "implied_vol",
+    "quotes_eod"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://www.kaggle.com/api/v1/datasets/download/kylegraupe/aapl-options-data-2016-2020  (streamed only the first 458,752 bytes, raw-inflated the first zip member)",
+    "status": 200,
+    "rows": 6264,
+    "first_ts": "2019-01-02",
+    "last_ts": "2019-01-11",
+    "notes": "No API key or cookie needed (302 to storage). 115.8 MB zip, member aapl_2016_2020.csv; 6,264 rows seen in the partial stream, quote dates 2019-01-02..2019-01-11 (file is not date-sorted from 2016). Columns (optionsdx.com layout): QUOTE_UNIXTIME, QUOTE_DATE, UNDERLYING_LAST, EXPIRE_DATE, DTE, C_DELTA/GAMMA/VEGA/THETA/RHO/IV, C_VOLUME, C_LAST, C_SIZE, C_BID, C_ASK, STRIKE, P_BID, P_ASK, P_* greeks, P_VOLUME. kylegraupe/spy-daily-eod-options-quotes-2020-2022: 200, 271.2 MB zip, member spy_2020_2022.csv, 6,244 rows seen with quote dates 2021-09-01..2021-09-02; licence 'CC0: Public Domain' per /api/v1/datasets/view. (An earlier probe pulled this whole 271 MB archive into memory once; nothing was saved to disk.) dudesurfin/spy-options-eod-volatility-surface-2010-2023: 200, 509.2 MB zip, first member spy_eod_2010.parquet (PAR1 magic confirmed, rows not decoded), licence MIT, updated 2026-04-28. Keyless search https://www.kaggle.com/api/v1/datasets/list?search=option+chain -> 200; also lists kylegraupe QQQ 2020-2022, NVDA 2020-2022, TSLA 2019-2022 and NSE F&O dumps."
+   },
+   "history_depth": "SPY full EOD chains 2010-2023 (parquet set); SPY/QQQ/NVDA 2020-2022; TSLA 2019-2022; AAPL 2016-2020.",
+   "granularity": "daily EOD full chain (all strikes/expiries) with greeks, IV, bid/ask, volume",
+   "rate_limits": "Unpublished; files are 80-510 MB each (exceeds this task's 50 MB download budget, so only headers/first rows were read).",
+   "python_lib": {
+    "name": "kagglehub",
+    "maintained": true,
+    "note": "official client normally wants credentials; plain HTTPS GET worked without"
+   },
+   "signup": null,
+   "unlocks": "The best free FULL-chain EOD history for a handful of liquid underlyings: enough to build and validate the options backtester on SPY 2010-2023.",
+   "caveats": "Static dumps (no updates after 2022/2023), a handful of tickers, no open interest column in the optionsdx layout, provenance is a third-party re-upload of optionsdx.com data (licence tags are the uploader's claim). Row counts/date ranges beyond the first rows are from dataset titles, not verified."
+  },
+  {
+   "id": "nse_india_bhavcopy",
+   "name": "NSE India daily bhavcopy archives (equities + all futures & options contracts)",
+   "market_types": [
+    "intl_equities",
+    "futures_single_contract",
+    "equity_options",
+    "index_options"
+   ],
+   "data_kinds": [
+    "ohlcv",
+    "settlement",
+    "open_interest",
+    "chains_eod"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://archives.nseindia.com/content/historical/DERIVATIVES/2020/JAN/fo01JAN2020bhav.csv.zip  (Referer: https://www.nseindia.com/ sent)",
+    "status": 200,
+    "rows": 31809,
+    "first_ts": "2020-01-01",
+    "last_ts": "2020-01-01",
+    "notes": "INSTRUMENT,SYMBOL,EXPIRY_DT,STRIKE_PR,OPTION_TYP,OPEN,HIGH,LOW,CLOSE,SETTLE_PR,CONTRACTS,VAL_INLAKH,OPEN_INT,CHG_IN_OI: 31,376 option rows + 433 futures rows for one day. fo15JUN2010bhav.csv.zip -> 200, 26,735 rows (26,132 options). New UDiFF format https://nsearchives.nseindia.com/content/fo/BhavCopy_NSE_FO_0_0_0_20251114_F_0000.csv.zip -> 200, 37,012 rows (2025-11-14). Cash market cm01JAN2020bhav.csv.zip -> 200, 1,910 rows."
+   },
+   "history_depth": "F&O bhavcopy at least 2010-06 to present (old format to mid-2024, UDiFF after).",
+   "granularity": "daily EOD per contract (every strike/expiry, with OI)",
+   "rate_limits": "Unpublished; NSE blocks bursts",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "A complete, free, long-history EOD options + single-contract futures market (NIFTY/BANKNIFTY/stock options) for testing derivatives logic end to end.",
+   "caveats": "Indian market (INR, different lot sizes/expiry rules). Not tested without the Referer header."
+  },
+  {
+   "id": "b3_cotahist",
+   "name": "B3 (Brazil) COTAHIST historical quote files (equities + listed options)",
+   "market_types": [
+    "intl_equities",
+    "equity_options"
+   ],
+   "data_kinds": [
+    "ohlcv",
+    "chains_eod"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_D14112025.ZIP",
+    "status": 200,
+    "rows": 15615,
+    "first_ts": "2025-11-14",
+    "last_ts": "2025-11-14",
+    "notes": "479 KB fixed-width file: 15,615 records = 1,384 cash-market, 7,286 call-option, 6,416 put-option rows (TPMERC 010/070/080). Annual file COTAHIST_A2020.ZIP: HEAD 200, 37.2 MB (not downloaded)."
+   },
+   "history_depth": "Annual files back to 1986 per B3 documentation (only 2020 HEAD and one 2025 day verified).",
+   "granularity": "daily EOD",
+   "rate_limits": "None published",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "",
+   "caveats": "Fixed-width layout; BRL; no greeks/OI in this file."
+  },
+  {
+   "id": "moex_iss",
+   "name": "Moscow Exchange ISS API",
+   "market_types": [
+    "intl_equities"
+   ],
+   "data_kinds": [
+    "ohlcv"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://iss.moex.com/iss/history/engines/stock/markets/shares/boards/TQBR/securities/SBER.json?from=2020-01-01&till=2020-01-31",
+    "status": 200,
+    "rows": 20,
+    "first_ts": "2020-01-03",
+    "last_ts": "2020-01-31",
+    "notes": "Keyless JSON; also covers futures/options engines per docs (not tested)."
+   },
+   "history_depth": "Decades (docs)",
+   "granularity": "daily (+intraday candles per docs)",
+   "rate_limits": "None published",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "",
+   "caveats": "Sanctioned market - research curiosity only; not tradable for US persons."
+  },
+  {
+   "id": "sec_edgar",
+   "name": "SEC EDGAR (data.sec.gov XBRL company facts, submissions, FTD files)",
+   "market_types": [
+    "us_equities",
+    "fundamentals",
+    "reference"
+   ],
+   "data_kinds": [
+    "fundamentals",
+    "filings",
+    "reference"
+   ],
+   "access": "keyless",
+   "verified": true,
+   "verification": {
+    "request": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json  (browser-like UA, NO contact email supplied)",
+    "status": 200,
+    "rows": null,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "3.86 MB JSON of every XBRL fact Apple has filed (historical quarterly/annual values with filing dates => point-in-time fundamentals). But access without a declared User-Agent is inconsistent: https://www.sec.gov/files/company_tickers.json -> 403 (browser-like AND python-requests UA); https://data.sec.gov/submissions/CIK0000320193.json -> 403 (python-requests UA); https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data -> 403. REQUIREMENT (recorded, not complied with by design): SEC fair-access policy asks automated clients to declare a User-Agent of the form 'Sample Company Name AdminContact@<domain>.com' and stay under 10 requests/second; 'The SEC does not allow botnets or automated tools to crawl the site' outside that policy."
+   },
+   "history_depth": "XBRL facts from ~2009; filings index from 1993.",
+   "granularity": "per filing",
+   "rate_limits": "10 requests/second (published)",
+   "python_lib": {
+    "name": "edgartools",
+    "maintained": true,
+    "note": "PyPI 6.3.0 released 2026-11-17; sec-edgar-downloader 5.1.0 (2026-02-02)"
+   },
+   "signup": {
+    "url": "https://www.sec.gov/os/accessing-edgar-data",
+    "requires": [
+     "contact_email_in_user_agent"
+    ],
+    "automation_forbidden_in_terms": "no",
+    "free_tier_limits": "10 req/s; no account"
+   },
+   "unlocks": "Point-in-time fundamentals, share counts, corporate events, fails-to-deliver, 13F holdings.",
+   "caveats": "Using it properly requires putting a real contact email in the User-Agent - a decision for the project owner. Row count not computed for the facts JSON."
+  },
+  {
+   "id": "index_constituents_misc",
+   "name": "Index / ETF constituents (SSGA daily holdings, Wikipedia S&P 500 table)",
+   "market_types": [
+    "us_equities",
+    "etfs",
+    "reference"
+   ],
+   "data_kinds": [
+    "constituents"
+   ],
+   "access": "keyless",
+   "verified": false,
+   "verification": {
+    "request": "https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/holdings-daily-us-en-spy.xlsx",
+    "status": 200,
+    "rows": 605,
+    "first_ts": "2026-11-19",
+    "last_ts": "2026-11-19",
+    "notes": "xlsx, 605 sheet rows, 'As of 19-Nov-2026' - current holdings only. https://en.wikipedia.org/wiki/List_of_S%26P_500_companies -> 200 (~516 table rows incl. the changes table). FAILED: iShares historical holdings https://www.ishares.com/us/products/239726/ishares-core-sp-500-etf/1467271812596.ajax?fileType=csv&fileName=IVV_holdings&dataType=fund&asOfDate=20200331 -> 200 but body is the HTML product page, not CSV (both UAs, with and without siteEntryPassthrough)."
+   },
+   "history_depth": "Current snapshot only (SSGA); Wikipedia change log is hand-maintained.",
+   "granularity": "snapshot",
+   "rate_limits": "n/a",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "",
+   "caveats": "verified=false: no historical constituent data obtained. Point-in-time index membership remains a gap.",
+   "snapshot_verified": true
+  },
+  {
+   "id": "alphavantage",
+   "name": "Alpha Vantage",
+   "market_types": [
+    "us_equities",
+    "equity_options",
+    "fx",
+    "commodities",
+    "economic"
+   ],
+   "data_kinds": [
+    "ohlcv",
+    "chains",
+    "greeks",
+    "implied_vol",
+    "fundamentals"
+   ],
+   "access": "free_key",
+   "verified": true,
+   "verification": {
+    "request": "https://www.alphavantage.co/query?function=HISTORICAL_OPTIONS&symbol=IBM&date=2017-11-15&apikey=demo",
+    "status": 200,
+    "rows": 998,
+    "first_ts": "2017-11-15",
+    "last_ts": "2017-11-15",
+    "notes": "Public 'demo' key (documented example queries only, symbol IBM): full IBM chain for 2017-11-15 = 998 contracts with last, mark, bid/ask + sizes, volume, open_interest, implied_volatility, delta, gamma, theta, vega, rho. TIME_SERIES_DAILY&symbol=IBM&outputsize=full&apikey=demo -> 6,806 rows 1999-11-01..2026-11-20. TIME_SERIES_INTRADAY&symbol=IBM&interval=5min&month=2009-01&outputsize=full -> 2,088 bars 2009-01-02 08:00..2009-01-30 19:55. Any other symbol with demo (AAPL) -> 200 with 'The **demo** API key is for demo purposes only'."
+   },
+   "history_depth": "Options: 'Any date later than 2008-01-01' (docs). Daily 20+ years; intraday by month from 2000-01 (docs).",
+   "granularity": "1min..daily; options EOD full chain",
+   "rate_limits": "Free key: 25 requests/day (support page). Premium tiers 75-1200 req/min.",
+   "python_lib": {
+    "name": "alpha-vantage",
+    "maintained": false,
+    "note": "PyPI 3.0.0 released 2024-07-18 (low activity); plain requests is enough"
+   },
+   "signup": {
+    "url": "https://www.alphavantage.co/support/#api-key",
+    "requires": [
+     "email",
+     "self_description",
+     "organization_field"
+    ],
+    "automation_forbidden_in_terms": "unknown (terms page is a PDF that could not be parsed this session)",
+    "free_tier_limits": "25 requests/day. Per the documentation page read this session, HISTORICAL_OPTIONS, REALTIME_OPTIONS, TIME_SERIES_INTRADAY, TIME_SERIES_DAILY_ADJUSTED and TIME_SERIES_DAILY outputsize=full are marked premium; free keys get compact (100-row) daily."
+   },
+   "unlocks": "Paid plan would unlock 15+ years of full EOD option chains with greeks/OI for all US underlyings - the cheapest broad historical-chain source identified. Free key adds little beyond keyless sources.",
+   "caveats": "Demo key is IBM-only and intended for documentation examples - fine for format validation, not a data source. Premium classification taken from docs, not tested with a real key."
+  },
+  {
+   "id": "twelvedata",
+   "name": "Twelve Data",
+   "market_types": [
+    "us_equities",
+    "etfs",
+    "fx",
+    "crypto"
+   ],
+   "data_kinds": [
+    "ohlcv"
+   ],
+   "access": "free_key",
+   "verified": true,
+   "verification": {
+    "request": "https://api.twelvedata.com/time_series?symbol=AAPL&interval=1min&outputsize=5000&apikey=demo",
+    "status": 200,
+    "rows": 5000,
+    "first_ts": "2026-11-04T10:40 ET",
+    "last_ts": "2026-11-20T15:59 ET",
+    "notes": "Public demo key works for showcase symbols. EUR/USD 1day for year 2000 with demo -> 400 'No data is available on the specified dates'."
+   },
+   "history_depth": "Not stated on pricing page; 1min request returned ~12 trading days per 5,000-row call.",
+   "granularity": "1min..1month",
+   "rate_limits": "Free Basic: 8 API credits/min, 800/day, 8 trial websocket credits; markets: US equities/ETFs, forex, crypto.",
+   "python_lib": {
+    "name": "twelvedata",
+    "maintained": true,
+    "note": "PyPI 1.4.0 released 2026-04-27"
+   },
+   "signup": {
+    "url": "https://twelvedata.com/pricing",
+    "requires": [
+     "email"
+    ],
+    "automation_forbidden_in_terms": "no explicit ban on automated signup found; terms 2.3(h)/(i) forbid using automated tools to exceed rate limits and circumventing technical limitations",
+    "free_tier_limits": "8 credits/min, 800/day; no fundamentals, no pre/post market; paid Grow $29-79/mo, Pro $99-229/mo (adds fixed income, ETF options), Ultra $329-999/mo"
+   },
+   "unlocks": "Paginated intraday history for US equities/FX within 800 calls/day; little beyond Alpaca/Yahoo.",
+   "caveats": "Stock options not offered (ETF options only on Pro+)."
+  },
+  {
+   "id": "eodhd",
+   "name": "EODHD (EOD Historical Data)",
+   "market_types": [
+    "us_equities",
+    "intl_equities",
+    "fx",
+    "equity_options"
+   ],
+   "data_kinds": [
+    "ohlcv",
+    "adjusted_close",
+    "intraday"
+   ],
+   "access": "free_key",
+   "verified": true,
+   "verification": {
+    "request": "https://eodhd.com/api/eod/AAPL.US?api_token=demo&fmt=json&from=1980-01-01",
+    "status": 200,
+    "rows": 11579,
+    "first_ts": "1980-12-12",
+    "last_ts": "2026-11-20",
+    "notes": "Public demo token (AAPL.US, EURUSD.FOREX and a few others): raw + adjusted_close. Intraday https://eodhd.com/api/intraday/AAPL.US?api_token=demo&interval=1m&from=1600000000&to=1600400000 -> 3,734 one-minute bars 2020-09-14 08:00..2020-09-17 23:59 UTC. EURUSD.FOREX -> 12,657 rows 1975-01-02..2026-11-20. Options marketplace endpoint /api/mp/unicornbay/options/eod with demo -> 200 but empty data."
+   },
+   "history_depth": "EOD 30+ years; 1m intraday US from 2004 (docs).",
+   "granularity": "1m,5m,1h,1d",
+   "rate_limits": "Free registered key: 20 API calls/day, 1 year of EOD history (docs-only, not verified).",
+   "python_lib": {
+    "name": "eodhd",
+    "maintained": true,
+    "note": "PyPI 1.0.32 released 2024-12-18"
+   },
+   "signup": {
+    "url": "https://eodhd.com/register",
+    "requires": [
+     "email"
+    ],
+    "automation_forbidden_in_terms": "unknown",
+    "free_tier_limits": "20 calls/day, 1y history (unverified)"
+   },
+   "unlocks": "Paid (~$20-100/mo) unlocks delisted tickers, 70+ exchanges, 1m intraday since 2004, EOD options.",
+   "caveats": "Demo token limited to a few symbols."
+  },
+  {
+   "id": "stooq",
+   "name": "Stooq CSV downloads",
+   "market_types": [
+    "us_equities",
+    "intl_equities",
+    "indices",
+    "futures",
+    "fx",
+    "bonds"
+   ],
+   "data_kinds": [
+    "ohlcv"
+   ],
+   "access": "blocked",
+   "verified": false,
+   "verification": {
+    "request": "https://stooq.com/q/d/l/?s=spy.us&i=d",
+    "status": 200,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "Every request (spy.us, ^spx, eurusd, es.f, cl.f, 10usy.b, xauusd, /db/h/) returned a 796-byte HTML page: 'This site requires JavaScript to verify your browser' with a SHA-256 proof-of-work script posting to /__verify. Same with browser-like UA, python-requests UA and curl. stooq.pl -> 404. Not bypassed (anti-bot control)."
+   },
+   "history_depth": "n/a (historically decades of daily data)",
+   "granularity": "daily / intraday",
+   "rate_limits": "n/a",
+   "python_lib": {
+    "name": "pandas-datareader",
+    "maintained": true,
+    "note": "its stooq reader will fail the same way"
+   },
+   "signup": null,
+   "unlocks": "",
+   "caveats": "Would require solving a JS proof-of-work challenge designed to stop scripts - treated as off-limits."
+  },
+  {
+   "id": "cme_group_site",
+   "name": "CME Group website settlement endpoints",
+   "market_types": [
+    "futures"
+   ],
+   "data_kinds": [
+    "settlement"
+   ],
+   "access": "blocked",
+   "verified": false,
+   "verification": {
+    "request": "https://www.cmegroup.com/CmeWS/mvc/Settlements/Futures/Settlements/133/FUT?strategy=DEFAULT&tradeDate=11/19/2026",
+    "status": 403,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "JSON body: 'This IP address is blocked due to suspected web scraping activity ... Use of scripts, software, spiders, robots, avatars, agents, tools or other ...'. https://www.cmegroup.com/ftp/pub/settle/stleqt -> same 403 (browser UA), read timeout (python UA)."
+   },
+   "history_depth": "n/a",
+   "granularity": "daily",
+   "rate_limits": "n/a",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "",
+   "caveats": "CME explicitly prohibits scripted access; official history is paid CME DataMine."
+  },
+  {
+   "id": "lbma_prices",
+   "name": "LBMA precious metals price JSON",
+   "market_types": [
+    "commodities_benchmarks"
+   ],
+   "data_kinds": [
+    "fixings"
+   ],
+   "access": "blocked",
+   "verified": false,
+   "verification": {
+    "request": "https://prices.lbma.org.uk/json/gold_pm.json",
+    "status": 403,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "Cloudflare block page for gold_pm.json and silver.json with both UAs. LBMA gold series also removed from FRED (404)."
+   },
+   "history_depth": "n/a (1968+ if reachable)",
+   "granularity": "daily fixings",
+   "rate_limits": "n/a",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "",
+   "caveats": "Substitutes verified: Yahoo GC=F, Dukascopy XAUUSD ticks, World Bank monthly gold."
+  },
+  {
+   "id": "blocked_web_portals",
+   "name": "Other web portals that refused scripted access (Barchart, MarketWatch, WSJ, Investing.com, CEFConnect, FXCM tick repo, iShares, IMF)",
+   "market_types": [
+    "us_equities",
+    "futures",
+    "closed_end_funds",
+    "fx"
+   ],
+   "data_kinds": [
+    "ohlcv"
+   ],
+   "access": "blocked",
+   "verified": false,
+   "verification": {
+    "request": "https://www.barchart.com/proxies/timeseries/queryeod.ashx?symbol=ESZ25&data=daily&maxrecords=10",
+    "status": 403,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "Barchart 403 {'error':'Forbidden'}. MarketWatch downloaddatapartial CSV -> 401 bot wall ('Please enable JS'). WSJ historical-prices/download -> 401 bot wall. api.investing.com historical -> 403. CEFConnect /api/v3/pricinghistory/PDI/5Y and /api/v3/DailyPricing -> 200 but HTML shell instead of JSON. FXCM https://tickdata.fxcorporate.com/EURUSD/2019/1.csv.gz -> 200 HTML (repo retired); candledata.fxcorporate.com -> 404. IMF rms_mth.aspx -> 403 Access Denied. Google Finance page loads (200) but has no data API."
+   },
+   "history_depth": "n/a",
+   "granularity": "n/a",
+   "rate_limits": "n/a",
+   "python_lib": null,
+   "signup": null,
+   "unlocks": "",
+   "caveats": "CEF NAV history is still reachable through Yahoo NAV tickers (XPDIX verified)."
+  },
+  {
+   "id": "huggingface_datasets",
+   "name": "Hugging Face dataset hub (search for option-chain / futures dumps)",
+   "market_types": [
+    "equity_options",
+    "futures"
+   ],
+   "data_kinds": [
+    "chains"
+   ],
+   "access": "keyless",
+   "verified": false,
+   "verification": {
+    "request": "https://huggingface.co/api/datasets?search=option+chain&limit=12&sort=downloads&direction=-1",
+    "status": 200,
+    "rows": 1,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "Search API works keyless but found nothing substantial: 'option chain' -> CodyJiang/nvda-option-chains (205 downloads); 'options historical' -> one AAPL 2023 ATM-call sample; 'SPX options' -> none; 'stock minute' -> Indian minute data mirrors; 'futures tick' -> Binance crypto and a Chinese domestic futures set. No dataset files were downloaded."
+   },
+   "history_depth": "n/a",
+   "granularity": "n/a",
+   "rate_limits": "n/a",
+   "python_lib": {
+    "name": "datasets",
+    "maintained": true
+   },
+   "signup": null,
+   "unlocks": "",
+   "caveats": "No usable traditional-market options/futures history located there."
+  },
+  {
+   "id": "fred_api",
+   "name": "FRED / ALFRED official API",
+   "market_types": [
+    "rates",
+    "economic",
+    "fx_reference",
+    "commodities_spot"
+   ],
+   "data_kinds": [
+    "yields",
+    "reference_rates",
+    "vintages",
+    "metadata"
+   ],
+   "access": "free_key",
+   "verified": false,
+   "verification": {
+    "request": "https://api.stlouisfed.org/fred/series/observations?series_id=DGS10&file_type=json (no key)",
+    "status": 400,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "'Bad Request. Variable api_key is not set.' Docs-only beyond that."
+   },
+   "history_depth": "Same series as fredgraph.csv",
+   "granularity": "per series",
+   "rate_limits": "120 requests/minute (commonly documented; numeric limit not in the terms page read)",
+   "python_lib": {
+    "name": "fredapi",
+    "maintained": true,
+    "note": "PyPI 0.5.2 released 2024-05-05; pandas-datareader also works"
+   },
+   "signup": {
+    "url": "https://fred.stlouisfed.org/docs/api/api_key.html",
+    "requires": [
+     "email",
+     "fred_account",
+     "app_description"
+    ],
+    "automation_forbidden_in_terms": "unknown (terms silent on automated signup; they forbid cloaking identity and require accurate registration info)",
+    "free_tier_limits": "Free. Terms: no unreasonable bandwidth, must display FRED notice if distributed, third-party copyrighted series need owner permission beyond personal use"
+   },
+   "unlocks": "Search/metadata, release calendars and full ALFRED vintage (point-in-time macro) queries; the raw series are already keyless.",
+   "caveats": ""
+  },
+  {
+   "id": "alpaca",
+   "name": "Alpaca Markets data API (paper-only account)",
+   "market_types": [
+    "us_equities",
+    "etfs",
+    "equity_options",
+    "crypto"
+   ],
+   "data_kinds": [
+    "ohlcv",
+    "trades",
+    "quotes",
+    "chains",
+    "corporate_actions"
+   ],
+   "access": "free_key",
+   "verified": false,
+   "verification": {
+    "request": "https://data.alpaca.markets/v2/stocks/AAPL/bars?timeframe=1Day&start=2024-01-02&end=2024-01-10 (no key)",
+    "status": 401,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "401 Authorization Required without keys. Crypto bars DO work unauthenticated: https://data.alpaca.markets/v1beta3/crypto/us/bars?symbols=BTC/USD&timeframe=1Day&start=2021-01-01&end=2021-02-01 -> 200, 32 rows 2021-01-01..2021-02-01 (outside this topic). Everything else below is from Alpaca docs."
+   },
+   "history_depth": "Equities 'since 2016' (docs). Options 'only ... since February 2024' (docs).",
+   "granularity": "equities: trades, quotes, 1Min+ bars; options: bars/trades/latest quotes",
+   "rate_limits": "Free Basic: 200 historical API calls/min; websocket 30 equity symbols / 200 option quotes. Algo Trader Plus $99/mo: 10,000 calls/min, full SIP + OPRA.",
+   "python_lib": {
+    "name": "alpaca-py",
+    "maintained": true,
+    "note": "PyPI 0.45.0 released 2026-11-05"
+   },
+   "signup": {
+    "url": "https://app.alpaca.markets/signup",
+    "requires": [
+     "email"
+    ],
+    "automation_forbidden_in_terms": "unknown",
+    "free_tier_limits": "Paper-only account: 'Anyone globally can create an Alpaca Paper Only Account ... sign up with your email address' (docs). No SSN/KYC unless opening a live brokerage account. Free plan: real-time IEX only; historical equities since 2016 except the most recent 15 minutes; options via 'indicative' feed (not OPRA), most recent 15 minutes excluded"
+   },
+   "unlocks": "Free tick-level trades/quotes and minute bars for all US equities/ETFs back to 2016 (survives Yahoo's 30-day 1m limit), corporate actions, plus option bars/trades since 2024-02 - the single biggest free upgrade for intraday equity backtests.",
+   "caveats": "Option history is short (Feb 2024+) and indicative-feed quotes are derived, not OPRA NBBO. Not verified with a key."
+  },
+  {
+   "id": "massive_polygon",
+   "name": "Massive (formerly Polygon.io)",
+   "market_types": [
+    "us_equities",
+    "etfs",
+    "equity_options",
+    "indices",
+    "fx",
+    "crypto",
+    "futures"
+   ],
+   "data_kinds": [
+    "ohlcv",
+    "trades",
+    "quotes",
+    "chains",
+    "reference",
+    "corporate_actions"
+   ],
+   "access": "free_key",
+   "verified": false,
+   "verification": {
+    "request": "https://api.polygon.io/v2/aggs/ticker/AAPL/range/1/day/2023-01-09/2023-01-10 and https://api.massive.com/... (no key)",
+    "status": 401,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "Both hosts answer 401 {'error':'API Key was not provided'} - old api.polygon.io still live. REBRAND CONFIRMED: https://polygon.io/ -> HTTP 301 -> https://massive.com/ (title 'Stock Market API | Massive'). PyPI: new client 'massive' 2.11.0 (2026-11-19); 'polygon-api-client' last release 1.16.3 (2025-10-30)."
+   },
+   "history_depth": "Free Stocks Basic: 2 years (third-party + search summaries of the official page). Paid Stocks Advanced: '20+ years' (pricing page).",
+   "granularity": "minute aggregates on free tier; ticks/quotes on paid",
+   "rate_limits": "Free Basic: 5 API calls/minute, end-of-day data.",
+   "python_lib": {
+    "name": "massive",
+    "maintained": true,
+    "note": "PyPI 2.11.0 released 2026-11-19 (successor of polygon-api-client)"
+   },
+   "signup": {
+    "url": "https://massive.com/dashboard/signup",
+    "requires": [
+     "email"
+    ],
+    "automation_forbidden_in_terms": "unknown (legal page is an index of separate agreements; Individuals terms not read)",
+    "free_tier_limits": "Basic $0: 5 calls/min, 2y history, EOD, minute aggregates, reference data, corporate actions. Stocks Advanced $199/mo (real-time, 20+ years). Whether Options/Indices/Currencies each have a free Basic tier could not be confirmed. Card requirement for Basic not stated."
+   },
+   "unlocks": "Free: 2 years of minute bars for every US ticker incl. delisted names, splits/dividends, ticker reference. Paid Options plans: full historical OPRA chains/trades/quotes (the standard retail fix for the options gap).",
+   "caveats": "Plans are sold per asset class. Prices for options/futures plans not retrievable from the pricing page this session."
+  },
+  {
+   "id": "tiingo",
+   "name": "Tiingo",
+   "market_types": [
+    "us_equities",
+    "etfs",
+    "mutual_funds",
+    "fx",
+    "crypto"
+   ],
+   "data_kinds": [
+    "ohlcv",
+    "adjusted_close",
+    "dividends",
+    "splits",
+    "intraday_iex",
+    "fundamentals"
+   ],
+   "access": "free_key",
+   "verified": false,
+   "verification": {
+    "request": "https://api.tiingo.com/tiingo/daily/aapl/prices (no token)",
+    "status": 403,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "{'detail':'Please supply a token'}. Rest from pricing page."
+   },
+   "history_depth": "EOD 30+ years; fundamentals 5 years on free",
+   "granularity": "daily; IEX intraday",
+   "rate_limits": "Starter (free): 50 requests/hour, 1,000/day, 500 unique symbols/month, 1 GB/month. Power $30/mo ($300/yr): 10,000/hour, 100,000/day, 110,585 symbols, 40 GB.",
+   "python_lib": {
+    "name": "tiingo",
+    "maintained": true,
+    "note": "PyPI 0.16.1 released 2025-04-05"
+   },
+   "signup": {
+    "url": "https://www.tiingo.com/account/api/token",
+    "requires": [
+     "email"
+    ],
+    "automation_forbidden_in_terms": "unknown (terms URL 404 this session)",
+    "free_tier_limits": "50 req/h, 1,000/day, 500 symbols/month; 'Internal Use Only', no redistribution"
+   },
+   "unlocks": "Clean raw+adjusted EOD with explicit split/dividend factors for 500 symbols/month, incl. many delisted tickers and mutual funds; IEX intraday bars.",
+   "caveats": "500-symbol monthly cap makes whole-universe pulls slow on free tier."
+  },
+  {
+   "id": "databento",
+   "name": "Databento",
+   "market_types": [
+    "futures",
+    "futures_single_contract",
+    "equity_options",
+    "index_options",
+    "us_equities"
+   ],
+   "data_kinds": [
+    "trades",
+    "quotes",
+    "mbo_order_book",
+    "ohlcv",
+    "reference",
+    "settlement"
+   ],
+   "access": "paid",
+   "verified": false,
+   "verification": {
+    "request": "https://hist.databento.com/v0/metadata.list_datasets (no key)",
+    "status": 401,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "{'case':'auth_authentication_failed'}. Rest from Databento docs/blog."
+   },
+   "history_depth": "CME Globex MDP3 from 2010; OPRA from 2013; US equities from 2018 (docs-only, unverified)",
+   "granularity": "tick-by-tick MBO/MBP/trades, 1s/1m/1h/1d bars",
+   "rate_limits": "Usage-based historical pricing in $/GB; live data needs a subscription (CME plan from $199/mo; OPRA Standard $199/mo per 2025-2026 announcements).",
+   "python_lib": {
+    "name": "databento",
+    "maintained": true,
+    "note": "PyPI 0.90.0 released 2026-11-03"
+   },
+   "signup": {
+    "url": "https://databento.com/signup",
+    "requires": [
+     "email",
+     "card"
+    ],
+    "automation_forbidden_in_terms": "unknown",
+    "free_tier_limits": "$125 free historical credits per team, expire after 6 months. A credit/debit card (via Stripe) is required at registration 'to verify the authenticity of your account, prevent fraudulent use'; billed only beyond the credit. No KYC mentioned."
+   },
+   "unlocks": "The proper fix for two gaps: every expired CME/ICE futures contract (tick or bars) and full OPRA option history. $125 buys years of 1-minute/daily bars for dozens of futures roots or a targeted options sample.",
+   "caveats": "Needs a payment card on file - owner decision. OPRA tick data is huge; credits vanish fast unless bars/EOD schemas are used."
+  },
+  {
+   "id": "finnhub",
+   "name": "Finnhub",
+   "market_types": [
+    "us_equities",
+    "fx",
+    "crypto"
+   ],
+   "data_kinds": [
+    "quotes_snapshot",
+    "fundamentals",
+    "news"
+   ],
+   "access": "free_key",
+   "verified": false,
+   "verification": {
+    "request": "https://finnhub.io/api/v1/stock/candle?symbol=AAPL&resolution=D&from=1700000000&to=1701000000 (no key)",
+    "status": 401,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "{'error':'Please use an API key.'}"
+   },
+   "history_depth": "n/a on free tier for candles",
+   "granularity": "n/a",
+   "rate_limits": "Free: 60 calls/minute (third-party sources) plus 30 calls/second hard cap (terms page).",
+   "python_lib": {
+    "name": "finnhub-python",
+    "maintained": true,
+    "note": "PyPI 2.4.30 released 2026-11-05"
+   },
+   "signup": {
+    "url": "https://finnhub.io/register",
+    "requires": [
+     "email"
+    ],
+    "automation_forbidden_in_terms": "no explicit clause found in terms page",
+    "free_tier_limits": "60 calls/min; stock candles reported as premium-only (403 on free keys per GitHub issue #546 and comparison pages - not tested)"
+   },
+   "unlocks": "Real-time quote snapshots, basic fundamentals, earnings calendars; no historical bars on free tier.",
+   "caveats": "Low value for backtesting."
+  },
+  {
+   "id": "financial_modeling_prep",
+   "name": "Financial Modeling Prep",
+   "market_types": [
+    "us_equities",
+    "fundamentals"
+   ],
+   "data_kinds": [
+    "ohlcv",
+    "fundamentals"
+   ],
+   "access": "free_key",
+   "verified": false,
+   "verification": {
+    "request": "https://financialmodelingprep.com/api/v3/historical-price-full/AAPL?apikey=demo and /stable/historical-price-eod/full?symbol=AAPL&apikey=demo",
+    "status": 401,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "'Invalid API KEY' - the old public demo key no longer works."
+   },
+   "history_depth": "Free: 5 years EOD",
+   "granularity": "daily on free tier",
+   "rate_limits": "Free: 250 calls/day. Starter 300 calls/min (5y), Premium 750 calls/min (30+ years) - prices conflict across sources ($22-69/mo).",
+   "python_lib": {
+    "name": "fmp-python",
+    "maintained": false,
+    "note": "PyPI 0.1.5 released 2025-02-13; thin wrapper"
+   },
+   "signup": {
+    "url": "https://site.financialmodelingprep.com/developer/docs",
+    "requires": [
+     "email"
+    ],
+    "automation_forbidden_in_terms": "unknown",
+    "free_tier_limits": "250 calls/day, 5y EOD; third-party sources say US-only on free"
+   },
+   "unlocks": "Fundamentals/statements endpoints; nothing price-wise beyond keyless sources.",
+   "caveats": "Pricing page returned 403 to the fetch tool; limits from search summaries."
+  },
+  {
+   "id": "nasdaq_data_link",
+   "name": "Nasdaq Data Link (ex-Quandl)",
+   "market_types": [
+    "futures",
+    "commodities",
+    "economic"
+   ],
+   "data_kinds": [
+    "ohlcv",
+    "fundamentals"
+   ],
+   "access": "free_key",
+   "verified": false,
+   "verification": {
+    "request": "https://data.nasdaq.com/api/v3/datasets/LBMA/GOLD.json?rows=3 (no key)",
+    "status": 403,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "Bot-protection HTML (403) for LBMA/GOLD and WIKI/AAPL without a key."
+   },
+   "history_depth": "Dataset-dependent",
+   "granularity": "daily",
+   "rate_limits": "With free key: 300 calls/10 s, 2,000/10 min, 50,000/day. Anonymous: 20 calls/10 min, 50/day (docs; anonymous path was 403 for us).",
+   "python_lib": {
+    "name": "nasdaq-data-link",
+    "maintained": false,
+    "note": "PyPI 1.0.4 released 2022-08-29 (stale)"
+   },
+   "signup": {
+    "url": "https://data.nasdaq.com/sign-up",
+    "requires": [
+     "email",
+     "name"
+    ],
+    "automation_forbidden_in_terms": "unknown",
+    "free_tier_limits": "50,000 calls/day; most valuable sets (Sharadar equities, option IV) are paid; free WIKI prices ended 2018, CHRIS continuous futures discontinued"
+   },
+   "unlocks": "Little today; paid Sharadar SEP/SF1 gives survivorship-bias-free US equities + PIT fundamentals.",
+   "caveats": "Free catalogue has thinned out."
+  },
+  {
+   "id": "tradier",
+   "name": "Tradier brokerage API / sandbox",
+   "market_types": [
+    "us_equities",
+    "equity_options"
+   ],
+   "data_kinds": [
+    "ohlcv",
+    "chains",
+    "time_and_sales"
+   ],
+   "access": "account_kyc",
+   "verified": false,
+   "verification": {
+    "request": "https://sandbox.tradier.com/v1/markets/history?symbol=AAPL&interval=daily (no token)",
+    "status": 401,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "'Invalid access token'."
+   },
+   "history_depth": "Daily history long; intraday limited (docs)",
+   "granularity": "tick/1min/5min/15min/daily; live chains with greeks (hourly, ORATS) in production",
+   "rate_limits": "Rate-limit numbers not found; limit violations return HTTP 400 (docs/search).",
+   "python_lib": {
+    "name": "uvatradier",
+    "maintained": false,
+    "note": "PyPI 0.4.7 released 2024-10-15; tradier-python 0.1.3 (2021) stale"
+   },
+   "signup": {
+    "url": "https://developer.tradier.com/",
+    "requires": [
+     "email",
+     "brokerage_account_application_kyc_us"
+    ],
+    "automation_forbidden_in_terms": "unknown",
+    "free_tier_limits": "Current docs: 'you must have a Tradier Brokerage account, be a Tradier Partner, or Tradier Advisor'. Sandbox: 15-min delayed equities/options, no index data, no greeks."
+   },
+   "unlocks": "Delayed live option chains through an official API (cleaner than scraping Cboe/Yahoo) for a go-forward collector.",
+   "caveats": "'Historical data isn't available for expired options' - does not fix the historical-chain gap. Brokerage account implies identity verification."
+  },
+  {
+   "id": "oanda_practice",
+   "name": "OANDA v20 REST API (fxTrade Practice account)",
+   "market_types": [
+    "fx_spot",
+    "cfd_indices",
+    "cfd_commodities",
+    "cfd_bonds"
+   ],
+   "data_kinds": [
+    "ohlcv_bid_ask_mid",
+    "quotes"
+   ],
+   "access": "free_key",
+   "verified": false,
+   "verification": {
+    "request": "https://api-fxpractice.oanda.com/v3/instruments/EUR_USD/candles?granularity=D&count=5 (no token)",
+    "status": 520,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "HTTP 520 HTML error page without a bearer token (a 401 was expected). Docs-only otherwise."
+   },
+   "history_depth": "Candles back to ~2005 (third-party statements; not in official pages read)",
+   "granularity": "S5 .. M (bid/ask/mid candles), up to 5,000 candles per request (docs knowledge)",
+   "rate_limits": "120 requests/second per IP (official development guide).",
+   "python_lib": {
+    "name": "oandapyV20",
+    "maintained": false,
+    "note": "PyPI 0.7.2 released 2021-08-27 (stale but the REST API is stable)"
+   },
+   "signup": {
+    "url": "https://www.oanda.com/apply/demo",
+    "requires": [
+     "email",
+     "phone_possibly",
+     "country_of_residence"
+    ],
+    "automation_forbidden_in_terms": "unknown",
+    "free_tier_limits": "Free demo account; personal access token generated in the account portal after accepting the API licence. Product set depends on residency (US division: FX only, no CFDs)."
+   },
+   "unlocks": "Bid/ask candles down to 5 seconds for ~70 FX pairs (and index/commodity/bond CFDs for non-US accounts) through a stable official API - easier than Dukascopy's hourly tick files.",
+   "caveats": "Broker quotes, not interbank. Exact signup fields not verified."
+  },
+  {
+   "id": "interactive_brokers_paper",
+   "name": "Interactive Brokers (TWS API / paper account)",
+   "market_types": [
+    "us_equities",
+    "intl_equities",
+    "futures",
+    "equity_options",
+    "fx",
+    "bonds"
+   ],
+   "data_kinds": [
+    "ohlcv",
+    "ticks",
+    "chains",
+    "reference"
+   ],
+   "access": "account_kyc",
+   "verified": false,
+   "verification": {
+    "request": "docs only - no request made (needs a logged-in TWS/Gateway session)",
+    "status": null,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "IBKR docs: paper user has no market-data subscriptions of its own and shares the LIVE user's; 'the API always requires Level 1 streaming real time data to return historical data'; trial logins cannot receive historical candles for most instruments."
+   },
+   "history_depth": "Bars >= 1 min: years; bars <= 30 s: 6 months; historical ticks: ~3 years; expired futures: 2 years after expiry (includeExpired); expired options: none",
+   "granularity": "1 s bars .. monthly; tick-by-tick",
+   "rate_limits": "Historical pacing limits (~60 requests / 10 min rule of thumb); 50 msgs/s.",
+   "python_lib": {
+    "name": "ib_async",
+    "maintained": true,
+    "note": "PyPI 2.1.0 released 2025-12-08 (maintained fork of unmaintained ib-insync 0.9.86, 2023-07-02)"
+   },
+   "signup": {
+    "url": "https://www.interactivebrokers.com/en/trading/free-trial.php",
+    "requires": [
+     "email",
+     "full_brokerage_application_kyc",
+     "funded_account_for_data"
+    ],
+    "automation_forbidden_in_terms": "unknown",
+    "free_tier_limits": "A paper account comes with an approved live account (identity, tax ID, financial profile). Market data subscriptions are paid monthly (waivers with commissions) and need a funded account."
+   },
+   "unlocks": "One feed for global equities, futures (incl. recently expired contracts), FX and bond quotes with correct contract metadata (multipliers, tick sizes, trading hours) - valuable as a reference-data source.",
+   "caveats": "Full KYC + funding; not a bulk-history vendor (pacing limits)."
+  },
+  {
+   "id": "quantconnect",
+   "name": "QuantConnect / LEAN",
+   "market_types": [
+    "us_equities",
+    "equity_options",
+    "futures",
+    "fx",
+    "crypto",
+    "indices"
+   ],
+   "data_kinds": [
+    "ohlcv",
+    "trades",
+    "quotes",
+    "chains"
+   ],
+   "access": "free_key",
+   "verified": false,
+   "verification": {
+    "request": "docs only - https://www.quantconnect.com/pricing read via fetch tool",
+    "status": null,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "Free plan: unlimited backtesting, 'Equity, Indexes, Forex, Crypto, Futures, Options Data' at minute/hour/daily resolution inside the cloud; 1 backtest node, 1 research node, 500 MB workspace; tick/second resolution requires Quant Researcher tier. Local data download is a paid QCC-token feature (1 USD = 100 QCC)."
+   },
+   "history_depth": "Equities from 1998, options (AlgoSeek) from 2012, futures from 2009 (docs knowledge, unverified)",
+   "granularity": "minute/hour/daily on free tier (cloud only)",
+   "rate_limits": "Free: 1 backtest node; logs capped 10 KB per backtest.",
+   "python_lib": {
+    "name": "lean",
+    "maintained": true,
+    "note": "PyPI 1.0.234 released 2026-11-18 (CLI for the open-source engine)"
+   },
+   "signup": {
+    "url": "https://www.quantconnect.com/signup",
+    "requires": [
+     "email"
+    ],
+    "automation_forbidden_in_terms": "unknown",
+    "free_tier_limits": "Cloud-only data access on free tier; export/download costs QCC"
+   },
+   "unlocks": "The only free way to RUN backtests against full historical US option chains and expired futures (minute resolution) - but inside their cloud, not exportable to this repo without paying.",
+   "caveats": "Data cannot leave the platform for free; useful for cross-validating our engine's results."
+  },
+  {
+   "id": "optionsdx",
+   "name": "OptionsDX free EOD option-chain downloads",
+   "market_types": [
+    "equity_options",
+    "index_options"
+   ],
+   "data_kinds": [
+    "chains",
+    "greeks",
+    "implied_vol"
+   ],
+   "access": "free_key",
+   "verified": false,
+   "verification": {
+    "request": "https://www.optionsdx.com/ (home page only)",
+    "status": 200,
+    "rows": 0,
+    "first_ts": null,
+    "last_ts": null,
+    "notes": "Site reachable (216 KB HTML). Downloads require a free account/login - not attempted. The Kaggle SPY/AAPL/QQQ/TSLA/NVDA files verified above use this site's column layout."
+   },
+   "history_depth": "SPX/SPY/QQQ and others, ~2010-2023 EOD (site claims; unverified)",
+   "granularity": "daily EOD (intraday paid)",
+   "rate_limits": "n/a",
+   "python_lib": null,
+   "signup": {
+    "url": "https://www.optionsdx.com/",
+    "requires": [
+     "email",
+     "account_login"
+    ],
+    "automation_forbidden_in_terms": "unknown",
+    "free_tier_limits": "Free EOD files per ticker/year; shop for intraday"
+   },
+   "unlocks": "SPX index option EOD chains (not on Kaggle mirrors).",
+   "caveats": "Unverified; licence terms for redistribution unknown."
+  }
+ ],
+ "free_keys_ranked": [
+  {
+   "rank": 1,
+   "id": "alpaca",
+   "why": "Email-only paper account: trades, quotes and 1-minute bars for all US equities/ETFs since 2016 at 200 calls/min, plus option bars since 2024-02. Closes the intraday-equity gap."
+  },
+  {
+   "rank": 2,
+   "id": "databento",
+   "why": "$125 credit covers expired CME futures contracts and OPRA option history - the two hardest gaps - but registration needs a payment card (owner decision)."
+  },
+  {
+   "rank": 3,
+   "id": "massive_polygon",
+   "why": "Free Basic: 2 years of minute aggregates for every US ticker, delisted-inclusive reference data, corporate actions (5 calls/min)."
+  },
+  {
+   "rank": 4,
+   "id": "tiingo",
+   "why": "30+ years of raw + adjusted EOD with explicit corporate-action factors and delisted coverage (500 symbols/month), IEX intraday."
+  },
+  {
+   "rank": 5,
+   "id": "oanda_practice",
+   "why": "Bid/ask FX candles to 5-second granularity via an official API (120 req/s); convenience over Dukascopy files. Runner-ups: FRED key (vintages/metadata), EIA key (removes DEMO_KEY cap)."
+  }
+ ],
+ "mechanics": {
+  "_provenance": "Items tagged [fetched] were read from a web source this session (2026-11-20); everything else is domain knowledge that was NOT re-verified and should be confirmed against the cited primary source before being hard-coded. Fees and margins change frequently.",
+  "us_equities_etfs": {
+   "commissions": {
+    "interactive_brokers_pro_fixed": "$0.005/share, min $1.00/order, max 1% of trade value [fetched via search summary of IBKR pricing pages]; tiered $0.0035 -> $0.0005/share by monthly volume plus exchange/clearing pass-through",
+    "zero_commission_brokers": "Alpaca, Schwab, Fidelity, Robinhood, IBKR Lite: $0 commission; cost is paid in execution quality (payment for order flow) - model as spread/slippage, not as zero cost",
+    "source": "https://www.interactivebrokers.com/en/pricing/commissions-home.php (page itself returned 403 to the fetch tool)"
+   },
+   "regulatory_fees_sells_only": {
+    "sec_section_31": "$20.60 per $1,000,000 of sale proceeds for trades on/after 2026-04-04; $0.00 from 2025-05-14 through 2026-04-03; $27.80 per million before that (from 2024-05-22) [FY2026 rate and dates fetched: SEC fee rate advisory 2026-2]",
+    "finra_taf": "$0.000195/share sold, max $9.79 per trade in 2026 (was $0.000166 / $8.30 in 2024-2025); scheduled to rise to $0.000249 / $12.50 by 2029. FINRA filing SR-FINRA-2026-021 proposed pausing the TAF for 2026-10-01..2026-12-31 - approval NOT confirmed [fetched via search]",
+    "sources": [
+     "https://www.sec.gov/rules-regulations/fee-rate-advisories/2026-2",
+     "https://www.finra.org/rules-guidance/rule-filings/sr-finra-2024-019/fee-adjustment-schedule",
+     "https://www.finra.org/rules-guidance/guidance/trading-activity-fee"
+    ]
+   },
+   "tick_size": "Reg NMS Rule 612: $0.01 minimum quoting increment for prices >= $1.00, $0.0001 below $1.00. The SEC's 2024 amendments add a $0.005 increment for tightly-spread stocks and redefine round lots; their compliance date was postponed (to Nov 2026 per my recollection) - current status NOT verified; make tick size a per-symbol, per-date table.",
+   "lot_size": "Round lot 100 shares for most names (lower for high-priced stocks under the new round-lot definition); odd lots trade freely; fractional shares at many retail brokers. nasdaqtraded.txt (verified) carries a Round Lot Size column.",
+   "settlement": "T+1 since 2024-05-28 (was T+2 from 2017-09-05, T+3 before). Affects cash-account buying power and dividend entitlement (ex-date = record date under T+1).",
+   "trading_hours_et": "Core 09:30-16:00; pre-market 04:00-09:30; after-hours 16:00-20:00; early closes 13:00 (day after Thanksgiving, Christmas Eve, sometimes July 3). Opening/closing auctions carry a large share of volume; Yahoo daily bars are regular-session, intraday bars include pre/post only with includePrePost=true.",
+   "halts_limits": "LULD price bands (5%/10%/20% by tier and price, doubled near open/close); market-wide circuit breakers at -7% / -13% (15-min halt before 15:25) and -20% (close for the day) on the S&P 500.",
+   "short_selling": "Locate required; borrow fee accrues daily (annualised rate x market value / 360); Rule 201 alternative uptick rule after a 10% intraday drop; short-sale proceeds earn rebate at large brokers only. FINRA short volume/interest files verified above.",
+   "margin": "Reg T 50% initial, 25% exchange maintenance (brokers often 30%+); pattern-day-trader rule ($25k minimum equity for >=4 day trades in 5 days in a margin account) - FINRA has been moving to replace it with intraday margin rules; status not verified.",
+   "corporate_actions": "Adjust for splits always; for dividends either use total-return (adjclose) series for signals and unadjusted prices + cash dividends for execution simulation. Yahoo gives both close and adjclose plus event lists; DoltHub ohlcv is unadjusted with separate split/dividend tables.",
+   "etf_specifics": "Trade like stocks; expense ratio is embedded in NAV; leveraged/inverse ETFs reset daily (path-dependent decay); distributions are dividends. Bond/commodity ETFs are the practical free proxy for asset classes without free price history.",
+   "closed_end_funds": "Trade at premium/discount to NAV; NAV published daily after close under ticker X<TICKER>X on Yahoo (XPDIX verified 2012-05-25..2026-11-20); model discount as a separate series; often high distribution rates incl. return of capital.",
+   "adrs": "Priced in USD on US hours; ADR ratio (shares per ADR) changes are like splits; depositary custody fees roughly $0.01-$0.05 per ADR per year deducted from dividends or charged via broker; foreign dividend withholding tax; gap risk because home market trades while US is closed."
+  },
+  "international_equities": {
+   "currency_and_quoting": "Yahoo returns local currency; LSE in pence (GBp, verified on VOD.L) - divide by 100 for GBP. Convert P&L with same-day FX (ECB fixing or Yahoo FX close).",
+   "transaction_taxes": "UK stamp duty reserve tax 0.5% on purchases of UK shares (not ETFs/AIM-exempt names); France FTT (0.4% on large caps per 2025 budget; was 0.3%); Italy FTT 0.1%; Spain 0.2%; Hong Kong stamp duty 0.1% each side; none in Germany/Japan. Unverified this session.",
+   "lots_ticks": "Japan: 100-share trading units, price-dependent tick table; Hong Kong: board lots vary by stock, price-dependent spreads; Europe: MiFID II tick-size regime by price and liquidity band.",
+   "settlement": "Europe/UK/Japan/HK T+2 (EU/UK/Switzerland scheduled to move to T+1 on 2027-10-11); India T+1; US/Canada/Mexico T+1.",
+   "hours_local": "LSE 08:00-16:30; Xetra 09:00-17:30; Tokyo 09:00-11:30 and 12:30-15:30 (close extended from 15:00 in Nov 2024); Hong Kong 09:30-12:00 and 13:00-16:00. Use exchange_calendars codes XLON, XETR/XFRA, XTKS, XHKG.",
+   "ibkr_commissions": "Roughly 0.05%-0.12% of trade value with per-order minimums (GBP 1-6, EUR 1.25-4, JPY 80, HKD 18) - unverified."
+  },
+  "equity_and_index_options": {
+   "multiplier": "100 shares per standard equity/ETF option; index options $100 x index (SPX, NDX, RUT, VIX); XSP and mini products $100 x 1/10 index; adjusted (non-standard) deliverables after splits/mergers.",
+   "exercise_style": "Equity and ETF options: American. Index options (SPX, SPXW, XSP, NDX, RUT, VIX): European.",
+   "settlement": "Equity/ETF: physical delivery of shares, T+1. Index: cash. SPX standard third-Friday monthlies are AM-settled (special opening quotation, last trading day Thursday); SPXW weeklies/dailies/0DTE and XSP are PM-settled at the 16:00 ET close. VIX options: cash, AM-settled to a special opening quotation (SOQ) on Wednesday 30 days before the following month's SPX expiry; priced off VX futures, not spot VIX.",
+   "expiration_exercise": "Auto-exercise if >= $0.01 in the money at expiry (OCC exercise-by-exception); holder instructions until 17:30 ET; pin risk and after-hours moves matter. Early exercise mainly deep ITM calls before ex-dividend and deep ITM puts. Assignment is random and reported next morning.",
+   "tick_sizes": "Penny-interval classes: $0.01 below $3.00 premium, $0.05 at/above $3.00; SPY, QQQ, IWM $0.01 at all prices. Non-penny classes: $0.05 below $3, $0.10 at/above. SPX/SPXW: $0.05 below $3, $0.10 above (complex orders $0.01-$0.05).",
+   "trading_hours_et": "09:30-16:00 for equity options; 09:30-16:15 for SPY/QQQ/IWM and index options; SPX/VIX/XSP also have a global session 20:15-09:25.",
+   "fees": {
+    "commission": "IBKR fixed $0.65/contract, min $1.00/order, tiered $0.15-$0.65 by volume [fetched via search]; many retail brokers $0.50-$0.65, Robinhood/Webull $0 on equity options",
+    "regulatory": "FINRA TAF $0.00329/contract sold in 2026 [fetched]; SEC Section 31 on sale proceeds (same rate as equities); Options Regulatory Fee charged by each exchange, roughly $0.01-$0.03 per contract combined (changes often); OCC clearing fee about $0.02-$0.03 per contract (unverified)",
+    "index_options": "Proprietary index products carry exchange surcharges (SPX roughly $0.45-$0.70 per contract depending on premium, passed through by brokers) - unverified"
+   },
+   "margin": "Long options paid in full; short options under Reg T strategy margin (e.g. naked short equity option: premium + max(20% underlying - OTM amount, 10% underlying)); portfolio margin (>= $110k-$125k equity) uses OCC TIMS stress.",
+   "liquidity_modelling": "Quoted spreads are wide away from ATM/front expiries; fill at mid is optimistic - model fills as mid +/- a fraction (25-50%) of the half-spread and cap size by displayed size/volume. EOD chain data (DoltHub, Kaggle/optionsdx) snapshots are ~15:45-16:00 ET quotes, not closing prints.",
+   "data_note": "OCC symbology: ROOT + YYMMDD + C/P + strike*1000 padded to 8 digits (e.g. SPY261120C00743000, verified in Yahoo/Cboe payloads)."
+  },
+  "futures": {
+   "contract_specs": {
+    "ES": "E-mini S&P 500, CME: $50 x index, tick 0.25 = $12.50; quarterly H/M/U/Z; cash settled to SOQ at 09:30 ET on the 3rd Friday",
+    "MES": "Micro E-mini S&P: $5 x index, tick 0.25 = $1.25",
+    "NQ": "E-mini Nasdaq-100: $20 x index, tick 0.25 = $5.00 (MNQ $2 x index, tick $0.50)",
+    "RTY": "E-mini Russell 2000: $50 x index, tick 0.10 = $5.00",
+    "YM": "E-mini Dow: $5 x index, tick 1.0 = $5.00",
+    "CL": "WTI crude, NYMEX: 1,000 bbl, tick $0.01 = $10; monthly; physical delivery at Cushing; last trade 3 business days before the 25th calendar day of the month preceding delivery (MCL: 100 bbl, tick $1)",
+    "NG": "Henry Hub natural gas: 10,000 MMBtu, tick $0.001 = $10; monthly",
+    "GC": "Gold, COMEX: 100 troy oz, tick $0.10 = $10; liquid months G/J/M/Q/Z; physical (MGC: 10 oz, tick $1)",
+    "SI": "Silver: 5,000 oz, tick $0.005 = $25",
+    "HG": "Copper: 25,000 lb, tick $0.0005 = $12.50",
+    "ZN": "10-Year T-Note, CBOT: $100,000 face, quoted in points and 32nds; tick = 1/2 of 1/32 = $15.625; quarterly H/M/U/Z; physical delivery (cheapest-to-deliver, conversion factors)",
+    "ZF": "5-Year T-Note: $100,000 face, tick 1/4 of 1/32 = $7.8125",
+    "ZT": "2-Year T-Note: $200,000 face, tick 1/8 of 1/32 = $7.8125",
+    "ZB_UB": "30-Year / Ultra Bond: $100,000 face, tick 1/32 = $31.25",
+    "SR3": "3-Month SOFR: $25 per basis point (price = 100 - rate); tick 0.0025 ($6.25) in the nearest contract, 0.005 ($12.50) otherwise",
+    "6E": "Euro FX: EUR 125,000, tick 0.00005 = $6.25; quarterly IMM; last trade 2 business days before the 3rd Wednesday",
+    "6J": "Japanese yen: JPY 12,500,000, tick 0.0000005 = $6.25",
+    "6B": "British pound: GBP 62,500, tick 0.0001 = $6.25",
+    "ZC_ZS_ZW": "Corn/soybeans/wheat: 5,000 bushels, tick 1/4 cent = $12.50",
+    "VX": "Cboe VIX futures (CFE): $1,000 x index, tick 0.05 = $50 (0.01 for spreads); monthly + weekly expiries; cash settled to Wednesday AM SOQ; history verified from Cboe CSVs",
+    "source": "https://www.cmegroup.com/markets (blocked for scripts - 403 with an explicit anti-scraping message, see cme_group_site); values from domain knowledge, confirm on each product's contract-spec page"
+   },
+   "margins": "Exchange (SPAN/SPAN2) performance bond per contract changes with volatility. Only ES was looked up: third-party listings in 2026 show ES maintenance about $22,700-$24,300 and initial about $25,000-$28,600 per contract [fetched via search: Barchart ESM26/ESU26, TradeZero 2026-09-16]. NQ/CL/GC/ZN/6E dollar figures were NOT obtained - pull from CME clearing advisories (https://www.cmegroup.com/content/dam/cmegroup/notices/clearing/2026/...) or the broker. Rule of thumb: roughly 3-12% of notional; brokers add a multiplier for overnight and offer reduced intraday margins (e.g. $500 ES day-trade margin at discount FCMs).",
+   "fees": "IBKR: $0.85/contract fixed (tiered $0.25-$0.85) [fetched via search] plus exchange fee (about $1.3-$1.4 per side for ES non-members, about $0.35 for micros), NFA fee $0.02/contract, micros $0.25 commission. All-in roughly $2.2-$2.5 per ES side - unverified, confirm on CME fee schedule.",
+   "roll_conventions": {
+    "equity_index": "Quarterly; liquidity moves to the next contract on the Monday (some use Thursday) of the week before the 3rd-Friday expiry, i.e. about 8 calendar days prior.",
+    "energy": "Monthly; roll CL a few sessions before last trading day (around the 17th-20th of the prior month); never hold into delivery (April 2020 negative price).",
+    "metals": "Roll before first notice day (last business day of the month before the delivery month) into the next active month.",
+    "treasuries": "Roll before first notice day (last business day of the month preceding the contract month): late Feb/May/Aug/Nov.",
+    "fx": "Roll the week before the 3rd Wednesday (last trade is the Monday before).",
+    "vx": "Monthly expiry Wednesday; short-term VIX ETP index rolls a fraction daily between first and second month."
+   },
+   "continuous_series": "Yahoo '=F' and EIA 'contract 1' are UNADJUSTED front-month splices (price gaps on roll days are not P&L). For backtests either trade individual contracts with explicit rolls (needs per-contract data: only VX is free) or build back-adjusted (difference/Panama) series for signals and track roll yield separately; ratio adjustment for long-horizon returns.",
+   "trading_hours_et": "CME Globex: Sunday 18:00 to Friday 17:00 with a daily 17:00-18:00 maintenance break; daily settlement times differ by product (ES 16:00 ET reference/16:15 legacy, CL 14:30, GC 13:30, ZN 15:00); equity-index price limits 7%/13%/20% (5% overnight band up/down).",
+   "accounting": "Daily mark-to-market variation margin in cash; no borrowing cost for shorts; P&L = ticks x tick value x contracts; notional = price x multiplier."
+  },
+  "volatility_products": {
+   "vix_index": "Not tradable; computed from SPX option quotes (30-day). Cboe CSV history verified from 1990.",
+   "vx_futures": "See futures.contract_specs.VX. Term structure usually in contango -> negative roll yield for longs; settlement SOQ can deviate from spot VIX.",
+   "vix_options": "European, cash settled, $100 multiplier, expire Wednesday AM; underlying for pricing is the matching VX future.",
+   "etps": "VXX/VIXY (long short-term futures), UVXY (1.5x), SVXY (-0.5x): daily-reset, heavy decay, reverse splits; available on Yahoo for price history."
+  },
+  "government_bonds_and_rates": {
+   "quoting": "Notes/bonds: clean price per $100 face in 32nds and fractions (e.g. 99-16+ = 99 + 16.5/32); buyer pays dirty price = clean + accrued interest (actual/actual, semiannual coupons). Bills: bank-discount rate on actual/360; investment/bond-equivalent yield on actual/365. TIPS: real price x index ratio (ratios verified in Fiscal Data tips_cpi_data_detail). FRNs: spread over 13-week bill index.",
+   "settlement": "T+1 regular way; minimum $100 face, $100 increments; when-issued trading between announcement and auction settlement.",
+   "auctions": "Single-price (Dutch) auctions; bills weekly, 2/5/7y monthly end of month, 3/10/30y mid-month with reopenings; results at 11:30/13:00 ET. Fiscal Data auctions_query gives high yield, bid-to-cover and allotment back to 1979 (verified).",
+   "yields_vs_prices": "Treasury CMT/par yields and GSW zero curves are fitted, not tradable; convert yield changes to returns via duration/convexity or reprice a synthetic par bond each day; FedInvest gives actual per-CUSIP EOD prices (verified 2010 and 2025).",
+   "costs": "On-the-run bid/ask about 1/128-1/64 of a point for notes (0.5-1.5 cents per $100), wider for off-the-runs and long bonds; IBKR charges about 0.2 bp of face on the first $1M (min $5) - unverified.",
+   "day_counts": "Treasuries actual/actual (ICMA); money market actual/360 (USD, EUR), actual/365 (GBP); corporates/agencies 30/360. QuantLib (PyPI 1.44, 2026-10-13) implements these."
+  },
+  "corporate_bonds": {
+   "conventions": "Quoted as clean price % of par or spread to benchmark Treasury; $1,000 par, 30/360 semiannual; T+1 settlement since 2024-05-28; trades reported to TRACE within 15 minutes.",
+   "costs": "Retail effective half-spreads commonly 20-100+ bp of price (more for small lots and high yield); IBKR about 10 bp of face on first $10k then 2.5 bp - unverified.",
+   "data_reality": "No free trade-level history: FINRA fixed-income API datasets returned 401, finra.org pages 403. Free proxies verified: Moody's Aaa/Baa yields (FRED DAAA 1983+, DBAA 1986+), Treasury HQM curve (FRED HQMCB10YR monthly 1984+), ICE BofA OAS/total-return indices (FRED, last 3 years only), bond ETFs LQD (2002+) and HYG (2007+) on Yahoo."
+  },
+  "money_markets": {
+   "rates": "SOFR (secured overnight, actual/360, published about 08:00 ET next business day by the NY Fed; verified 2018-04+), EFFR (verified 2000-07+), OBFR, tri-party repo (OFR, verified 2014-08+), 3-month financial CP (FRED DCPF3M 1997+), T-bill discount rates (Treasury CSV / FRED DTB3 1954+).",
+   "cash_modelling": "Accrue interest on idle cash at T-bill/SOFR minus a broker spread (IBKR pays benchmark - 0.5% above a balance threshold) and charge margin debit at benchmark + 0.5% to 1.5%; money-market funds hold $1 NAV and pay roughly the net T-bill yield; BIL/SGOV ETFs are tradable proxies (BIL verified 2007-05+)."
+  },
+  "spot_fx": {
+   "conventions": "Pair BASE/QUOTE = units of quote per 1 base. Pip = 0.0001 (0.01 for JPY-quoted pairs); brokers quote fractional pips (5th / 3rd decimal). Standard lot 100,000 base units (mini 10k, micro 1k). Pip value per standard lot = 10 units of the quote currency (USD 10 for xxx/USD; JPY 1,000 for xxx/JPY).",
+   "settlement_rollover": "Spot settles T+2 (T+1 for USD/CAD, USD/TRY, USD/PHP, USD/RUB). Retail positions roll at 17:00 New York with a financing (swap) credit/debit from the interest-rate differential plus markup; triple roll on Wednesday for T+2 pairs.",
+   "hours": "24 hours from Sunday 17:00 ET (Sydney open) to Friday 17:00 ET; liquidity peaks in the London/New York overlap 08:00-12:00 ET; spreads blow out around the 17:00 ET roll and on the Sunday open (gap risk).",
+   "typical_retail_spreads": "ECN-style accounts: EUR/USD 0.1-0.3 pip + commission (about $2-3.5 per 100k per side; IBKR 0.08-0.20 bp x trade value [fetched via search], historically min $2/order); spread-only accounts: EUR/USD 0.6-1.2, USD/JPY 0.7-1.4, GBP/USD 0.9-1.8, AUD/USD 0.7-1.4, EUR/GBP 0.9-1.6, exotics 15-100+ pips. Measured from verified Dukascopy ticks: EUR/USD 0.1 pip (2024-06-12 14:00 UTC), 1.0 pip (2004-06-15); GBP/USD 0.9 pip (2023-03-15 15:00 UTC); XAU/USD $0.72 (2020-03-16 stress).",
+   "regulation_us": "US retail leverage cap 50:1 majors / 20:1 others (NFA), FIFO/no-hedging rule; outside the US typically 30:1 (ESMA).",
+   "data_conventions": "ECB/central-bank rates are single daily fixings; Yahoo '=X' daily bars use a UTC day and have no volume; HistData M1 is fixed EST without DST; Dukascopy files are UTC with a 0-indexed month in the URL."
+  },
+  "commodities": {
+   "access_routes": "Futures (specs above), ETFs (GLD, SLV, USO, DBC - trade like equities, with roll drag for futures-based funds), spot benchmarks for reference only (EIA WTI/Brent/Henry Hub daily verified; World Bank monthly verified).",
+   "notes": "Spot benchmarks are not directly tradable; physical delivery risk on futures; WTI can go negative (2020-04-20) so price models must not assume positivity; LBMA fixings are blocked for scripts."
+  },
+  "calendars_and_python_libs": {
+   "exchange_calendars": "PyPI 4.13.3 released 2026-11-14 (checked this session, not installed in the repo venv). ISO MIC codes: XNYS, XNAS, XLON, XTKS, XHKG, XETR, CMES (CME Globex), IEPA (ICE), XCBF (Cboe futures); minute-level sessions, early closes, lunch breaks.",
+   "pandas_market_calendars": "PyPI 5.6.1 released 2026-11-14; builds on exchange_calendars and adds product-level CME calendars (CME_Equity, CME_Bond, CME_Agriculture, CMEGlobex_*), SIFMA bond-market holidays (SIFMAUS, SIFMAUK, SIFMAJP) - the right calendar for Treasuries/corporates, and a 24/7 calendar.",
+   "others": "holidays 0.109 (2026-11-17) for generic public holidays; QuantLib 1.44 for settlement calendars, day counts and bond schedules; ib_async 2.1.0 exposes per-contract tradingHours/liquidHours.",
+   "pitfalls": "Bond market closes when equities are open (Columbus Day, Veterans Day) and has 14:00 ET early closes; FX has no exchange calendar (use 24x5 with settlement holidays per currency); futures sessions belong to the NEXT trade date after 18:00 ET; daylight-saving mismatches between US and Europe shift overlaps for ~3 weeks a year."
+  },
+  "sources": [
+   "https://www.sec.gov/rules-regulations/fee-rate-advisories/2026-2",
+   "https://www.finra.org/rules-guidance/guidance/trading-activity-fee",
+   "https://www.interactivebrokers.com/en/pricing/commissions-home.php",
+   "https://www.cmegroup.com/markets/equities/sp/e-mini-sandp500.contractSpecs.html",
+   "https://www.cboe.com/tradable_products/vix/vix_futures/specifications/",
+   "https://www.theocc.com/",
+   "https://www.treasurydirect.gov/marketable-securities/",
+   "https://docs.alpaca.markets/docs/about-market-data-api",
+   "https://pypi.org/project/exchange-calendars/",
+   "https://pypi.org/project/pandas-market-calendars/"
+  ]
+ },
+ "gaps": [
+  "FULL historical US option chains (all underlyings, strikes, expiries; any intraday): only fragments are free - DoltHub (2019+, ~1,500 names, 3-4 expiries, no volume/OI), Kaggle optionsdx dumps (SPY 2010-2023; AAPL/QQQ/TSLA/NVDA to 2020-2022), Alpha Vantage demo (IBM only). Fix: Alpha Vantage premium (EOD chains since 2008), Massive/Polygon Options plan, Databento OPRA ($125 credit, card), ORATS/Cboe DataShop/ThetaData (paid). Going forward a daily snapshot collector (Yahoo crumb endpoint or Cboe delayed JSON) can build our own history.",
+  "Index options (SPX, VIX, NDX) historical chains: nothing free was verified (Kaggle mirrors are ETF/stock options). Fix: optionsdx.com free account (unverified), Cboe DataShop, Databento OPRA.",
+  "Expired individual futures contracts other than VX: Yahoo deletes them on expiry (ESZ25.CME -> 404), Stooq is behind a JS proof-of-work wall, CME and Barchart block scripts, EIA stopped futures in April 2024. Only unadjusted front-month '=F' splices (2000+) are free. Fix: Databento GLBX ($125 credit), Massive futures plan, Norgate/CSI/Barchart (paid), or IBKR (2 years of expired contracts, needs funded account).",
+  "Intraday US equity history beyond Yahoo's windows (1m: 30 days, 5-15m: 60 days, 1h: 730 days) and any NBBO quote/trade tick data. Fix: Alpaca paper-only key (free, email only: trades/quotes/1-min bars since 2016), Massive Basic (2 years of minute bars), paid SIP/Databento for exact NBBO.",
+  "Survivorship-bias-free equity universe (delisted tickers, point-in-time index membership): Yahoo returns 404 for LEHMQ/TWTR; iShares historical holdings endpoint returned HTML; only current constituents obtained. Fix: Tiingo or Massive free keys (delisted coverage, unverified), EODHD paid, Sharadar/Norgate/CRSP paid; SEC EDGAR for PIT fundamentals (needs a contact email in the User-Agent).",
+  "Corporate bond prices (TRACE trade-level) and municipal bonds: FINRA fixed-income API datasets need OAuth credentials (401) and the website is Cloudflare-blocked (403). Only indices/proxies are free (Moody's yields, HQM curve, 3 years of ICE BofA indices, LQD/HYG). Fix: FINRA developer credentials (entitlements unverified), academic WRDS TRACE, paid ICE/Bloomberg.",
+  "Intraday Treasury prices and pre-2010 per-CUSIP history: FedInvest gives daily EOD per CUSIP (2010 and 2025 verified, 1995 empty). Fix: CRSP Treasuries (paid), BrokerTec/Databento (paid); Treasury futures as proxy.",
+  "Intraday / tick futures and index data: only Yahoo's recent windows; Dukascopy index/commodity/stock CFD files returned 503 on every attempt (FX and gold ticks did verify). Fix: OANDA practice token (non-US accounts get CFDs), Databento.",
+  "LBMA gold/silver fixings (Cloudflare 403; removed from FRED) and Stooq's whole catalogue (anti-bot wall): use GC=F, Dukascopy XAUUSD, World Bank monthly instead.",
+  "Individual money-market instruments (CP, CDs, repo by collateral/CUSIP) and money-fund yields by fund: only aggregate rates (SOFR, EFFR, tri-party repo, CP indices) are free.",
+  "Borrow rates / hard-to-borrow lists for realistic short-selling costs: none free with history (IBKR publishes current rates to account holders).",
+  "Authoritative, machine-readable contract specs and margins: CME site blocks scripts; margins in this file are from third-party pages (ES only). Fix: IBKR contract details via API (account) or manual capture from CME clearing advisories."
+ ]
+}

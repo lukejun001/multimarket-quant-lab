@@ -1,0 +1,115 @@
+{
+ "data": {
+  "adapter": "hyperliquid",
+  "checked_at": "2026-11-21T06:45:11Z",
+  "checks": [
+   {
+    "end": "2025-01-01",
+    "first_ts": "2024-01-01T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2024-12-31T00:00:00+00:00",
+    "ok": true,
+    "rows": 366,
+    "sha256": "3e261000b0a0978e4381f8ec936f0fc4c8206487514a8e92d62397125c6dae62",
+    "start": "2024-01-01",
+    "symbol": "BTC"
+   },
+   {
+    "end": "2024-06-15",
+    "first_ts": "2024-06-01T00:00:00.073000+00:00",
+    "interval": "native",
+    "kind": "funding",
+    "last_ts": "2024-06-14T23:00:00.080000+00:00",
+    "ok": true,
+    "rows": 336,
+    "sha256": "93fb6d10fca31e5050f68e69509b1af90ccdefbe595989f2af997a6b1a43b582",
+    "start": "2024-06-01",
+    "symbol": "ETH"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "vector"
+  ],
+  "n_periods": 365,
+  "n_trades": 685,
+  "ok": true,
+  "ran_at": "2026-11-21T06:45:12Z",
+  "seconds": 1.7,
+  "summary": {
+   "comparison": {
+    "funding_carry_net": {
+     "annual_turnover": 22.37078223202652,
+     "funding_paid": -150697.4974521036,
+     "max_drawdown": -0.5705677581525739,
+     "sharpe": -0.8395480173666684,
+     "total_return": -0.4496904078013214
+    },
+    "hold_perps_ignoring_funding": {
+     "annual_turnover": 0.9982017009110116,
+     "max_drawdown": -0.3565376729292268,
+     "sharpe": 1.2809597403291169,
+     "total_return": 0.7457214606877434
+    },
+    "hold_perps_with_real_funding": {
+     "annual_turnover": 0.9982017009110116,
+     "funding_paid": 332544.8028017318,
+     "max_drawdown": -0.4605319138456748,
+     "sharpe": 0.8590317582212446,
+     "total_return": 0.4131766578860161
+    }
+   },
+   "costs": {
+    "borrow": 0.0,
+    "fees": 7665.322764497158,
+    "financing": 0.0,
+    "funding": -150697.4974521036,
+    "spread_slippage_impact": 8912.882556095885
+   },
+   "engines": [
+    "vector"
+   ],
+   "fidelity": "bars",
+   "funding_facts": {
+    "btc_funding_paid_by_a_long_over_the_window": 0.24203040030000003,
+    "btc_hourly_payments_in_window": 8783,
+    "btc_share_of_hours_with_positive_funding": 0.9614027097802573
+   },
+   "instruments": [
+    "hyperliquid:BTC",
+    "hyperliquid:ETH"
+   ],
+   "market": "crypto_perp",
+   "metrics": {
+    "annual_turnover": 22.37078223202652,
+    "avg_gross_exposure": 0.9275958233556609,
+    "cagr": -0.4496904078013214,
+    "calmar": -0.788145494335961,
+    "hit_rate": 0.479108635097493,
+    "kurtosis": 6.598762906580965,
+    "max_drawdown": -0.5705677581525739,
+    "n_periods": 365,
+    "psr_vs_zero": 0.198156301066663,
+    "sharpe": -0.8395480173666684,
+    "sharpe_per_period": -0.043943951645289844,
+    "skew": -0.5874818394461416,
+    "sortino": -1.0799344862933022,
+    "total_cost_frac_of_capital": -0.13411929213151055,
+    "total_return": -0.4496904078013214,
+    "unfilled_turnover": 0.0,
+    "volatility": 0.5370283414788537,
+    "years": 1.0
+   },
+   "n_trades": 685,
+   "window": {
+    "end": "2025-01-01",
+    "interval": "1d",
+    "start": "2024-01-01"
+   }
+  }
+ }
+}

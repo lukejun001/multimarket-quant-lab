@@ -1,0 +1,186 @@
+{
+ "data": {
+  "adapter": "energy_charts",
+  "checked_at": "2026-11-21T06:41:36Z",
+  "checks": [
+   {
+    "end": "2022-09-01",
+    "first_ts": "2022-08-01T00:00:00+00:00",
+    "interval": "1h",
+    "kind": "curve",
+    "last_ts": "2022-08-31T23:00:00+00:00",
+    "ok": true,
+    "rows": 744,
+    "sha256": "3468d10b70766fefb4853ceec178cecfdde27279e64bc3e2755870ff06d2b943",
+    "start": "2022-08-01",
+    "symbol": "DE-LU"
+   },
+   {
+    "end": "2025-10-03",
+    "first_ts": "2025-09-29T00:00:00+00:00",
+    "interval": "native",
+    "kind": "curve",
+    "last_ts": "2025-10-02T23:45:00+00:00",
+    "ok": true,
+    "rows": 246,
+    "sha256": "941528b7883146c66f3633034a0650aed18d21f1f8ff2bf2016e274762d8c2fc",
+    "start": "2025-09-29",
+    "symbol": "FR"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "spread"
+  ],
+  "n_periods": 2535,
+  "n_trades": 5070,
+  "ok": true,
+  "ran_at": "2026-11-21T06:42:08Z",
+  "seconds": 2.2,
+  "summary": {
+   "assumptions": {
+    "battery": "1 MW / 2 MWh, one cycle a day",
+    "capital_eur": 500000.0,
+    "cost_per_paired_mwh_eur": 5.0925,
+    "degradation_eur_per_mwh_charged": 5.0,
+    "exchange_and_clearing_fee_eur_per_mwh_per_leg": 0.05,
+    "not_modelled": "grid fees, levies, taxes, imbalance, capex, market access (licensed participants only)",
+    "round_trip_efficiency": 0.85
+   },
+   "attribution": "Bundesnetzagentur | SMARD.de, via Energy-Charts.info (Fraunhofer ISE)",
+   "comparison": {
+    "no_look_ahead_net": {
+     "fees_and_degradation_eur": 25819.0,
+     "mwh_charged": 5070.0,
+     "pnl_per_mwh_charged_eur": 49.1,
+     "share_of_profitable_days": 0.9361,
+     "total_pnl_eur": 248940.0,
+     "worst_day_pair_eur": -175.76
+    },
+    "no_look_ahead_no_fees_no_degradation": {
+     "fees_and_degradation_eur": 0.0,
+     "mwh_charged": 5070.0,
+     "pnl_per_mwh_charged_eur": 54.19,
+     "share_of_profitable_days": 0.9736,
+     "total_pnl_eur": 274759.0,
+     "worst_day_pair_eur": -165.58
+    },
+    "perfect_foresight_net_UPPER_BOUND_NOT_ACHIEVABLE": {
+     "fees_and_degradation_eur": 25819.0,
+     "mwh_charged": 5070.0,
+     "pnl_per_mwh_charged_eur": 59.75,
+     "share_of_profitable_days": 0.9905,
+     "total_pnl_eur": 302946.0,
+     "worst_day_pair_eur": -21.3
+    },
+    "share_of_upper_bound_captured": 0.8217
+   },
+   "costs": {
+    "fees": 25818.975,
+    "spread_slippage_impact": 0.0
+   },
+   "data": [
+    {
+     "fetched_at": "2026-11-21T00:58:02Z",
+     "first_ts": "2019-01-01T00:00:00+00:00",
+     "last_ts": "2025-12-31T23:00:00+00:00",
+     "rows": 61368,
+     "sha256": "be08ff628ab9ce269b7d1ab93ad664498232ec36d8f6147859a0cfc1dbfdd869",
+     "symbol": "DE-LU"
+    }
+   ],
+   "days": {
+    "in_window": 2558,
+    "most_common_charge_hours_local": [
+     3,
+     14,
+     13
+    ],
+    "most_common_discharge_hours_local": [
+     19,
+     20,
+     18
+    ],
+    "skipped_clock_change_or_incomplete": 16,
+    "traded": 2535
+   },
+   "engines": [
+    "spread"
+   ],
+   "fidelity": "settlement",
+   "instrument": "energy_charts:DE-LU",
+   "license": "CC BY 4.0 (creativecommons.org/licenses/by/4.0) from Bundesnetzagentur | SMARD.de",
+   "market": "power",
+   "metrics": {
+    "cagr": 0.059902467021339945,
+    "calmar": 185.4004355903932,
+    "gross_pnl": 274758.74399999995,
+    "hit_rate": 0.936094674556213,
+    "kurtosis": 12.74999362036286,
+    "max_drawdown": -0.0003230977685170222,
+    "n_periods": 2535,
+    "period_win_rate": 0.936094674556213,
+    "pnl_per_unit": 49.100546153846146,
+    "psr_vs_zero": 1.0,
+    "ruined": false,
+    "sharpe": 16.685661852294484,
+    "sharpe_per_period": 0.873367457774187,
+    "skew": 2.3124772454139833,
+    "sortino": 89.53775108498503,
+    "total_pnl": 248939.76899999962,
+    "total_return": 0.4978795379999912,
+    "units_traded": 5070.0,
+    "volatility": 0.003487281731527995,
+    "worst_period_pnl": -175.7625,
+    "years": 6.945
+   },
+   "n_trades": 5070,
+   "pnl_eur_by_year": {
+    "2019": {
+     "no_look_ahead_net": 6785.0,
+     "perfect_foresight_net_NOT_ACHIEVABLE": 10098.0
+    },
+    "2020": {
+     "no_look_ahead_net": 9089.0,
+     "perfect_foresight_net_NOT_ACHIEVABLE": 12336.0
+    },
+    "2021": {
+     "no_look_ahead_net": 26340.0,
+     "perfect_foresight_net_NOT_ACHIEVABLE": 33783.0
+    },
+    "2022": {
+     "no_look_ahead_net": 67262.0,
+     "perfect_foresight_net_NOT_ACHIEVABLE": 84477.0
+    },
+    "2023": {
+     "no_look_ahead_net": 37652.0,
+     "perfect_foresight_net_NOT_ACHIEVABLE": 44881.0
+    },
+    "2024": {
+     "no_look_ahead_net": 46952.0,
+     "perfect_foresight_net_NOT_ACHIEVABLE": 54746.0
+    },
+    "2025": {
+     "no_look_ahead_net": 54860.0,
+     "perfect_foresight_net_NOT_ACHIEVABLE": 62625.0
+    }
+   },
+   "price_facts": {
+    "hours_below_zero": 2051,
+    "max_eur_mwh": 936.28,
+    "mean_2020": 30.47,
+    "mean_aug_2022": 465.18,
+    "min_eur_mwh": -500.0
+   },
+   "rows": 61368,
+   "window": {
+    "end": "2026-01-01",
+    "interval": "1h",
+    "start": "2019-01-01"
+   }
+  }
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "data": {
+  "adapter": "eve_online",
+  "checked_at": "2026-11-21T06:42:27Z",
+  "checks": [
+   {
+    "end": "2026-11-01",
+    "first_ts": "2026-01-01T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2026-10-31T00:00:00+00:00",
+    "ok": true,
+    "rows": 304,
+    "sha256": "303daa2c25f698fd1a8e6a1133194baed8dbaaf488a310d83ac341cf7574a3bd",
+    "start": "2026-01-01",
+    "symbol": "10000002:34"
+   },
+   {
+    "end": "2026-11-01",
+    "first_ts": "2026-06-01T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2026-10-31T00:00:00+00:00",
+    "ok": true,
+    "rows": 153,
+    "sha256": "5540d78899c4a6a32a9dfdb0550e59a95a3578dfe2afddf1fda0071b3c5b5ca1",
+    "start": "2026-06-01",
+    "symbol": "19000001:44992"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "vector"
+  ],
+  "n_periods": 395,
+  "n_trades": 959,
+  "ok": true,
+  "ran_at": "2026-11-21T06:42:28Z",
+  "seconds": 8.0,
+  "summary": {
+   "broker_fee_and_sales_tax_isk": {
+    "base_rates": 7397744221.0,
+    "max_skills": 4312326601.0
+   },
+   "capital_isk": 10000000000.0,
+   "comparison": {
+    "buy_and_hold_net_base_rates": {
+     "annual_turnover": 0.8370704348634167,
+     "cagr": -0.2976664357385165,
+     "max_drawdown": -0.34042187474824603,
+     "sharpe": -1.3260818749387346,
+     "total_return": -0.31777040609883445
+    },
+    "ts_momentum_frictionless": {
+     "annual_turnover": 22.03569962723705,
+     "cagr": -0.06398053006664861,
+     "max_drawdown": -0.08891942795098151,
+     "sharpe": -0.5956054377314923,
+     "total_return": -0.06905347350783897
+    },
+    "ts_momentum_net_base_rates": {
+     "annual_turnover": 21.991294372420587,
+     "cagr": -0.8045120917978248,
+     "max_drawdown": -0.829055244394513,
+     "sharpe": -11.115192162206942,
+     "total_return": -0.829055244394513
+    },
+    "ts_momentum_net_max_skills": {
+     "annual_turnover": 21.973413580554407,
+     "cagr": -0.5269304185582538,
+     "max_drawdown": -0.5551572340640675,
+     "sharpe": -6.749548538401699,
+     "total_return": -0.5551572340640675
+    }
+   },
+   "cost_model": {
+    "fee_bps": 675.0,
+    "impact_coeff": 0.03,
+    "max_participation": 0.05,
+    "min_fee": 100.0,
+    "notes": "Published facts: sales tax 7.5000% of each sale (base rate, no skills; base 7.5 % since 2025-03-12, 4 % before; Accounting cuts it 11 % per level to 3.375 %), paid by the seller - charged here as half per side because the engine fee hook has no trade direction; broker fee 3.00% of every order placed (base NPC-station rate, no skills or standings; base 3 %, Broker Relations and standings reduce it to a floor of 1 %; minimum 100 ISK). These are the base, unskilled rates: the conservative default. Assumptions: every trade is a limit order filled at the day's average price (no spread crossed), at most 5 % of the day's real volume, sqrt impact 0.03. Ignored: relist fees when an order is modified (half the broker fee again by default), the 0.5 % SCC surcharge and owner fees in player structures, hauling and its risk. No short selling exists. Prices are ISK; converting ISK to real money breaks the game's rules, so results are research/sandbox numbers for a market that is genuinely tradable in-game.",
+    "settlement": "T+0 (items delivered in the order's station; moving them elsewhere means hauling)",
+    "sources": [
+     "https://wiki.eveuniversity.org/Tax",
+     "https://wiki.eveuniversity.org/Trading",
+     "https://www.eveonline.com/news/view/patch-notes-version-22-02",
+     "https://esi.evetech.net/ui/"
+    ]
+   },
+   "costs": {
+    "borrow": 0.0,
+    "fees": 7397744221.2163925,
+    "financing": 0.0,
+    "funding": 0.0,
+    "spread_slippage_impact": 398987538.0124574
+   },
+   "currency": "ISK (in-game; not convertible to money under the game's rules)",
+   "data": [
+    {
+     "fetched_at": "2026-11-21T01:03:02Z",
+     "first_ts": "2025-10-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 396,
+     "sha256": "ea92b57fe702e18a04f1adb03366a591a8dfb7d2b88d85b8eb81b86468cf39d6",
+     "symbol": "19000001:44992"
+    },
+    {
+     "fetched_at": "2026-11-21T01:03:02Z",
+     "first_ts": "2025-10-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 396,
+     "sha256": "a8e2a2db0b0849d8a8a84ce4073634e45b808adb895f9c83567999a0be9bd138",
+     "symbol": "10000002:34"
+    },
+    {
+     "fetched_at": "2026-11-21T01:03:03Z",
+     "first_ts": "2025-10-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 396,
+     "sha256": "939316f183bac56da5c03eea06f9f9f33d6611b8d9f7745e5530f166a1b326de",
+     "symbol": "10000002:35"
+    },
+    {
+     "fetched_at": "2026-11-21T01:03:03Z",
+     "first_ts": "2025-10-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 396,
+     "sha256": "a3f229a1466fa7848f95191b7118beb9fa796bc09bb7609415a8ef4f4380c903",
+     "symbol": "10000002:36"
+    },
+    {
+     "fetched_at": "2026-11-21T01:03:04Z",
+     "first_ts": "2025-10-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 396,
+     "sha256": "fa1d277865115dc4bb9cdb3a79024c2383e3d2cbf8739393a3783dfa94749819",
+     "symbol": "10000002:37"
+    },
+    {
+     "fetched_at": "2026-11-21T01:03:04Z",
+     "first_ts": "2025-10-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 396,
+     "sha256": "9e78f8898990c942a71f7ff26b0d37399ec1e772dc7a8b9730f0062721de2866",
+     "symbol": "10000002:38"
+    },
+    {
+     "fetched_at": "2026-11-21T01:03:04Z",
+     "first_ts": "2025-10-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 396,
+     "sha256": "785c245a94f0336ec05f58227531f1e3e934e3a66f553a2938593fc9d1886864",
+     "symbol": "10000002:39"
+    },
+    {
+     "fetched_at": "2026-11-21T01:03:05Z",
+     "first_ts": "2025-10-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 396,
+     "sha256": "c0d68408c9733774ff5ade03b54c695064c5c90875be6e40d8b591ce188b73b5",
+     "symbol": "10000002:40"
+    },
+    {
+     "fetched_at": "2026-11-21T01:03:05Z",
+     "first_ts": "2025-10-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 396,
+     "sha256": "56fcf992292e1f784b11bbb1c4d311f68926579e2359d2f89986f01d31a6a365",
+     "symbol": "10000002:11399"
+    }
+   ],
+   "engines": [
+    "vector"
+   ],
+   "fee_bps_per_side": {
+    "base_rates": 675.0,
+    "max_skills": 268.75
+   },
+   "fidelity": "bars",
+   "instruments": {
+    "eve_online:10000002:11399": "Morphite (The Forge)",
+    "eve_online:10000002:34": "Tritanium (The Forge)",
+    "eve_online:10000002:35": "Pyerite (The Forge)",
+    "eve_online:10000002:36": "Mexallon (The Forge)",
+    "eve_online:10000002:37": "Isogen (The Forge)",
+    "eve_online:10000002:38": "Nocxium (The Forge)",
+    "eve_online:10000002:39": "Zydrine (The Forge)",
+    "eve_online:10000002:40": "Megacyte (The Forge)",
+    "eve_online:19000001:44992": "PLEX (GPMR-01)"
+   },
+   "market": "virtual_economy",
+   "metrics": {
+    "annual_turnover": 21.991294372420587,
+    "avg_gross_exposure": 0.2584819868286167,
+    "cagr": -0.8045120917978248,
+    "calmar": -0.9703962398614185,
+    "hit_rate": 0.23795180722891565,
+    "kurtosis": 6.2588911276577806,
+    "max_drawdown": -0.829055244394513,
+    "n_periods": 395,
+    "psr_vs_zero": 0.0,
+    "sharpe": -11.115192162206942,
+    "sharpe_per_period": -0.5817957481886357,
+    "skew": -1.3500038563903793,
+    "sortino": -11.587592194965199,
+    "total_cost_frac_of_capital": 0.779673175922885,
+    "total_return": -0.829055244394513,
+    "unfilled_turnover": 0.0,
+    "volatility": 0.14555969067318628,
+    "years": 1.082
+   },
+   "n_trades": 959,
+   "rows": 395,
+   "unfilled_turnover": 0.0,
+   "window": {
+    "end": "2026-11-01",
+    "interval": "1d",
+    "start": "2025-10-01"
+   }
+  }
+ }
+}

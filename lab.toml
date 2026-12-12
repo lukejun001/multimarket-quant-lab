@@ -1,0 +1,105 @@
+# What the lab works on right now. Edit and re-run; nothing else needs changing. Read by src/mqlab/settings.py.
+
+[research]
+# The holding horizon new ideas are confined to.
+#   "intraday"  day trading: only universes with bars shorter than a day, and an idea is only "promising" if it holds
+#               positions for less than a day on average
+#   "daily"     only universes with daily bars
+#   "any"       no restriction
+# "any" since 2026-12-04 (the owner lifted the day-trading requirement): of 22 day-trading ideas none was promising,
+# and everything that has passed here holds for days.
+horizon = "any"
+
+# Only propose on markets where the whole chain works today: recent bars, tradable instruments, and a live two-sided
+# quote for the forward (paper) test. A universe that fails the probe is left out and the reason is shown by
+# `python -m mqlab universes`.
+testable_only = true
+
+# Ideas must be new. A proposal is rejected (and the model told which earlier idea it repeats) when its description is
+# this similar to one already tried (0 = unrelated, 1 = same words), or when the model, shown the closest earlier ideas,
+# judges it to be the same mechanism on the same market.
+novelty_similarity = 0.60
+novelty_llm_check = true
+
+# The scheduled research run (`python -m mqlab daily`, called every hour by the task that `python -m mqlab schedule
+# install` creates). Every hour it runs `ideas_per_run` ideas from proposal to verdict, until `max_ideas_per_day` have
+# been judged that UTC day. Only models that cost nothing per call belong in `free_models`. They are tried in order;
+# when none answers (an allowance is used up, a service is down) nothing is spent and the next hour tries again, which
+# is what keeps the lab inside the free allowances. One run takes 10 to 60 minutes, so the hourly task fits roughly
+# 24 to 70 ideas into a day the machine is awake for; the limit is a ceiling, not a target.
+ideas_per_run = 3
+max_ideas_per_day = 3       # was 48 until 2026-12-09: every idea judged raises the bar for the next one on the same assets,
+                            # and 86 ideas in six days found nothing. One run of three a day until research quality improves.
+# How many of the open universes each proposal is offered, drawn at random with the least-researched most likely
+# (0 = all). A short list keeps the model's instructions short, and spreading ideas over markets keeps the count of
+# trials on any one instrument, which every later idea there has to beat, from running away.
+universes_per_round = 6
+# Code that would spend more than this share of the account a year on fees and spreads is sent back to its author
+# before it is backtested (0 = no limit). Six of the first nineteen model-written ideas failed this way and said
+# nothing about the idea behind them.
+max_cost_per_year = 0.25
+
+# Costs against the size of the moves an idea could capture. A universe is closed to new ideas when one round trip
+# (in and out, at the venue and account size in [costs]) costs more than this share of the typical move of one bar
+# there. Above about half, the ledger shows costs deciding every result: hourly and 15-minute crypto at market-order
+# prices lost on every idea tried. `python -m mqlab universes` shows each universe's figure. 0 switches the check off.
+max_cost_to_move = 0.5
+# Ordered by the Artificial Analysis Intelligence Index (artificialanalysis.ai/leaderboards/models, read 2026-12-04;
+# the owner asked for that ranking to decide). The number is the score of the variant listed there (often its highest
+# reasoning setting, which a free endpoint may not serve). Until this date the lab used Nemotron 3 Ultra first, which
+# scores 12. Each model below answered a test call from this machine on 2026-12-04. Left out: MiniMax M3.1 Flash on
+# NVIDIA (29, timed out), everything behind OpenCode's AIHubMix provider (it now allows an unfunded account ten calls),
+# Nemotron 3.5 Lightning (6). OpenCode Go's DeepSeek V4 Pro (23) is a paid subscription and scores below four of these.
+free_models = [
+  "nvidia:moonshotai/kimi-k3.1-pro",                         # 47  NVIDIA's free tier, called directly
+  "opencode:opencode/deepseek-v4.1-flash-free",              # 32  OpenCode's free models. Free up to a daily allowance: past it OpenCode
+                                                             #     answers "billed from your balance ..." (seen 2026-12-04). The owner
+                                                             #     allows the free allowance and nothing billed (2026-12-09). The lab
+                                                             #     stops asking a model for the rest of the UTC day once it says that,
+                                                             #     and asks again the next day. The lab cannot see or block billing if
+                                                             #     the account ever holds a balance or an automatic top-up, so KEEP THE
+                                                             #     OPENCODE BALANCE AT ZERO and auto top-up off.
+  "nvidia:z-ai/glm-5.3-flash",                               # 28
+  "opencode:opencode/mimo-v2.6-flash-free",                  # 27
+]
+# Taken out on 2026-12-09: nvidia:mistralai/mistral-large-4-1t-a52b (tried about 16 times by the schedule, never produced a judged
+# idea) and nvidia:nvidia/nemotron-3-ultra-550b-a55b (8 of its 14 ideas ended in errors).
+
+[forward]
+# How often the scheduled task steps the forward tests, in minutes. A step that finds no new completed bar costs nothing.
+schedule_minutes = 15
+# Forward marks needed before a forward test is compared with its backtest.
+min_marks = 20
+
+[costs]
+# Where trades would really be placed. Each name is one venue's published fee schedule for a new account (no volume
+# discount). Change a name and every backtest and paper fill is charged that venue's fees instead; nothing is looked
+# up live, so a venue changing its prices means editing the constants in the adapter it names.
+#   us_equities  "alpaca"      no commission; SEC and audit-trail fees passed through, about 0.1 bp a trade
+#                "ibkr_fixed"  $0.005 a share, $1 minimum an order
+#   crypto_spot  "binance_us"  0.019 % taker fee; a thin order book, charged as measured for the account size below.
+#                              Closed to residents of some states (New York and Texas among them);
+#                              check yours (read 2026-12-03).
+#                "binance"     0.10 % taker fee on the deep global book, which is not open to US residents
+# Perpetual swaps (Hyperliquid, Binance futures) are charged their own venue's schedule. Neither accepts US residents.
+us_equities = "alpaca"
+crypto_spot = "binance_us"
+
+# The size of the account, in dollars. Backtests and new paper accounts are run at this size because cost depends on
+# it: a minimum fee weighs on a small account, a thin order book and market impact on a large one. A result describes
+# an account of about this size and no larger. 50,000 is a working figure, not the owner's balance: large enough that
+# a long-short book of 40 stocks can hold whole shares of each, small enough that these markets do not notice it.
+account_size = 50000
+
+[access]
+# Venues where the owner cannot open an account. An entry is an adapter id (everything there) or a pattern on
+# instrument ids ("okx:*-SWAP": that venue's perpetual swaps only). No idea is proposed on them and none is promoted to
+# a forward test automatically, because a result that cannot be traded is not a result. The owner is a US resident:
+#   hyperliquid, binance_futures   do not accept US residents (checked 2026-12-03)
+#   deribit                        US residents cannot open an account there. Since a CFTC letter of 2026-05-29 its
+#                                  contracts can be reached through Coinbase's futures arm, a different account with
+#                                  its own fees, which this lab does not model (secondary sources, read 2026-12-04)
+#   okx:*-SWAP                     OKX's US arm is spot only; its perpetual swaps are closed to US customers
+#                                  (secondary sources, read 2026-12-04). OKX spot stays open here, charged at the
+#                                  global exchange's fees; whether OKX US serves your state has not been checked.
+closed_venues = ["hyperliquid", "binance_futures", "deribit", "okx:*-SWAP"]

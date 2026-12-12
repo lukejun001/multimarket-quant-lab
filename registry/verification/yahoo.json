@@ -1,0 +1,242 @@
+{
+ "data": {
+  "adapter": "yahoo",
+  "checked_at": "2026-11-21T06:46:40Z",
+  "checks": [
+   {
+    "end": "2024-01-01",
+    "first_ts": "2023-01-03T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2023-12-29T00:00:00+00:00",
+    "ok": true,
+    "rows": 250,
+    "sha256": "32adcda0812fc2b8a1d6fcbf505740f1027fb0385d829ecb1f291f44017b1d60",
+    "start": "2023-01-01",
+    "symbol": "SPY"
+   },
+   {
+    "end": "2020-10-01",
+    "first_ts": "2020-08-03T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2020-09-30T00:00:00+00:00",
+    "ok": true,
+    "rows": 42,
+    "sha256": "8a2b504ba2fa45220a5d9b01929f8cb0647c55c5daa9e1b900bd816e5f3ad80e",
+    "start": "2020-08-01",
+    "symbol": "AAPL"
+   },
+   {
+    "end": "2020-04-01",
+    "first_ts": "2020-03-02T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2020-03-31T00:00:00+00:00",
+    "ok": true,
+    "rows": 22,
+    "sha256": "e7a0c0ce3ab3c7a7d6159f5aa47ffa0487ea0a6a3f638d56568b86605d46df30",
+    "start": "2020-03-01",
+    "symbol": "^GSPC"
+   },
+   {
+    "end": "2022-10-01",
+    "first_ts": "2022-09-01T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2022-09-30T00:00:00+00:00",
+    "ok": true,
+    "rows": 22,
+    "sha256": "dcd5de29417b85ec3386e5818278971d86d8ceb4c59b13e101eb79a325d7fa17",
+    "start": "2022-09-01",
+    "symbol": "EURUSD=X"
+   },
+   {
+    "end": "2024-03-01",
+    "first_ts": "2024-01-02T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2024-02-29T00:00:00+00:00",
+    "ok": true,
+    "rows": 41,
+    "sha256": "2c02cdae4755cafe91e353a5054396e204ad89348d75bcb36e681e3c2cd04f73",
+    "start": "2024-01-01",
+    "symbol": "ES=F"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "vector"
+  ],
+  "n_periods": 3773,
+  "n_trades": 35028,
+  "ok": true,
+  "ran_at": "2026-11-21T06:46:41Z",
+  "seconds": 12.6,
+  "summary": {
+   "costs": {
+    "borrow": 12642.27728513583,
+    "fees": 49443.86656532933,
+    "financing": 2.613403186871051,
+    "funding": 0.0,
+    "spread_slippage_impact": 119360.44910260374
+   },
+   "data": [
+    {
+     "first_ts": "2010-01-04T00:00:00+00:00",
+     "last_ts": "2024-12-31T00:00:00+00:00",
+     "rows": 3774,
+     "sha256": "ce57968b1a3c70afc3dc933e2dd866c589a77ed3665e5d390e09ed4b7c8ec686",
+     "symbol": "SPY"
+    },
+    {
+     "first_ts": "2010-01-04T00:00:00+00:00",
+     "last_ts": "2024-12-31T00:00:00+00:00",
+     "rows": 3774,
+     "sha256": "39b43d3a8a96a6cf2fe7a3cd39add0f9799040b7ee7f4e88595ff4de9693f986",
+     "symbol": "QQQ"
+    },
+    {
+     "first_ts": "2010-01-04T00:00:00+00:00",
+     "last_ts": "2024-12-31T00:00:00+00:00",
+     "rows": 3774,
+     "sha256": "44c1cf26fe32c90a2020bb505e9965989a52e46ba0f40481894c2cbc4a2243c5",
+     "symbol": "IWM"
+    },
+    {
+     "first_ts": "2010-01-04T00:00:00+00:00",
+     "last_ts": "2024-12-31T00:00:00+00:00",
+     "rows": 3774,
+     "sha256": "b1be22e2f3bc781b42afcf141680a977a836dcd52c7b409909f5791cf3a1135b",
+     "symbol": "EFA"
+    },
+    {
+     "first_ts": "2010-01-04T00:00:00+00:00",
+     "last_ts": "2024-12-31T00:00:00+00:00",
+     "rows": 3774,
+     "sha256": "03ad0785da721c4536b3453286dc9934716e5184b872a8b57e5377040115fe06",
+     "symbol": "EEM"
+    },
+    {
+     "first_ts": "2010-01-04T00:00:00+00:00",
+     "last_ts": "2024-12-31T00:00:00+00:00",
+     "rows": 3774,
+     "sha256": "74fa05c616911cb7e9d2e0d8c8f4a5881dc56a8cacfbee34b932fe996e6f35fd",
+     "symbol": "TLT"
+    },
+    {
+     "first_ts": "2010-01-04T00:00:00+00:00",
+     "last_ts": "2024-12-31T00:00:00+00:00",
+     "rows": 3774,
+     "sha256": "bf1cecf7780b2a71283aef2c6f029d47e0cc4b2282e4f3b59dca49a56b3a1d7a",
+     "symbol": "IEF"
+    },
+    {
+     "first_ts": "2010-01-04T00:00:00+00:00",
+     "last_ts": "2024-12-31T00:00:00+00:00",
+     "rows": 3774,
+     "sha256": "c288c6b840a7e5c31f72e7c6de8782aacb77f685f29de84bd4558d56e594fe38",
+     "symbol": "LQD"
+    },
+    {
+     "first_ts": "2010-01-04T00:00:00+00:00",
+     "last_ts": "2024-12-31T00:00:00+00:00",
+     "rows": 3774,
+     "sha256": "2c68fb3f088d0a46c3e5c74daff8df3ccf15cde71388f4633a4db7bce6a210e9",
+     "symbol": "GLD"
+    },
+    {
+     "first_ts": "2010-01-04T00:00:00+00:00",
+     "last_ts": "2024-12-31T00:00:00+00:00",
+     "rows": 3774,
+     "sha256": "18e1b42f5f36828db9113cdae780ece8c16734d88eafdbc23d070e53e90851aa",
+     "symbol": "VNQ"
+    }
+   ],
+   "engines": [
+    "vector"
+   ],
+   "etfs": {
+    "buy_and_hold_net": {
+     "annual_turnover": 0.06676008729826059,
+     "cagr": 0.09228039949386169,
+     "max_drawdown": -0.2820078396896931,
+     "n_trades": 10,
+     "sharpe": 0.7702638967919359,
+     "total_costs": 452.899965537783,
+     "total_return": 2.749274776978762
+    },
+    "vol_target_trend_frictionless": {
+     "annual_turnover": 20.869567608917723,
+     "cagr": 0.027100809993408914,
+     "max_drawdown": -0.09408381425737566,
+     "n_trades": 35029,
+     "sharpe": 0.5257140039232434,
+     "total_costs": 0.0,
+     "total_return": 0.49235962312659076
+    },
+    "vol_target_trend_net": {
+     "annual_turnover": 20.86842727525566,
+     "cagr": 0.01623445253433231,
+     "max_drawdown": -0.10604544011625372,
+     "n_trades": 35028,
+     "sharpe": 0.32725010840283697,
+     "total_costs": 181449.20635625577,
+     "total_return": 0.27266599378643974
+    }
+   },
+   "fidelity": "bars",
+   "futures_momentum_net": {
+    "annual_turnover": 12.679738626198573,
+    "cagr": 0.03039440038494612,
+    "caveat": "continuous front month, not roll-adjusted",
+    "max_drawdown": -0.2503104966723593,
+    "n_trades": 26120,
+    "sharpe": 0.27356960613907405,
+    "total_costs": 84430.44312711712,
+    "total_return": 0.565451218312355
+   },
+   "fx_momentum_net": {
+    "annual_turnover": 22.27153448409926,
+    "cagr": -0.01256781002844265,
+    "caveat": "rollover interest not charged",
+    "liquidity_constrained": false,
+    "max_drawdown": -0.21520700909102464,
+    "n_trades": 20311,
+    "sharpe": -0.21250272104450094,
+    "total_costs": 67054.76870522834,
+    "total_return": -0.17809946697718781
+   },
+   "market": "etf / fx / future",
+   "metrics": {
+    "annual_turnover": 20.86842727525566,
+    "avg_gross_exposure": 0.8374541451292832,
+    "cagr": 0.01623445253433231,
+    "calmar": 0.15308958609191567,
+    "hit_rate": 0.5288803722967425,
+    "kurtosis": 6.185748662352754,
+    "max_drawdown": -0.10604544011625372,
+    "n_periods": 3773,
+    "psr_vs_zero": 0.8965626913457463,
+    "sharpe": 0.32725010840283697,
+    "sharpe_per_period": 0.020614819127448458,
+    "skew": -0.2725763676686689,
+    "sortino": 0.44458293794360254,
+    "total_cost_frac_of_capital": 0.18144920635625578,
+    "total_return": 0.27266599378643974,
+    "unfilled_turnover": 0.0,
+    "volatility": 0.05360335540902032,
+    "years": 14.972
+   },
+   "n_trades": 35028,
+   "window": {
+    "end": "2025-01-01",
+    "interval": "1d",
+    "start": "2010-01-01"
+   }
+  }
+ }
+}

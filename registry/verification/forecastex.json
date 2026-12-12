@@ -1,0 +1,162 @@
+{
+ "data": {
+  "adapter": "forecastex",
+  "checked_at": "2026-11-21T06:42:41Z",
+  "checks": [
+   {
+    "end": "2024-09-20",
+    "first_ts": "2024-08-19T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2024-09-18T00:00:00+00:00",
+    "ok": true,
+    "rows": 20,
+    "sha256": "37a13f6b594ebd3f1b8a0ea4566ba6e971914e332e6b1cc0d6163e5a63232086",
+    "start": "2024-08-19",
+    "symbol": "FF_091924_4.875"
+   },
+   {
+    "end": "2024-11-10",
+    "first_ts": null,
+    "interval": "1d",
+    "kind": "events",
+    "last_ts": null,
+    "ok": true,
+    "rows": 16,
+    "sha256": "4982ad4a10442b1fb3133b0c56a96d7c7cf8d361fb1abf4f2e2cf9e569479417",
+    "start": "2024-09-01",
+    "symbol": "FF"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "event"
+  ],
+  "n_periods": 119,
+  "n_trades": 51,
+  "ok": true,
+  "ran_at": "2026-11-21T06:42:47Z",
+  "seconds": 1.8,
+  "summary": {
+   "comparison": {
+    "favourites_frictionless": {
+     "avg_price": 0.9017647058823528,
+     "bet_win_rate": 0.9607843137254902,
+     "max_drawdown": -0.018745348219032287,
+     "n_bets": 51,
+     "roi_on_stakes": 0.06750909338672004,
+     "total_return": 0.07080581214324688
+    },
+    "favourites_net": {
+     "avg_price": 0.9017647058823528,
+     "bet_win_rate": 0.9607843137254902,
+     "max_drawdown": -0.019360145118659022,
+     "n_bets": 51,
+     "roi_on_stakes": 0.047692428823148475,
+     "total_return": 0.04958945670327597
+    },
+    "favourites_only_prices_that_printed_that_day": {
+     "avg_price": 0.8868421052631578,
+     "bet_win_rate": 0.9473684210526315,
+     "max_drawdown": -0.020000000000000018,
+     "n_bets": 19,
+     "roi_on_stakes": 0.05174541523201778,
+     "total_return": 0.01962146924074415
+    },
+    "longshots_net": {
+     "avg_price": 0.09466666666666666,
+     "bet_win_rate": 0.022222222222222223,
+     "max_drawdown": -0.5599319766789008,
+     "n_bets": 45,
+     "roi_on_stakes": -0.7863468165775225,
+     "total_return": -0.5532751568542318
+    }
+   },
+   "cost_model": {
+    "half_spread_bps": 200.0,
+    "max_participation": 0.1,
+    "notes": "Published facts: ForecastEx fee schedule = $0.01 per contract charged to both the Yes and No side at execution; IBKR adds no commission on event contracts; prices move in $0.01 steps between $0.01 and $0.99; there is no selling - a position is closed or opposed by buying the other side (use the '-NO' symbol; a negative weight on a YES series is not executable here). Measured in the exchange's pair files: until the 2026-04-30 trading day every matched pair cost YES + NO = $1.01, i.e. the exchange's cent was inside the published prices, so contracts expiring before 2026-05-01 carry no separate fee here; from 2026-05-01 pairs sum to $1.00 and the explicit fee applies. Assumptions: half-spread and the participation cap (no book data exists). Not modelled: the monthly incentive coupon paid on the closing value of positions (IBKR quotes 3.38 % APY in 2026-11), which is income, not a cost; the 250,000-contract position accountability level.",
+    "settlement": "cash, no later than the day after expiration",
+    "sources": [
+     "https://forecastex-public-data.s3.amazonaws.com/regulatory/ForecastEx_Fee_Schedule.pdf",
+     "https://forecastex.com/about/how-forecast-contracts-work",
+     "https://forecastex.com/faq",
+     "https://forecasttrader.interactivebrokers.com/en/home.php",
+     "https://forecastex-public-data.s3.amazonaws.com/pairs/"
+    ]
+   },
+   "costs": {
+    "fees": 0.0,
+    "profit_commission": 0.0,
+    "spread_slippage_impact": 192.02275214293863
+   },
+   "data": {
+    "first_settlement": "2024-09-05 12:30:00+00:00",
+    "last_settlement": "2024-12-31 14:30:00+00:00",
+    "mean_yes_price_7d_before": 0.5050925925925925,
+    "settled_contract_sides": 216,
+    "settled_contracts": 108,
+    "sides_that_traded_on_the_entry_day": 70,
+    "yes_plus_no_price": [
+     1.01
+    ],
+    "yes_resolution_rate": 0.4722222222222222
+   },
+   "engines": [
+    "event"
+   ],
+   "fidelity": "settlement",
+   "market": "prediction_market",
+   "metrics": {
+    "avg_price": 0.9017647058823528,
+    "bet_win_rate": 0.9607843137254902,
+    "cagr": 0.16003595798199455,
+    "calmar": 8.266258181492361,
+    "final_bankroll": 10495.894567032758,
+    "hit_rate": 0.8214285714285714,
+    "kurtosis": 25.972105191262937,
+    "max_drawdown": -0.019360145118659022,
+    "n_bets": 51,
+    "n_periods": 119,
+    "psr_vs_zero": 0.8741857657581785,
+    "roi_on_stakes": 0.047692428823148475,
+    "sharpe": 2.451051808829465,
+    "sharpe_per_period": 0.12829391522493572,
+    "skew": -2.9934868706991433,
+    "skipped_no_cash": 0,
+    "skipped_no_edge": 0,
+    "sortino": 0.7559281011701408,
+    "total_return": 0.04958945670327597,
+    "total_staked": 10397.762900095175,
+    "volatility": 0.06134434235055507,
+    "years": 0.326
+   },
+   "n_trades": 51,
+   "products": [
+    "FF",
+    "CPIY",
+    "CPIC",
+    "UNR",
+    "PREMP",
+    "RGDP",
+    "PCEY",
+    "PPIY",
+    "RSM",
+    "IJC",
+    "HS",
+    "BPMI",
+    "CS",
+    "USDR",
+    "OP"
+   ],
+   "rule": "buy the side priced >= 0.8 seven days before settlement; flat 2% of bankroll",
+   "window": {
+    "end": "2025-01-01",
+    "start": "2024-09-01"
+   }
+  }
+ }
+}

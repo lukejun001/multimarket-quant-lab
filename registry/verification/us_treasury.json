@@ -1,0 +1,197 @@
+{
+ "data": {
+  "adapter": "us_treasury",
+  "checked_at": "2026-11-21T06:46:05Z",
+  "checks": [
+   {
+    "end": "2020-03-14",
+    "first_ts": "2020-02-18T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2020-03-13T00:00:00+00:00",
+    "ok": true,
+    "rows": 19,
+    "sha256": "33c712377f60b90b28762d1895efeaf4d847f9116f143b7fbe8eb05911747ee8",
+    "start": "2020-02-18",
+    "symbol": "912828Z94"
+   },
+   {
+    "end": "2021-01-01",
+    "first_ts": "2020-01-02T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "curve",
+    "last_ts": "2020-12-31T00:00:00+00:00",
+    "ok": true,
+    "rows": 251,
+    "sha256": "908c7b1da97d08f3eb154381ccf8355c3e5f15d6f413bb74ce2e99d4ce848a03",
+    "start": "2020-01-01",
+    "symbol": "PAR_CURVE"
+   },
+   {
+    "end": "2023-01-01",
+    "first_ts": "2022-01-03T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "curve",
+    "last_ts": "2022-12-30T00:00:00+00:00",
+    "ok": true,
+    "rows": 249,
+    "sha256": "c8282a7993d2179dcd88a5e5f9660db7f43616e4f53f85cc14f59f41aee86b86",
+    "start": "2022-01-01",
+    "symbol": "REAL_CURVE"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "vector"
+  ],
+  "n_periods": 168,
+  "n_trades": 15,
+  "ok": true,
+  "ran_at": "2026-11-21T06:46:30Z",
+  "seconds": 1.4,
+  "summary": {
+   "a_ten_year_note_one_quarter": {
+    "actual_minus_estimate_with_carry": 0.003448229194546397,
+    "clean_price": [
+     96.0625,
+     90.8125
+    ],
+    "cusip": "91282CDY4",
+    "estimate_minus_duration_times_par_yield_change": -0.05885992568296579,
+    "estimate_with_carry": -0.05307581609392469,
+    "from": "2022-03-31",
+    "modified_duration_at_start": 8.918170558025118,
+    "note_yield_pct": [
+     2.323269458567112,
+     2.9796372410893612
+    ],
+    "par_10y_yield_pct": [
+     2.32,
+     2.98
+    ],
+    "price_return": -0.05465191932335722,
+    "security": "US Treasury Note 1.875% due 2032-02-15",
+    "to": "2022-06-30",
+    "total_return": -0.049627586899378295,
+    "total_return_through_engine_after_costs": -0.04972378671537825
+   },
+   "b_hold_the_higher_yielding_note": {
+    "comparison": {
+     "always_10_year_net": {
+      "annual_turnover": 7.4385265052580225,
+      "cagr": -0.23053195929594783,
+      "commission": 95.28274200000001,
+      "max_drawdown": -0.18205803917654262,
+      "n_trades": 5,
+      "sharpe": -2.3800196466000454,
+      "spread": 1116.5946332396366,
+      "total_return": -0.16146716336648936
+     },
+     "always_2_year_net": {
+      "annual_turnover": 22.3183554828386,
+      "cagr": -0.05684878375015945,
+      "commission": 295.272848,
+      "max_drawdown": -0.04125614530295685,
+      "n_trades": 15,
+      "sharpe": -2.411212238986876,
+      "spread": 1730.1143411859712,
+      "total_return": -0.038567822408160035
+     },
+     "rule_frictionless": {
+      "annual_turnover": 22.32142857142857,
+      "cagr": -0.1257438175721114,
+      "commission": 0.0,
+      "max_drawdown": -0.12426235764437887,
+      "n_trades": 15,
+      "sharpe": -1.6720874377062633,
+      "spread": 0.0,
+      "total_return": -0.08634714725985615
+     },
+     "rule_net_off_the_run_costs": {
+      "annual_turnover": 22.317237075967892,
+      "cagr": -0.12939994682415634,
+      "commission": 285.078042,
+      "max_drawdown": -0.12543954697365856,
+      "n_trades": 15,
+      "sharpe": -1.724163649350336,
+      "spread": 2362.52097582207,
+      "total_return": -0.08891654670200977
+     },
+     "rule_net_on_the_run_costs": {
+      "annual_turnover": 22.319729895565857,
+      "cagr": -0.1272275361959072,
+      "commission": 285.31931299999997,
+      "max_drawdown": -0.12472714291440645,
+      "n_trades": 15,
+      "sharpe": -1.6932564484858637,
+      "spread": 788.1602011080198,
+      "total_return": -0.08738942694667917
+     }
+    },
+    "first_inverted_day": "2022-04-01",
+    "share_of_days_curve_inverted": 0.5029585798816568,
+    "slope_pct_points": {
+     "end": -0.41000000000000014,
+     "min": -0.5100000000000002,
+     "start": 0.4099999999999999
+    }
+   },
+   "costs": {
+    "borrow": 0.0,
+    "fees": 285.078042,
+    "financing": 0.0,
+    "funding": 0.0,
+    "spread_slippage_impact": 2362.52097582207
+   },
+   "engines": [
+    "vector"
+   ],
+   "fedinvest_requests_made_this_run": 0,
+   "fidelity": "bars",
+   "market": "bond",
+   "metrics": {
+    "annual_turnover": 22.317237075967892,
+    "avg_gross_exposure": 0.9940827682695371,
+    "cagr": -0.12939994682415634,
+    "calmar": -1.031572179157578,
+    "hit_rate": 0.43452380952380953,
+    "kurtosis": 5.62510135779738,
+    "max_drawdown": -0.12543954697365856,
+    "n_periods": 168,
+    "psr_vs_zero": 0.07562421506536848,
+    "sharpe": -1.724163649350336,
+    "sharpe_per_period": -0.1090456838162991,
+    "skew": -0.455788988621092,
+    "sortino": -2.22508307411803,
+    "total_cost_frac_of_capital": 0.00264759901782207,
+    "total_return": -0.08891654670200977,
+    "unfilled_turnover": 0.0,
+    "volatility": 0.07856554336800008,
+    "years": 0.672
+   },
+   "n_trades": 15,
+   "price_basis": "FedInvest END OF DAY evaluated prices (not executable quotes; no volume, so no liquidity limit); returns include coupons",
+   "price_dates_used": 169,
+   "securities_used": {
+    "91282CDY4": "US Treasury Note 1.875% due 2032-02-15",
+    "91282CEA5": "US Treasury Note 1.500% due 2024-02-29",
+    "91282CEG2": "US Treasury Note 2.250% due 2024-03-31",
+    "91282CEK3": "US Treasury Note 2.500% due 2024-04-30",
+    "91282CEP2": "US Treasury Note 2.875% due 2032-05-15",
+    "91282CER8": "US Treasury Note 2.500% due 2024-05-31",
+    "91282CEX5": "US Treasury Note 3.000% due 2024-06-30",
+    "91282CFA4": "US Treasury Note 3.000% due 2024-07-31",
+    "91282CFF3": "US Treasury Note 2.750% due 2032-08-15",
+    "91282CFG1": "US Treasury Note 3.250% due 2024-08-31",
+    "91282CFN6": "US Treasury Note 4.250% due 2024-09-30"
+   },
+   "window": [
+    "2022-03-01",
+    "2022-11-01"
+   ]
+  }
+ }
+}

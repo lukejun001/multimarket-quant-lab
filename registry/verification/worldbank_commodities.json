@@ -1,0 +1,229 @@
+{
+ "data": {
+  "adapter": "worldbank_commodities",
+  "checked_at": "2026-11-21T06:46:34Z",
+  "checks": [
+   {
+    "end": "2024-01-01",
+    "first_ts": "2000-01-01T00:00:00+00:00",
+    "interval": "1M",
+    "kind": "curve",
+    "last_ts": "2023-12-01T00:00:00+00:00",
+    "ok": true,
+    "rows": 288,
+    "sha256": "292e7e72e0f6af3701e5edb728a0cf89e2064da86d44016098d750c52c4364dc",
+    "start": "2000-01-01",
+    "symbol": "CRUDE_OIL_BRENT"
+   },
+   {
+    "end": "2024-01-01",
+    "first_ts": "1960-01-01T00:00:00+00:00",
+    "interval": "1M",
+    "kind": "curve",
+    "last_ts": "2023-12-01T00:00:00+00:00",
+    "ok": true,
+    "rows": 768,
+    "sha256": "408529dcb0aa7feb752f5ad1b02be570d2386b4e5123d988c73e234efba34726",
+    "start": "1960-01-01",
+    "symbol": "GOLD"
+   },
+   {
+    "end": "2024-01-01",
+    "first_ts": "2010-01-01T00:00:00+00:00",
+    "interval": "1M",
+    "kind": "curve",
+    "last_ts": "2023-12-01T00:00:00+00:00",
+    "ok": true,
+    "rows": 168,
+    "sha256": "3c460e3b91239bd65e5a30dae25ea9233a363d8247c0e0f1839303f08767d740",
+    "start": "2010-01-01",
+    "symbol": "UREA"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "vector"
+  ],
+  "n_periods": 503,
+  "n_trades": 13279,
+  "ok": true,
+  "ran_at": "2026-11-21T06:46:37Z",
+  "seconds": 2.5,
+  "summary": {
+   "averaging_artefact": {
+    "mean_autocorrelation_of_adjacent_monthly_changes": 0.249,
+    "note": "about +0.25 is expected from time-averaging a random walk; this is why adjacent months are never used as signal and return"
+   },
+   "comparison": {
+    "equal_weight_basket_net": {
+     "cagr": 0.0479,
+     "cost_frac_of_capital": 0.2357,
+     "max_drawdown": -0.4418,
+     "n_trades": 17734,
+     "sharpe": 0.544,
+     "total_return": 6.1088,
+     "volatility": 0.0945
+    },
+    "momentum_lag0_no_costs_NOT_ACHIEVABLE_USES_MONTH_M_BEFORE_IT_IS_PUBLISHED": {
+     "cagr": 0.033,
+     "cost_frac_of_capital": 0.0,
+     "max_drawdown": -0.3301,
+     "n_trades": 13317,
+     "sharpe": 0.506,
+     "total_return": 2.9042,
+     "volatility": 0.0691
+    },
+    "momentum_lag1_net_ENTERS_PARTLY_BEFORE_PUBLICATION": {
+     "cagr": -0.0329,
+     "cost_frac_of_capital": 0.3933,
+     "max_drawdown": -0.7879,
+     "n_trades": 13323,
+     "sharpe": -0.436,
+     "total_return": -0.754,
+     "volatility": 0.0709
+    },
+    "momentum_lag2_net_of_proxy_costs": {
+     "cagr": -0.0424,
+     "cost_frac_of_capital": 0.3218,
+     "max_drawdown": -0.8647,
+     "n_trades": 13279,
+     "sharpe": -0.577,
+     "total_return": -0.837,
+     "volatility": 0.0705
+    },
+    "momentum_lag2_no_costs": {
+     "cagr": -0.0271,
+     "cost_frac_of_capital": 0.0,
+     "max_drawdown": -0.7666,
+     "n_trades": 13284,
+     "sharpe": -0.354,
+     "total_return": -0.6841,
+     "volatility": 0.0705
+    }
+   },
+   "costs": {
+    "borrow": 0.0,
+    "fees": 4655.279106110246,
+    "financing": 0.0,
+    "funding": 0.0,
+    "spread_slippage_impact": 317181.2741362982
+   },
+   "data": [
+    {
+     "fetched_at": "2026-11-21T01:28:57Z",
+     "first_ts": "1984-01-01T00:00:00+00:00",
+     "last_ts": "2025-12-01T00:00:00+00:00",
+     "rows": 504,
+     "sha256": "3724d47eeac5d0f58e97a0588ef65a3fc3bb425c7b87d0e640523f656ac07ca8",
+     "symbol": "CRUDE_OIL_BRENT"
+    },
+    {
+     "fetched_at": "2026-11-21T01:28:57Z",
+     "first_ts": "1984-01-01T00:00:00+00:00",
+     "last_ts": "2025-12-01T00:00:00+00:00",
+     "rows": 504,
+     "sha256": "3383d6e801327aa63254f624ce531db1b74b8cae7b9381ddac17907d645b1a56",
+     "symbol": "CRUDE_OIL_DUBAI"
+    },
+    {
+     "fetched_at": "2026-11-21T01:28:57Z",
+     "first_ts": "1984-01-01T00:00:00+00:00",
+     "last_ts": "2025-12-01T00:00:00+00:00",
+     "rows": 504,
+     "sha256": "396335707dee10b86d79612e581e3e1bfeb7727d8db81e98377538aeb1484382",
+     "symbol": "CRUDE_OIL_WTI"
+    }
+   ],
+   "engines": [
+    "vector"
+   ],
+   "fidelity": "bars",
+   "last_month_positions": {
+    "long": [
+     "ALUMINUM",
+     "COFFEE_ARABICA",
+     "COPPER",
+     "DAP",
+     "GOLD",
+     "NATURAL_GAS_US",
+     "PLATINUM",
+     "POTASSIUM_CHLORIDE",
+     "SILVER",
+     "TIN",
+     "TSP",
+     "UREA"
+    ],
+    "short": [
+     "COAL_AUSTRALIAN",
+     "COAL_SOUTH_AFRICAN",
+     "CRUDE_OIL_BRENT",
+     "CRUDE_OIL_DUBAI",
+     "CRUDE_OIL_WTI",
+     "LIQUEFIED_NATURAL_GAS_JAPAN",
+     "NATURAL_GAS_EUROPE",
+     "RICE_THAI_5",
+     "RUBBER_RSS3",
+     "SOYBEAN_MEAL",
+     "SUGAR_WORLD",
+     "WHEAT_US_HRW"
+    ]
+   },
+   "market": "commodity",
+   "metrics": {
+    "annual_turnover": 4.5594697806583,
+    "avg_gross_exposure": 0.9722611356292727,
+    "cagr": -0.042357757149854236,
+    "calmar": -0.04898821281089744,
+    "hit_rate": 0.42448979591836733,
+    "kurtosis": 4.136619248562486,
+    "max_drawdown": -0.8646520197289529,
+    "n_periods": 503,
+    "psr_vs_zero": 9.149761259447109e-05,
+    "sharpe": -0.5774728893856842,
+    "sharpe_per_period": -0.1667020640682679,
+    "skew": -0.15066010830101587,
+    "sortino": -0.8270398067635272,
+    "total_cost_frac_of_capital": 0.32183655324240845,
+    "total_return": -0.8370310801710641,
+    "unfilled_turnover": 0.0,
+    "volatility": 0.0704932337336711,
+    "years": 41.917
+   },
+   "momentum_lag2_net_cagr_by_decade": {
+    "1980": -0.0112,
+    "1990": -0.0466,
+    "2000": -0.0406,
+    "2010": -0.0675,
+    "2020": -0.0255
+   },
+   "n_trades": 13279,
+   "proxy_cost_bp_per_side": {
+    "liquid_future_exists": 10.0,
+    "no_liquid_future": 50.5,
+    "note": "PROXY COST, ALL ASSUMPTIONS \u2014 NOT A VENUE FEE SCHEDULE. A monthly average benchmark cannot be bought or sold. Per side: 10 bp in total (fee 0.5 bp + half-spread + slippage and roll), meant as the rough cost of carrying the exposure in a liquid front-month future (GC=F on Yahoo). Only the order of magnitude of the exchange fee is a published fact (CME fee schedule); spread, slippage and roll are assumptions, and a futures position would also earn or pay roll yield that the spot benchmark does not show."
+   },
+   "rules": {
+    "lag_months": 2,
+    "long_short_fraction": 0.3333,
+    "lookback_months": 12,
+    "publication_lag": "month M is published on or about the second business day of month M+1; do not use it before about day 5 of M+1"
+   },
+   "universe": {
+    "first_month": "1984-01-01",
+    "last_month": "2025-12-01",
+    "missing_values": 0,
+    "months": 504,
+    "series": 38
+   },
+   "what_this_is": "a SIGNAL STUDY on monthly-average benchmark values treated as research indices; NOT a tradable backtest",
+   "window": {
+    "end": "2026-01-01",
+    "interval": "1M",
+    "start": "1984-01-01"
+   }
+  }
+ }
+}

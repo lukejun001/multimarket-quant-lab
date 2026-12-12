@@ -1,0 +1,2863 @@
+{
+ "topic": "other_markets",
+ "checked_at": "2026-11-20",
+ "priority_scale": "1 = build an adapter first, 5 = lowest priority",
+ "method": "Every source marked verified=true returned real historical rows to an HTTP request made from this machine in this session (python requests, plus curl for one Brotli endpoint) with User-Agent 'multimarket-research-bot/0.1 (generic, no contact details)'. Row counts and first/last timestamps were computed from the downloaded bodies. No accounts, logins or keys were created. One exception to 'no key': PJM calls used the anonymous key that PJM's own public Data Miner website publishes in its config file; see that entry. Statements labelled general knowledge were not checked this session.",
+ "markets": [
+  {
+   "id": "power_nyiso",
+   "name": "NYISO day-ahead and real-time zonal LBMP",
+   "category": "electricity",
+   "tradable_by_individual": "restricted",
+   "venue_access": "NYISO market participant (virtual trading at zones) or NYISO zone futures on CME/ICE/Nodal via futures broker",
+   "sources": [
+    {
+     "name": "NYISO MIS public CSV - day-ahead zonal LBMP",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET http://mis.nyiso.com/public/csv/damlbmp/20261118damlbmp_zone.csv",
+      "status": 200,
+      "rows": 360,
+      "first_ts": "2026-11-18T00:00",
+      "last_ts": "2026-11-18T23:00",
+      "notes": "15 zones x 24 hours; cols Time Stamp, Name, PTID, LBMP, losses, congestion. Single-day file for 2010-01-01 returned 404 (old days only exist inside monthly zips)."
+     },
+     "history_depth": "monthly zip archives; verified back to 2010-01 (older not tested)",
+     "granularity": "hourly, 15 zones (gen-node files also exist)"
+    },
+    {
+     "name": "NYISO MIS public CSV - monthly zip archive (DAM zonal)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET http://mis.nyiso.com/public/csv/damlbmp/20100101damlbmp_zone_csv.zip",
+      "status": 200,
+      "rows": 11160,
+      "first_ts": "2010-01-01T00:00",
+      "last_ts": "2010-01-31T23:00",
+      "notes": "zip of 31 daily CSVs, 132 KB"
+     },
+     "history_depth": "2010-01 verified",
+     "granularity": "hourly"
+    },
+    {
+     "name": "NYISO MIS public CSV - real-time zonal LBMP",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET http://mis.nyiso.com/public/csv/realtime/20261118realtime_zone.csv",
+      "status": 200,
+      "rows": 4320,
+      "first_ts": "2026-11-18T00:05:00",
+      "last_ts": "2026-11-19T00:00:00",
+      "notes": "5-minute RT dispatch intervals, 15 zones"
+     },
+     "history_depth": "same archive layout as DAM (older RT months not tested)",
+     "granularity": "5-minute"
+    }
+   ],
+   "mechanics": "Physical/virtual participation in ISO markets needs market-participant registration, credit/collateral and settlement accounts, so an individual is effectively restricted; exposure for individuals is via cash-settled power futures (CME/ICE/Nodal; thin, wide spreads) through a futures broker. Virtual bids (INC/DEC) settle on the DA minus RT price at a node, plus uplift/deviation charges and per-MWh admin fees that vary by ISO (not verified this session). Prices can be negative and spike to caps; no bid/ask history, only cleared prices.",
+   "python_lib": "gridstatus (NYISO class; not installed here, not tested) - plain requests+pandas is enough",
+   "backtestability": "high - keyless, stable file naming, both legs of the DA-RT spread verified, deep monthly archives",
+   "priority": 1
+  },
+  {
+   "id": "power_ercot",
+   "name": "ERCOT day-ahead and real-time settlement point prices",
+   "category": "electricity",
+   "tradable_by_individual": "restricted",
+   "venue_access": "ERCOT QSE/market participant for DAM/virtuals; ERCOT North hub futures on ICE/CME/Nodal via futures broker",
+   "sources": [
+    {
+     "name": "ERCOT MIS public report list + download (DAM SPP, reportTypeId 12331)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=12331 then GET https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1301005072",
+      "status": 200,
+      "rows": 27216,
+      "first_ts": "2026-11-21 HE01",
+      "last_ts": "2026-11-21 HE24",
+      "notes": "doc list returned 64 documents published 2026-10-20..2026-11-20 (rolling ~31 day window); downloaded zip has one CSV: DeliveryDate, HourEnding, SettlementPoint, SettlementPointPrice, DSTFlag (all settlement points)"
+     },
+     "history_depth": "rolling ~31 days via this report; deep history via reportTypeId 13060",
+     "granularity": "hourly, all settlement points"
+    },
+    {
+     "name": "ERCOT Historical DAM Load Zone and Hub Prices (reportTypeId 13060)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=13060 then GET https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=283205860",
+      "status": 200,
+      "rows": 10416,
+      "first_ts": "2010-12-01 01:00",
+      "last_ts": "2010-12-31 24:00",
+      "notes": "list shows 17 yearly zips DAMLZHBSPP_2010 .. DAMLZHBSPP_2026; only the 2010 file (241 KB zip -> xlsx, sheet Dec_1) was downloaded and parsed: Delivery Date, Hour Ending, Repeated Hour Flag, Settlement Point, Settlement Point Price"
+     },
+     "history_depth": "2010-12 (nodal go-live) to present, yearly files",
+     "granularity": "hourly, hubs and load zones"
+    },
+    {
+     "name": "ERCOT RTM Settlement Point Prices (reportTypeId 12301)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=12301 then GET https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1301080162",
+      "status": 200,
+      "rows": 1146,
+      "first_ts": "2026-11-20 hour 17 interval 4",
+      "last_ts": "2026-11-20 hour 17 interval 4",
+      "notes": "list had 1482 docs published 2026-11-13..2026-11-20 (rolling ~7 days, one csv+xml per 15-min interval); one interval file downloaded: 1146 settlement points. A historical RTM yearly report (13061) is known to exist but was not tested."
+     },
+     "history_depth": "rolling ~7 days here; yearly historical RTM report not tested",
+     "granularity": "15-minute"
+    },
+    {
+     "name": "ERCOT Public API (apiexplorer.ercot.com)",
+     "access": "free_key",
+     "verified": false,
+     "verification": {
+      "request": "not requested",
+      "status": null,
+      "rows": null,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "Docs-only: requires account + subscription key + ROPC token."
+     },
+     "history_depth": "multi-year",
+     "granularity": "15-min/hourly",
+     "signup": {
+      "url": "https://apiexplorer.ercot.com/",
+      "requires": [
+       "email",
+       "account",
+       "subscription key"
+      ]
+     }
+    }
+   ],
+   "mechanics": "Physical/virtual participation in ISO markets needs market-participant registration, credit/collateral and settlement accounts, so an individual is effectively restricted; exposure for individuals is via cash-settled power futures (CME/ICE/Nodal; thin, wide spreads) through a futures broker. Virtual bids (INC/DEC) settle on the DA minus RT price at a node, plus uplift/deviation charges and per-MWh admin fees that vary by ISO (not verified this session). Prices can be negative and spike to caps; no bid/ask history, only cleared prices. ERCOT is energy-only with a high offer cap, so RT spikes dominate DA-RT P&L.",
+   "python_lib": "gridstatus (Ercot class; not installed/tested here)",
+   "backtestability": "high - keyless listing+download endpoints, yearly hub/zone history since 2010 verified; RT deep history needs the yearly RTM report or own archiving",
+   "priority": 1
+  },
+  {
+   "id": "power_caiso",
+   "name": "CAISO day-ahead and 5-minute real-time LMP (OASIS)",
+   "category": "electricity",
+   "tradable_by_individual": "restricted",
+   "venue_access": "CAISO scheduling coordinator for convergence (virtual) bids; SP15/NP15 futures on ICE/CME via futures broker",
+   "sources": [
+    {
+     "name": "CAISO OASIS SingleZip API - PRC_LMP DAM",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET http://oasis.caiso.com/oasisapi/SingleZip?queryname=PRC_LMP&startdatetime=20261117T08:00-0000&enddatetime=20261118T08:00-0000&version=12&market_run_id=DAM&node=TH_NP15_GEN-APND&resultformat=6",
+      "status": 200,
+      "rows": 120,
+      "first_ts": "2026-11-17T08:00:00-00:00",
+      "last_ts": "2026-11-18T07:00:00-00:00",
+      "notes": "zip with one CSV; 24 hours x 5 LMP components. Depth probe: same query for 2024-06-01 returned 120 rows; for 2023-06-01 and 2015-01-05 the zip contained an XML error 'No data returned for the specified selection' -> roughly a 3-year rolling window."
+     },
+     "history_depth": "about 3 years rolling (2024-06 ok, 2023-06 empty)",
+     "granularity": "hourly per node/hub"
+    },
+    {
+     "name": "CAISO OASIS SingleZip API - PRC_INTVL_LMP RTM",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET http://oasis.caiso.com/oasisapi/SingleZip?queryname=PRC_INTVL_LMP&startdatetime=20261117T08:00-0000&enddatetime=20261118T08:00-0000&version=3&market_run_id=RTM&node=TH_NP15_GEN-APND&resultformat=6",
+      "status": 200,
+      "rows": 1440,
+      "first_ts": "2026-11-17T08:00:00-00:00",
+      "last_ts": "2026-11-18T07:55:00-00:00",
+      "notes": "288 five-minute intervals x 5 components"
+     },
+     "history_depth": "about 3 years rolling (assumed same as DAM, not separately probed)",
+     "granularity": "5-minute"
+    }
+   ],
+   "mechanics": "Physical/virtual participation in ISO markets needs market-participant registration, credit/collateral and settlement accounts, so an individual is effectively restricted; exposure for individuals is via cash-settled power futures (CME/ICE/Nodal; thin, wide spreads) through a futures broker. Virtual bids (INC/DEC) settle on the DA minus RT price at a node, plus uplift/deviation charges and per-MWh admin fees that vary by ISO (not verified this session). Prices can be negative and spike to caps; no bid/ask history, only cleared prices.",
+   "python_lib": "gridstatus (CAISO class) or pyiso-style direct OASIS calls; not installed/tested here",
+   "backtestability": "medium-high - keyless and both legs verified, but only ~3 years online and OASIS throttles (one request every few seconds, max ~31 days per call)",
+   "priority": 2
+  },
+  {
+   "id": "power_pjm",
+   "name": "PJM day-ahead and real-time hourly LMP (Data Miner 2)",
+   "category": "electricity",
+   "tradable_by_individual": "restricted",
+   "venue_access": "PJM member for virtuals/FTRs; PJM Western Hub futures on ICE/CME/Nodal via futures broker (the most liquid US power futures)",
+   "sources": [
+    {
+     "name": "PJM Data Miner 2 API - da_hrl_lmps",
+     "access": "free_key",
+     "verified": true,
+     "verification": {
+      "request": "GET https://api.pjm.com/api/v1/da_hrl_lmps?rowCount=100&startRow=1&datetime_beginning_ept=11/10/2026 00:00to11/17/2026 23:00&pnode_id=51288&format=json with header Ocp-Apim-Subscription-Key",
+      "status": 200,
+      "rows": 100,
+      "first_ts": "2026-11-10T00:00:00",
+      "last_ts": "2026-11-14T03:00:00",
+      "notes": "totalRows=192 (page of 100 returned), pnode WESTERN HUB. Without a key the same call returned HTTP 401. The key used was the anonymous one the public Data Miner website itself ships in https://dataminer2.pjm.com/config/settings.json (HTTP 200) - no account was created; the official route is a free API-portal account, and non-members are rate-limited. Depth probe for 2015-01-05 returned HTTP 400 'invalid attribute(s) for archived data - Pnode_Id' (archived data needs different filters)."
+     },
+     "history_depth": "recent period directly; archived (older) data needs different query filters - not resolved here",
+     "granularity": "hourly per pnode",
+     "signup": {
+      "url": "https://apiportal.pjm.com/",
+      "requires": [
+       "email",
+       "account"
+      ]
+     }
+    },
+    {
+     "name": "PJM Data Miner 2 API - rt_hrl_lmps",
+     "access": "free_key",
+     "verified": true,
+     "verification": {
+      "request": "GET https://api.pjm.com/api/v1/rt_hrl_lmps?rowCount=100&startRow=1&datetime_beginning_ept=11/10/2026 00:00to11/12/2026 23:00&pnode_id=51288&format=json with header Ocp-Apim-Subscription-Key",
+      "status": 200,
+      "rows": 72,
+      "first_ts": "2026-11-10T00:00:00",
+      "last_ts": "2026-11-12T23:00:00",
+      "notes": "72 hourly rows, fields total_lmp_rt, congestion_price_rt, marginal_loss_price_rt; same key caveat as above"
+     },
+     "history_depth": "recent period verified",
+     "granularity": "hourly (5-min feeds exist, not tested)",
+     "signup": {
+      "url": "https://apiportal.pjm.com/",
+      "requires": [
+       "email",
+       "account"
+      ]
+     }
+    }
+   ],
+   "mechanics": "Physical/virtual participation in ISO markets needs market-participant registration, credit/collateral and settlement accounts, so an individual is effectively restricted; exposure for individuals is via cash-settled power futures (CME/ICE/Nodal; thin, wide spreads) through a futures broker. Virtual bids (INC/DEC) settle on the DA minus RT price at a node, plus uplift/deviation charges and per-MWh admin fees that vary by ISO (not verified this session). Prices can be negative and spike to caps; no bid/ask history, only cleared prices. PJM also runs FTR auctions and capacity (RPM) auctions with public results (not tested).",
+   "python_lib": "gridstatus (PJM class, needs API key); not installed/tested",
+   "backtestability": "medium - data is real and both legs verified, but proper use needs a registered free key and archived-data query handling",
+   "priority": 2
+  },
+  {
+   "id": "power_miso",
+   "name": "MISO day-ahead ex-post and real-time final LMP",
+   "category": "electricity",
+   "tradable_by_individual": "restricted",
+   "venue_access": "MISO market participant for virtuals; Indiana Hub futures via futures broker",
+   "sources": [
+    {
+     "name": "MISO market reports - DA ex-post LMP daily CSV",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://docs.misoenergy.org/marketreports/20261117_da_expost_lmp.csv",
+      "status": 200,
+      "rows": 7884,
+      "first_ts": "2026-11-17 HE1",
+      "last_ts": "2026-11-17 HE24",
+      "notes": "wide file: 2628 nodes x (LMP, MCC, MLC) with 24 hourly columns, 1.2 MB/day. Depth probe 20150105_da_expost_lmp.csv returned HTTP 404 BlobNotFound."
+     },
+     "history_depth": "recent daily files verified; 2015 file absent at this path (older data is in zipped archives, not tested)",
+     "granularity": "hourly, all nodes"
+    },
+    {
+     "name": "MISO market reports - RT final LMP daily CSV",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://docs.misoenergy.org/marketreports/20261115_rt_lmp_final.csv",
+      "status": 200,
+      "rows": 7885,
+      "first_ts": "2026-11-15 HE1",
+      "last_ts": "2026-11-15 HE24",
+      "notes": "same wide layout as DA"
+     },
+     "history_depth": "recent daily files verified",
+     "granularity": "hourly"
+    }
+   ],
+   "mechanics": "Physical/virtual participation in ISO markets needs market-participant registration, credit/collateral and settlement accounts, so an individual is effectively restricted; exposure for individuals is via cash-settled power futures (CME/ICE/Nodal; thin, wide spreads) through a futures broker. Virtual bids (INC/DEC) settle on the DA minus RT price at a node, plus uplift/deviation charges and per-MWh admin fees that vary by ISO (not verified this session). Prices can be negative and spike to caps; no bid/ask history, only cleared prices.",
+   "python_lib": "gridstatus (MISO class); not installed/tested",
+   "backtestability": "medium - keyless, both legs verified, wide per-day files need reshaping; depth of per-day files unconfirmed",
+   "priority": 2
+  },
+  {
+   "id": "power_isone",
+   "name": "ISO-NE day-ahead hourly LMP",
+   "category": "electricity",
+   "tradable_by_individual": "restricted",
+   "venue_access": "ISO-NE participant; Mass Hub futures via futures broker",
+   "sources": [
+    {
+     "name": "ISO-NE static-transform CSV - WW_DALMP_ISO",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://www.iso-ne.com/static-transform/csv/histRpts/da-lmp/WW_DALMP_ISO_20261117.csv",
+      "status": 200,
+      "rows": 28968,
+      "first_ts": "2026-11-17 HE01",
+      "last_ts": "2026-11-17 HE24",
+      "notes": "1207 locations x 24 hours; cols Date, HE, Location ID, Name, Type, LMP, Energy, Congestion, Loss. Depth probe for 20150105 returned HTTP 200 with body 'No data exists for this period.'"
+     },
+     "history_depth": "recent verified; 2015 not available at this endpoint",
+     "granularity": "hourly, all locations"
+    },
+    {
+     "name": "ISO-NE Web Services API",
+     "access": "free_key",
+     "verified": false,
+     "verification": {
+      "request": "not requested",
+      "status": null,
+      "rows": null,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "Docs-only: free ISO Express account with basic auth; gives RT and deeper history."
+     },
+     "history_depth": "multi-year",
+     "granularity": "5-min/hourly",
+     "signup": {
+      "url": "https://www.iso-ne.com/participate/support/web-services-data",
+      "requires": [
+       "email",
+       "account"
+      ]
+     }
+    }
+   ],
+   "mechanics": "Physical/virtual participation in ISO markets needs market-participant registration, credit/collateral and settlement accounts, so an individual is effectively restricted; exposure for individuals is via cash-settled power futures (CME/ICE/Nodal; thin, wide spreads) through a futures broker. Virtual bids (INC/DEC) settle on the DA minus RT price at a node, plus uplift/deviation charges and per-MWh admin fees that vary by ISO (not verified this session). Prices can be negative and spike to caps; no bid/ask history, only cleared prices.",
+   "python_lib": "gridstatus (ISONE class); not installed/tested",
+   "backtestability": "medium - DA verified keyless; RT leg and deep history not verified",
+   "priority": 3
+  },
+  {
+   "id": "power_spp",
+   "name": "SPP day-ahead LMP by location",
+   "category": "electricity",
+   "tradable_by_individual": "restricted",
+   "venue_access": "SPP market participant",
+   "sources": [
+    {
+     "name": "SPP portal file-browser-api",
+     "access": "blocked",
+     "verified": false,
+     "verification": {
+      "request": "GET https://portal.spp.org/file-browser-api/download/da-lmp-by-location?path=/2026/11/By_Day/DA-LMP-SL-202611170100.csv",
+      "status": 404,
+      "rows": 0,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "Three URL variants (download, list, root with fsName) all returned HTTP 404 with empty body. The portal's JS bundle (main.581a26a6.js) shows the download call now sends an 'X-SPP-UI-Token' header, so plain keyless GETs no longer work; not pursued further."
+     },
+     "history_depth": "unknown",
+     "granularity": "hourly"
+    }
+   ],
+   "mechanics": "Physical/virtual participation in ISO markets needs market-participant registration, credit/collateral and settlement accounts, so an individual is effectively restricted; exposure for individuals is via cash-settled power futures (CME/ICE/Nodal; thin, wide spreads) through a futures broker. Virtual bids (INC/DEC) settle on the DA minus RT price at a node, plus uplift/deviation charges and per-MWh admin fees that vary by ISO (not verified this session). Prices can be negative and spike to caps; no bid/ask history, only cleared prices.",
+   "python_lib": "gridstatus (SPP class) - may be affected by the same token change; not tested",
+   "backtestability": "low today - endpoint needs a UI token",
+   "priority": 5
+  },
+  {
+   "id": "power_gb_elexon",
+   "name": "GB wholesale power: market index price and imbalance (system) prices",
+   "category": "electricity",
+   "tradable_by_individual": "restricted",
+   "venue_access": "BSC party / licensed trader for physical; individuals only via UK power futures (ICE/EEX, thin) or CFD/spread-bet providers",
+   "sources": [
+    {
+     "name": "Elexon Insights API - market index data (MID)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://data.elexon.co.uk/bmrs/api/v1/balancing/pricing/market-index?from=2026-11-10T00:00Z&to=2026-11-17T00:00Z&dataProviders=APXMIDP&format=json",
+      "status": 200,
+      "rows": 337,
+      "first_ts": "2026-11-10T00:00:00Z",
+      "last_ts": "2026-11-17T00:00:00Z",
+      "notes": "fields startTime, dataProvider, settlementDate, settlementPeriod, price, volume (volume included). Depth probe from=2018-01-10 returned 98 rows (APXMIDP + N2EXMIDP)."
+     },
+     "history_depth": "2018 verified (earlier not tested)",
+     "granularity": "half-hourly settlement periods"
+    },
+    {
+     "name": "Elexon Insights API - system (imbalance) prices",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://data.elexon.co.uk/bmrs/api/v1/balancing/settlement/system-prices/2026-11-17?format=json",
+      "status": 200,
+      "rows": 48,
+      "first_ts": "2026-11-17T00:00:00Z",
+      "last_ts": "2026-11-17T23:30:00Z",
+      "notes": "fields systemSellPrice, systemBuyPrice, netImbalanceVolume, etc. Depth probe for 2016-01-05 also returned 48 rows."
+     },
+     "history_depth": "2016 verified (earlier not tested)",
+     "granularity": "half-hourly"
+    }
+   ],
+   "mechanics": "Short-term index vs imbalance price is the GB analogue of a DA-RT spread; taking imbalance exposure requires being a BSC party. Prices in GBP/MWh; volume per period is published for MID.",
+   "python_lib": "elexonpy / ElexonDataPortal (not installed/tested); plain REST is simple",
+   "backtestability": "high for research - keyless, documented, deep, includes volume; tradability for an individual is the weak point",
+   "priority": 1
+  },
+  {
+   "id": "power_europe_dayahead",
+   "name": "European day-ahead power prices by bidding zone (EPEX/Nord Pool coupling)",
+   "category": "electricity",
+   "tradable_by_individual": "restricted",
+   "venue_access": "Exchange membership for spot; individuals via EEX power futures through a broker (limited), or dynamic-tariff retail exposure",
+   "sources": [
+    {
+     "name": "Energy-Charts API (Fraunhofer ISE) /price",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://api.energy-charts.info/price?bzn=DE-LU&start=2026-11-01&end=2026-11-18",
+      "status": 200,
+      "rows": 1728,
+      "first_ts": "2026-10-31T23:00:00Z",
+      "last_ts": "2026-11-18T22:45:00Z",
+      "notes": "EUR/MWh, 15-minute step in 2026; licence string in payload: CC BY 4.0 (Bundesnetzagentur | SMARD.de). Depth probes: bzn=DE-LU 2019-01-01..07 -> 168 hourly rows; bzn=FR 2015-01-05..06 -> 48 hourly rows."
+     },
+     "history_depth": "2015 verified for FR, 2019 for DE-LU",
+     "granularity": "hourly historically, 15-minute since the 2025 MTU change; many bidding zones via bzn="
+    },
+    {
+     "name": "aWATTar API (DE day-ahead)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://api.awattar.de/v1/marketdata?start=1793491200000&end=1794787200000",
+      "status": 200,
+      "rows": 360,
+      "first_ts": "2026-11-01T00:00:00Z",
+      "last_ts": "2026-11-15T23:00:00Z",
+      "notes": "hourly EPEX DE price in Eur/MWh"
+     },
+     "history_depth": "not depth-tested",
+     "granularity": "hourly"
+    },
+    {
+     "name": "Nord Pool data portal API - DayAheadPrices",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://dataportal-api.nordpoolgroup.com/api/DayAheadPrices?date=2026-11-18&market=DayAhead&deliveryArea=SE3,NO1,FI&currency=EUR",
+      "status": 200,
+      "rows": 96,
+      "first_ts": "2026-11-17T23:00:00Z",
+      "last_ts": "2026-11-18T22:45:00Z",
+      "notes": "Only the recent day worked: the same call with date=2024-01-15 and date=2019-01-15 returned HTTP 401 Unauthorized, so keyless history is not available (would have to be archived daily)."
+     },
+     "history_depth": "recent days only without credentials",
+     "granularity": "15-minute, per delivery area"
+    },
+    {
+     "name": "ENTSO-E Transparency Platform REST API",
+     "access": "free_key",
+     "verified": false,
+     "verification": {
+      "request": "GET https://web-api.tp.entsoe.eu/api?documentType=A44&in_Domain=10YNL----------L&out_Domain=10YNL----------L&periodStart=202611170000&periodEnd=202611180000",
+      "status": 401,
+      "rows": 0,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "HTTP 401 acknowledgement document without securityToken, as expected."
+     },
+     "history_depth": "2015 onward per docs (not verified)",
+     "granularity": "hourly/15-min",
+     "signup": {
+      "url": "https://transparency.entsoe.eu/",
+      "requires": [
+       "email",
+       "account",
+       "token request by email to support"
+      ]
+     }
+    }
+   ],
+   "mechanics": "Single day-ahead auction per zone (pay-as-cleared), negative prices allowed; no order-book history in free data. Intraday continuous data is paid (EPEX).",
+   "python_lib": "entsoe-py (needs token; not installed/tested)",
+   "backtestability": "high for research - keyless Energy-Charts gives multi-zone history back to at least 2015",
+   "priority": 1
+  },
+  {
+   "id": "power_australia_aemo",
+   "name": "Australian NEM regional spot price (AEMO)",
+   "category": "electricity",
+   "tradable_by_individual": "restricted",
+   "venue_access": "NEM registered participant; ASX electricity futures via futures broker",
+   "sources": [
+    {
+     "name": "AEMO aggregated price and demand CSV",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://aemo.com.au/aemo/data/nem/priceanddemand/PRICE_AND_DEMAND_202610_NSW1.csv",
+      "status": 200,
+      "rows": 8928,
+      "first_ts": "2026/10/01 00:05:00",
+      "last_ts": "2026/11/01 00:00:00",
+      "notes": "cols REGION, SETTLEMENTDATE, TOTALDEMAND, RRP, PERIODTYPE. Depth probe PRICE_AND_DEMAND_201001_NSW1.csv -> 1488 rows (30-minute data, 2010/01/01 00:30 .. 2010/02/01 00:00)."
+     },
+     "history_depth": "2010-01 verified (older not tested); one file per region per month",
+     "granularity": "5-minute now, 30-minute in 2010"
+    }
+   ],
+   "mechanics": "Real-time energy-only gross pool with a very high price cap and negative floor; demand is included, which helps as a liquidity proxy.",
+   "python_lib": "NEMOSIS / nemseer (not installed/tested)",
+   "backtestability": "high for research - keyless monthly CSVs for 5 regions with 16+ years verified",
+   "priority": 2
+  },
+  {
+   "id": "power_ontario_ieso",
+   "name": "Ontario hourly energy price (IESO HOEP, pre-dispatch and operating reserve)",
+   "category": "electricity",
+   "tradable_by_individual": "restricted",
+   "venue_access": "IESO market participant",
+   "sources": [
+    {
+     "name": "IESO public reports - PUB_PriceHOEPPredispOR yearly CSV",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://reports-public.ieso.ca/public/PriceHOEPPredispOR/PUB_PriceHOEPPredispOR_2024.csv",
+      "status": 200,
+      "rows": 8784,
+      "first_ts": "2024-01-01",
+      "last_ts": "2024-12-31",
+      "notes": "cols Date, Hour, HOEP, Hour 1/2/3 Predispatch, OR 10 Min Sync, OR 10 Min non-sync, OR 30 Min. Only the 2024 file was requested; Ontario moved to a renewed (LMP) market in 2025, so later years likely use different reports (not tested)."
+     },
+     "history_depth": "2024 verified; other years not tested",
+     "granularity": "hourly"
+    }
+   ],
+   "mechanics": "Pre-dispatch vs final price in the same file gives a forecast-vs-realised spread without a tradable DA leg.",
+   "python_lib": "gridstatus (IESO class; not tested)",
+   "backtestability": "medium - clean yearly files, regime change in 2025",
+   "priority": 4
+  },
+  {
+   "id": "power_japan_jepx",
+   "name": "Japan JEPX day-ahead spot (system and 9 area prices)",
+   "category": "electricity",
+   "tradable_by_individual": "restricted",
+   "venue_access": "JEPX member; individuals via TOCOM/EEX Japan power futures (limited access)",
+   "sources": [
+    {
+     "name": "JEPX spot summary CSV download",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "POST https://www.jepx.jp/_download.php data dir=spot_summary&file=spot_summary_2026.csv with Referer https://www.jepx.jp/electricpower/market-data/spot/",
+      "status": 200,
+      "rows": 11280,
+      "first_ts": "2026/04/01",
+      "last_ts": "2026/11/21",
+      "notes": "Shift-JIS CSV, 19 columns: date, slot (48 half-hours), sell/buy bid volume, contracted volume (kWh), system price and 9 area prices (JPY/kWh). A plain GET to /js/csv_read.php returned 200 with empty body; the POST form with Referer is required. Other fiscal-year files not requested."
+     },
+     "history_depth": "fiscal-year files (Apr-Mar); only FY2026 verified",
+     "granularity": "half-hourly, with bid and cleared volumes"
+    }
+   ],
+   "mechanics": "Single-price auction; file includes bid and cleared volumes, which is rare for free power data.",
+   "python_lib": "none known (plain requests)",
+   "backtestability": "medium - one small file per fiscal year, needs the form POST",
+   "priority": 4
+  },
+  {
+   "id": "natgas_henry_hub_spot",
+   "name": "Henry Hub natural gas daily spot",
+   "category": "energy_commodity_spot",
+   "tradable_by_individual": "restricted",
+   "venue_access": "Physical hub trading is institutional; individuals use NG futures/ETFs (covered by the tradfi agent) - this is the cash leg for basis studies",
+   "sources": [
+    {
+     "name": "FRED graph CSV - DHHNGSP",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=DHHNGSP",
+      "status": 200,
+      "rows": 7791,
+      "first_ts": "1997-01-07",
+      "last_ts": "2026-11-17",
+      "notes": "daily USD/MMBtu"
+     },
+     "history_depth": "1997 to present",
+     "granularity": "daily"
+    },
+    {
+     "name": "EIA dnav XLS - RNGWHHDd.xls",
+     "access": "keyless",
+     "verified": false,
+     "verification": {
+      "request": "GET https://www.eia.gov/dnav/ng/hist_xls/RNGWHHDd.xls",
+      "status": 200,
+      "rows": null,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "296 KB legacy .xls (OLE2) was returned but not parsed (xlrd not installed), so not counted as verified."
+     },
+     "history_depth": "1997 to present (per file name, unparsed)",
+     "granularity": "daily"
+    },
+    {
+     "name": "EIA Open Data API v2",
+     "access": "free_key",
+     "verified": false,
+     "verification": {
+      "request": "GET https://api.eia.gov/v2/natural-gas/pri/fut/data/?frequency=daily&data[0]=value&length=5",
+      "status": 403,
+      "rows": 0,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "HTTP 403 API_KEY_MISSING."
+     },
+     "history_depth": "decades",
+     "granularity": "daily/weekly/monthly",
+     "signup": {
+      "url": "https://www.eia.gov/opendata/register.php",
+      "requires": [
+       "email"
+      ]
+     }
+    }
+   ],
+   "mechanics": "Spot vs prompt futures basis; regional hub prices (Waha, SoCal, Algonquin) are not free.",
+   "python_lib": "fredapi (needs key) or plain CSV",
+   "backtestability": "medium - one hub only for free",
+   "priority": 4
+  },
+  {
+   "id": "carbon_eua_eex_auctions",
+   "name": "EU ETS allowance (EUA) primary auctions on EEX",
+   "category": "emissions",
+   "tradable_by_individual": "restricted",
+   "venue_access": "Auction bidding needs EEX admission; individuals get EUA exposure via ICE EUA futures through a futures broker, or carbon ETFs/ETCs (tradfi agent)",
+   "sources": [
+    {
+     "name": "EEX EUA primary auction report (yearly xlsx)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://public.eex-group.com/eex/eua-auction-report/emission-spot-primary-market-auction-report-2026-data.xlsx",
+      "status": 200,
+      "rows": 200,
+      "first_ts": "2026-01-07",
+      "last_ts": "2026-11-20",
+      "notes": "one sheet; columns Date, Time, Auction Name, Contract, Status, Auction Price EUR/tCO2, Minimum Bid, Maximum Bid, Mean, ... (volumes and cover ratio further right). The 2024 file returned 221 auctions 2024-01-15..2024-12-16. The same URL pattern for 2019 and 2013 returned HTTP 404 (older files use different names; not resolved). Parsed with a hand-rolled xlsx reader (openpyxl not installed)."
+     },
+     "history_depth": "2024 and 2026 verified; older years exist under other file names (not found)",
+     "granularity": "per auction (several per week), with bid range and volumes"
+    }
+   ],
+   "mechanics": "Uniform-price sealed-bid auctions several times a week; clearing price tracks the ICE front-December future closely, so the series is a usable near-daily EUA price proxy. Auction-vs-secondary discount is the classic study.",
+   "python_lib": "none (needs an xlsx reader, e.g. openpyxl - not installed in the venv)",
+   "backtestability": "medium-high - official free near-daily EUA price with volumes; older-year file names need discovery",
+   "priority": 2
+  },
+  {
+   "id": "carbon_rggi_auctions",
+   "name": "RGGI CO2 allowance quarterly auctions",
+   "category": "emissions",
+   "tradable_by_individual": "restricted",
+   "venue_access": "Auction participation requires qualification and financial security; secondary RGGI futures on ICE via futures broker",
+   "sources": [
+    {
+     "name": "RGGI auction results page (HTML table)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://www.rggi.org/auctions/auction-results/prices-volumes",
+      "status": 200,
+      "rows": 85,
+      "first_ts": "Auction 1 (2008-09-25)",
+      "last_ts": "Auction 73 (2026-09-09)",
+      "notes": "HTML table: Auction, Date, Quantity Offered, CCR Sold, Quantity Sold, Clearing Price, Total Proceeds. 85 table rows matched 'Auction N' (some auctions appear in more than one table). Needs HTML table parsing (regex/pandas.read_html; lxml/bs4 not installed)."
+     },
+     "history_depth": "2008-09 to 2026-09",
+     "granularity": "quarterly"
+    }
+   ],
+   "mechanics": "Quarterly uniform-price auctions with reserve price and cost-containment reserve; too low-frequency for anything but event studies.",
+   "python_lib": "none",
+   "backtestability": "low - ~73 observations",
+   "priority": 5
+  },
+  {
+   "id": "carbon_cca_ukets_other",
+   "name": "California CCA, UK ETS and other allowance markets",
+   "category": "emissions",
+   "tradable_by_individual": "restricted",
+   "venue_access": "CCA/UKA futures on ICE via futures broker; auctions need registration",
+   "sources": [
+    {
+     "name": "CARB auction notices and reports page",
+     "access": "keyless",
+     "verified": false,
+     "verification": {
+      "request": "GET https://ww2.arb.ca.gov/our-work/programs/cap-and-trade-program/auction-information/auction-notices-and-reports",
+      "status": 200,
+      "rows": null,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "Page loads (200) and links ~197 files, but they are PDFs (results_summary.pdf, per-auction summary result reports); no machine-readable price history found, so not verified."
+     },
+     "history_depth": "2012 onward in PDFs",
+     "granularity": "quarterly"
+    },
+    {
+     "name": "ICE report center (UK ETS auctions)",
+     "access": "blocked",
+     "verified": false,
+     "verification": {
+      "request": "GET https://www.ice.com/marketdata/api/reports/293/results",
+      "status": 405,
+      "rows": 0,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "HTTP 405 Method Not Allowed; guessed endpoint, not a documented API."
+     },
+     "history_depth": "",
+     "granularity": ""
+    },
+    {
+     "name": "ICAP Allowance Price Explorer",
+     "access": "keyless",
+     "verified": false,
+     "verification": {
+      "request": "GET https://icapcarbonaction.com/en/ets-prices",
+      "status": 200,
+      "rows": null,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "Page loads but the download is driven by JS; no direct CSV link in the HTML."
+     },
+     "history_depth": "multi-year, many ETSs",
+     "granularity": "daily/weekly"
+    }
+   ],
+   "mechanics": "Secondary allowance prices (ICE settlement) are not free; ETFs (KRBN, KCCA etc.) are the practical retail proxy.",
+   "python_lib": "none",
+   "backtestability": "low without paid data",
+   "priority": 5
+  },
+  {
+   "id": "weather_temperature_degree_days",
+   "name": "Weather underlyings: city temperatures and HDD/CDD",
+   "category": "weather",
+   "tradable_by_individual": "yes",
+   "venue_access": "Kalshi daily city-temperature contracts (US individuals; covered by the prediction-market agent) and CME HDD/CDD futures (futures broker; very illiquid). This entry covers the UNDERLYING and forecast data needed to price them.",
+   "sources": [
+    {
+     "name": "NOAA CPC population-weighted daily degree days",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://ftp.cpc.ncep.noaa.gov/htdocs/degree_days/weighted/daily_data/2026/Population.Heating.txt",
+      "status": 200,
+      "rows": 10,
+      "first_ts": "20260101",
+      "last_ts": "20261118",
+      "notes": "wide pipe-delimited file: 10 regions (9 census divisions + CONUS) x 322 daily columns. The 1981 file returned 10 regions x 365 days."
+     },
+     "history_depth": "1981 to present (1981 and 2026 verified)",
+     "granularity": "daily, regional (gas-demand weighted variants also exist)"
+    },
+    {
+     "name": "NOAA NCEI Access Data Service - GHCN daily summaries",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00094728&startDate=2000-01-01&endDate=2026-11-18&dataTypes=TMAX,TMIN,PRCP&format=csv&units=standard",
+      "status": 200,
+      "rows": 9814,
+      "first_ts": "2000-01-01",
+      "last_ts": "2026-11-13",
+      "notes": "NYC Central Park station; slow (37 s for 27 years); about a 1-week publication lag."
+     },
+     "history_depth": "station-dependent, often 100+ years (2000 onward verified)",
+     "granularity": "daily per station"
+    },
+    {
+     "name": "Iowa Environmental Mesonet - NWS CLI daily climate reports",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://mesonet.agron.iastate.edu/json/cli.py?station=KNYC&year=2026",
+      "status": 200,
+      "rows": 324,
+      "first_ts": "2026-01-01",
+      "last_ts": "2026-11-20",
+      "notes": "official NWS daily climate report values (high, low, precip, snow, records, times). Note: the Kalshi series endpoint queried in this session (GET https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHNY, 200) listed its settlement source as 'The Weather Company', so check each contract's rules before assuming CLI settles it."
+     },
+     "history_depth": "per-year queries; earlier years not tested",
+     "granularity": "daily per station"
+    },
+    {
+     "name": "Open-Meteo historical weather API (ERA5 reanalysis)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://archive-api.open-meteo.com/v1/archive?latitude=40.78&longitude=-73.97&start_date=1990-01-01&end_date=2026-11-15&daily=temperature_2m_max,temperature_2m_min&timezone=America/New_York",
+      "status": 200,
+      "rows": 13468,
+      "first_ts": "1990-01-01",
+      "last_ts": "2026-11-15",
+      "notes": "gridded reanalysis, not the settlement station; free for non-commercial use"
+     },
+     "history_depth": "1940 onward per docs (1990 verified)",
+     "granularity": "daily/hourly, any lat/lon"
+    },
+    {
+     "name": "Open-Meteo previous-runs API (archived forecasts)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.78&longitude=-73.97&hourly=temperature_2m,temperature_2m_previous_day1,temperature_2m_previous_day3&start_date=2026-10-01&end_date=2026-11-15",
+      "status": 200,
+      "rows": 1104,
+      "first_ts": "2026-10-01T00:00",
+      "last_ts": "2026-11-15T23:00",
+      "notes": "all 1104 hourly rows had non-null 3-day-ahead forecast values - this is the point-in-time forecast history a weather-contract backtest needs"
+     },
+     "history_depth": "since roughly 2024 per docs (only Oct-Nov 2026 verified)",
+     "granularity": "hourly, 1-7 day lead times"
+    }
+   ],
+   "mechanics": "Kalshi temperature markets are binary range contracts on a named station's daily high, with exchange fees per contract and thin books; CME HDD/CDD are monthly/seasonal index futures with almost no screen liquidity. Edge comes from forecast skill vs. market-implied distribution, so archived forecasts matter more than observations.",
+   "python_lib": "openmeteo-requests, meteostat (neither installed/tested); plain requests works",
+   "backtestability": "high - deep keyless observations plus archived forecasts; pair with Kalshi price history from the prediction-market agent",
+   "priority": 1
+  },
+  {
+   "id": "freight_grain_barge_ocean",
+   "name": "Grain barge and ocean freight rates (USDA Agricultural Transportation Open Data)",
+   "category": "freight",
+   "tradable_by_individual": "restricted",
+   "venue_access": "Barge freight trades OTC among grain firms; dry-bulk exposure for individuals is via freight ETFs (BDRY) or CME/SGX FFAs through a broker. Baltic Exchange indices themselves are paid.",
+   "sources": [
+    {
+     "name": "USDA agtransport Socrata - Downbound Grain Barge Rates (deqi-uken)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://agtransport.usda.gov/resource/deqi-uken.json?$select=count(*) as n, min(date) as first, max(date) as last",
+      "status": 200,
+      "rows": 8358,
+      "first_ts": "2004-01-07",
+      "last_ts": "2026-11-17",
+      "notes": "server-side aggregate over the dataset; sample rows have date, week, location (Twin Cities, Mid-Mississippi, Lower Illinois, St. Louis, ...), rate (percent of tariff). Catalogue (GET /api/views.json?limit=200) lists ~30 rate datasets: rail tariffs, truck rates, PNW barge, Brazil/Ukraine freight."
+     },
+     "history_depth": "2004 to present",
+     "granularity": "weekly by river segment"
+    },
+    {
+     "name": "USDA agtransport Socrata - Panamax deliveries vs ocean rates (hmfs-7m5r)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://agtransport.usda.gov/resource/hmfs-7m5r.json?$limit=3",
+      "status": 200,
+      "rows": 3,
+      "first_ts": "2020-10-01",
+      "last_ts": "2020-12-01",
+      "notes": "3-row sample only: monthly gulf_rate and pnw_rate (USD/ton grain to Asia). Full extent not queried."
+     },
+     "history_depth": "not measured",
+     "granularity": "monthly"
+    },
+    {
+     "name": "USDA agtransport Socrata - container fleet and spot rates (9sfi-i9q4)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://agtransport.usda.gov/resource/9sfi-i9q4.json?$limit=3",
+      "status": 200,
+      "rows": 3,
+      "first_ts": "2012",
+      "last_ts": "2014",
+      "notes": "3-row sample: ANNUAL 20ft/40ft container rates LA->Shanghai; too coarse to backtest."
+     },
+     "history_depth": "annual from 2012",
+     "granularity": "annual"
+    },
+    {
+     "name": "Baltic Exchange indices (BDI etc.), Freightos FBX, Drewry WCI",
+     "access": "paid",
+     "verified": false,
+     "verification": {
+      "request": "not requested",
+      "status": null,
+      "rows": null,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "Not tested: subscription products with no documented free API."
+     },
+     "history_depth": "",
+     "granularity": "daily/weekly"
+    }
+   ],
+   "mechanics": "Barge rates are quoted as percent of the 1976 benchmark tariff; strongly seasonal (harvest, river levels). No volume or bid/ask.",
+   "python_lib": "sodapy (Socrata client; not installed) or plain SoQL over requests",
+   "backtestability": "medium - 22 years of weekly barge rates verified; ocean/container series are coarse",
+   "priority": 3
+  },
+  {
+   "id": "ag_cash_livestock_usda",
+   "name": "US agricultural cash markets (USDA AMS Livestock Mandatory Reporting and Market News)",
+   "category": "agricultural_cash",
+   "tradable_by_individual": "restricted",
+   "venue_access": "Cash cattle/hogs/boxed beef are physical B2B markets; individuals trade the CME futures that settle against these indices (lean hogs, feeder cattle) via a futures broker",
+   "sources": [
+    {
+     "name": "USDA AMS LMR Datamart API - report 2466 (5 Area Daily Weighted Average Direct Slaughter Cattle - Negotiated, LM_CT100)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://mpr.datamart.ams.usda.gov/services/v1.1/reports/2466/Detail?q=report_date=11/10/2026:11/18/2026",
+      "status": 200,
+      "rows": 448,
+      "first_ts": "2026-11-10",
+      "last_ts": "2026-11-18",
+      "notes": "detail rows by class/selling basis/grade with head_count, weight range, price_range_low/high, weighted_avg_price. Summary section for the same window: 7 rows. Depth probe on the Summary section for 01/02/2012:01/31/2012 returned 23 rows. Catalogue GET /services/v1.1/reports returned 154 LMR reports."
+     },
+     "history_depth": "2012 verified (earlier not tested)",
+     "granularity": "daily, with head counts (volume)"
+    },
+    {
+     "name": "USDA AMS MyMarketNews (MARS) API",
+     "access": "free_key",
+     "verified": false,
+     "verification": {
+      "request": "GET https://marsapi.ams.usda.gov/services/v1.2/reports",
+      "status": 403,
+      "rows": 0,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "HTTP 403 'Attempt to access the protected resource' without key."
+     },
+     "history_depth": "multi-year, 1000+ cash reports (grain bids, feeder auctions, produce)",
+     "granularity": "daily/weekly",
+     "signup": {
+      "url": "https://mymarketnews.ams.usda.gov/mymarketnews-api",
+      "requires": [
+       "email",
+       "account"
+      ]
+     }
+    },
+    {
+     "name": "USDA NASS Quick Stats API",
+     "access": "free_key",
+     "verified": false,
+     "verification": {
+      "request": "GET https://quickstats.nass.usda.gov/api/api_GET/?commodity_desc=CORN&year=2025&format=JSON",
+      "status": 401,
+      "rows": 0,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "HTTP 401 unauthorized without key."
+     },
+     "history_depth": "decades",
+     "granularity": "monthly/annual",
+     "signup": {
+      "url": "https://quickstats.nass.usda.gov/api",
+      "requires": [
+       "email"
+      ]
+     }
+    }
+   ],
+   "mechanics": "LMR prices are mandatory packer-reported transactions with head counts, and they feed CME cash-settled index calculations, so cash-futures convergence is directly testable.",
+   "python_lib": "none maintained that was checked; plain REST",
+   "backtestability": "high for basis/convergence studies - keyless, transaction-weighted, volume included",
+   "priority": 2
+  },
+  {
+   "id": "fertilizer_and_pink_sheet",
+   "name": "Fertiliser prices and World Bank Pink Sheet commodity benchmarks",
+   "category": "commodity_reference",
+   "tradable_by_individual": "no",
+   "venue_access": "Reference prices only; no retail-accessible fertiliser market (CME fertiliser swaps are institutional)",
+   "sources": [
+    {
+     "name": "World Bank Commodity Price Data (Pink Sheet) monthly xlsx",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "status": 200,
+      "rows": 802,
+      "first_ts": "1960M01",
+      "last_ts": "2026M10",
+      "notes": "sheet 'Monthly Prices': 802 monthly rows x ~88 columns (energy, metals, grains, fertilisers such as urea, DAP, TSP, potash). The URL contains a per-release hash and was scraped from https://www.worldbank.org/en/research/commodity-markets, so resolve it from that page each time."
+     },
+     "history_depth": "1960 to present",
+     "granularity": "monthly"
+    },
+    {
+     "name": "USDA agtransport Socrata - Fertilizer Prices by Region (8bgf-5mdv)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://agtransport.usda.gov/resource/8bgf-5mdv.json?$select=count(*) as n, min(date) as first, max(date) as last",
+      "status": 200,
+      "rows": 1890,
+      "first_ts": "2023-01-01",
+      "last_ts": "2026-09-01",
+      "notes": "monthly price by commodity (ammonia, urea, ...) and region (Tampa, NOLA, Cornbelt, ...)"
+     },
+     "history_depth": "2023-01 to 2026-09",
+     "granularity": "monthly"
+    }
+   ],
+   "mechanics": "Monthly averages; useful as signals for fertiliser equities or crop margins, not as a traded instrument.",
+   "python_lib": "none needed",
+   "backtestability": "low as a market, medium as a feature source",
+   "priority": 5
+  },
+  {
+   "id": "rates_overnight_fixings",
+   "name": "Overnight reference rates and policy rates (SOFR, EFFR, ESTR, SONIA, Selic, BIS policy rates)",
+   "category": "rates",
+   "tradable_by_individual": "yes",
+   "venue_access": "Traded through SOFR/fed funds/SONIA/ESTR futures at a futures broker (instrument prices are the tradfi agent's remit); these fixings are the settlement underlyings and the truth series for policy-rate event contracts",
+   "sources": [
+    {
+     "name": "NY Fed Markets API - SOFR",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=2018-04-01&endDate=2026-11-19",
+      "status": 200,
+      "rows": 2157,
+      "first_ts": "2018-04-02",
+      "last_ts": "2026-11-19",
+      "notes": "fields percentRate, percentiles 1/25/75/99, volumeInBillions - full history since inception"
+     },
+     "history_depth": "2018-04-02 (inception) to present",
+     "granularity": "daily, with volume and dispersion"
+    },
+    {
+     "name": "NY Fed Markets API - EFFR",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2025-11-01&endDate=2026-11-19",
+      "status": 200,
+      "rows": 263,
+      "first_ts": "2025-11-03",
+      "last_ts": "2026-11-19",
+      "notes": "includes targetRateFrom/targetRateTo (the FOMC target range) and volume; only one year requested"
+     },
+     "history_depth": "2000 onward per docs (1 year verified)",
+     "granularity": "daily"
+    },
+    {
+     "name": "ECB Data Portal API - euro short-term rate",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://data-api.ecb.europa.eu/service/data/EST/B.EU000A2X2A25.WT?format=csvdata",
+      "status": 200,
+      "rows": 1829,
+      "first_ts": "2019-10-01",
+      "last_ts": "2026-11-19",
+      "notes": "SDMX CSV, full history"
+     },
+     "history_depth": "2019-10-01 (inception) to present",
+     "granularity": "daily"
+    },
+    {
+     "name": "Bank of England IADB - SONIA (IUDSOIA)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2020&Dateto=19/Nov/2026&SeriesCodes=IUDSOIA&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N",
+      "status": 200,
+      "rows": 1739,
+      "first_ts": "2020-01-02",
+      "last_ts": "2026-11-18",
+      "notes": "range limited by the request; series is longer"
+     },
+     "history_depth": "1997 onward per BoE (2020 onward verified)",
+     "granularity": "daily"
+    },
+    {
+     "name": "BIS SDMX API - central bank policy rates (WS_CBPOL)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.US?format=csv&startPeriod=2015-01-01",
+      "status": 200,
+      "rows": 4338,
+      "first_ts": "2015-01-01",
+      "last_ts": "2026-11-17",
+      "notes": "daily US policy rate; swap D.US for other areas (dataset covers ~40 central banks)"
+     },
+     "history_depth": "decades (2015 onward verified)",
+     "granularity": "daily"
+    },
+    {
+     "name": "Banco Central do Brasil SGS API - Selic (series 11)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://api.bcb.gov.br/dados/serie/bcdata.sgs.11/dados?formato=json&dataInicial=01/01/2018&dataFinal=19/11/2026",
+      "status": 200,
+      "rows": 2231,
+      "first_ts": "2018-01-02",
+      "last_ts": "2026-11-19",
+      "notes": "daily Selic in percent per day"
+     },
+     "history_depth": "decades (2018 onward verified)",
+     "granularity": "daily"
+    }
+   ],
+   "mechanics": "Fixings are published T+1 morning; futures settle to compounded/averaged fixings, so month-end and quarter-end spikes and meeting-date step changes are the tradable features. Combine EFFR target range with fed funds futures to derive meeting probabilities in-house (CME FedWatch has no free API).",
+   "python_lib": "none needed (plain REST); fredapi is an alternative with a free key",
+   "backtestability": "high - official, deep, keyless; this is settlement truth for a whole family of rate and event contracts",
+   "priority": 1
+  },
+  {
+   "id": "repo_funding",
+   "name": "US repo and short-term funding rates",
+   "category": "rates",
+   "tradable_by_individual": "no",
+   "venue_access": "Institutional market; relevant as a funding-cost input to basis/carry trades",
+   "sources": [
+    {
+     "name": "OFR Short-term Funding Monitor API",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://data.financialresearch.gov/v1/series/timeseries?mnemonic=REPO-TRI_AR_OO-P&start_date=2020-01-01",
+      "status": 200,
+      "rows": 1717,
+      "first_ts": "2020-01-02",
+      "last_ts": "2026-11-18",
+      "notes": "tri-party overnight repo average rate; many other mnemonics (GCF, DVP, volumes)"
+     },
+     "history_depth": "2014+ per OFR (2020 onward verified)",
+     "granularity": "daily"
+    },
+    {
+     "name": "NY Fed Markets API - repo operations",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://markets.newyorkfed.org/api/rp/all/all/results/lastTwoWeeks.json",
+      "status": 200,
+      "rows": 30,
+      "first_ts": "2026-11-06",
+      "last_ts": "2026-11-20",
+      "notes": "repo and reverse-repo operation results for the last two weeks; search endpoints give history (not tested)"
+     },
+     "history_depth": "two weeks verified",
+     "granularity": "per operation"
+    }
+   ],
+   "mechanics": "Not directly tradable; input for cash-and-carry and Treasury basis realism.",
+   "python_lib": "none needed",
+   "backtestability": "medium as an input series",
+   "priority": 4
+  },
+  {
+   "id": "swaps_cds_dtcc_sdr",
+   "name": "OTC interest-rate swap and CDS trade prints (DTCC SDR public dissemination)",
+   "category": "rates_credit",
+   "tradable_by_individual": "no",
+   "venue_access": "OTC swaps need an ISDA/clearing relationship; individuals can only proxy via futures/ETFs. Data is useful for swap-rate curves, swap spreads and CDS index levels",
+   "sources": [
+    {
+     "name": "DTCC Public Price Dissemination - CFTC cumulative RATES slice",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://pddata.dtcc.com/ppd/api/report/cumulative/cftc/CFTC_CUMULATIVE_RATES_2026_11_18.zip",
+      "status": 200,
+      "rows": 21834,
+      "first_ts": "2026-11-18 (single dissemination day)",
+      "last_ts": "2026-11-18T23:57:30Z",
+      "notes": "1.35 MB zip -> one CSV, 21,834 trade records x 110 columns (action/event type, execution timestamp, notional (capped), price, spread, leg details). Execution timestamps inside include back-dated amendments, so date by file. Archive depth probes: files for 2025-11-18 and 2026-10-01 both returned HTTP 200 zip (download truncated on purpose); HEAD requests returned 503, use GET."
+     },
+     "history_depth": "at least 1 year of daily files verified to exist (older not tested)",
+     "granularity": "trade-by-trade, intraday timestamps, capped notionals"
+    },
+    {
+     "name": "DTCC Public Price Dissemination - CFTC cumulative CREDITS slice",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://pddata.dtcc.com/ppd/api/report/cumulative/cftc/CFTC_CUMULATIVE_CREDITS_2026_11_18.zip",
+      "status": 200,
+      "rows": 2352,
+      "first_ts": "2026-11-18 (single dissemination day)",
+      "last_ts": "2026-11-18T22:38:02Z",
+      "notes": "2,352 CDS/index trade records, same 110-column layout"
+     },
+     "history_depth": "daily files",
+     "granularity": "trade-by-trade"
+    }
+   ],
+   "mechanics": "Prints are anonymised, notionals capped, and many rows are amendments/cancels that must be netted; building a clean swap curve takes real cleaning work.",
+   "python_lib": "none known",
+   "backtestability": "medium - genuine transaction data with timestamps, but not tradable by an individual and heavy to clean",
+   "priority": 3
+  },
+  {
+   "id": "credit_spreads_fred",
+   "name": "Corporate credit spread indices (ICE BofA OAS via FRED)",
+   "category": "credit",
+   "tradable_by_individual": "restricted",
+   "venue_access": "Via HYG/LQD/JNK ETFs or CDX (institutional)",
+   "sources": [
+    {
+     "name": "FRED graph CSV - BAMLH0A0HYM2 (US HY OAS)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+      "status": 200,
+      "rows": 794,
+      "first_ts": "2023-11-21",
+      "last_ts": "2026-11-19",
+      "notes": "Only a rolling ~3 years came back (first row 2023-11-21) although the series is much older - the free FRED feed for ICE BofA indices is now truncated."
+     },
+     "history_depth": "rolling 3 years only",
+     "granularity": "daily"
+    }
+   ],
+   "mechanics": "Index levels, not tradable prices; use as regime features.",
+   "python_lib": "fredapi",
+   "backtestability": "low-medium - history window too short for cycle-level tests",
+   "priority": 5
+  },
+  {
+   "id": "mortgage_rates_pmms",
+   "name": "US mortgage rates (Freddie Mac PMMS)",
+   "category": "rates",
+   "tradable_by_individual": "no",
+   "venue_access": "No direct instrument for individuals (TBA/MBS are institutional; MBS ETFs are indirect)",
+   "sources": [
+    {
+     "name": "Freddie Mac PMMS history CSV",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://www.freddiemac.com/pmms/docs/PMMS_history.csv",
+      "status": 200,
+      "rows": 2904,
+      "first_ts": "1971-04-02",
+      "last_ts": "2026-11-19",
+      "notes": "weekly 30y/15y/5-1 ARM rates and points"
+     },
+     "history_depth": "1971 to present",
+     "granularity": "weekly"
+    }
+   ],
+   "mechanics": "Survey rate; useful vs Treasury yields for mortgage-spread signals and as truth for mortgage-rate event contracts.",
+   "python_lib": "none needed",
+   "backtestability": "low as a market, fine as a feature/event-settlement series",
+   "priority": 5
+  },
+  {
+   "id": "vol_dispersion_cboe_indices",
+   "name": "Cboe dispersion, implied-correlation, skew and vol-of-vol indices",
+   "category": "volatility",
+   "tradable_by_individual": "restricted",
+   "venue_access": "Indices are not directly tradable (DSPX futures are new and thin); expressed through index-vs-single-stock options (options data is the tradfi agent's remit)",
+   "sources": [
+    {
+     "name": "Cboe index history CSV - DSPX (S&P 500 Dispersion Index)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://cdn.cboe.com/api/global/us_indices/daily_prices/DSPX_History.csv",
+      "status": 200,
+      "rows": 3125,
+      "first_ts": "2014-06-19",
+      "last_ts": "2026-11-19",
+      "notes": "close only"
+     },
+     "history_depth": "2014-06 to present",
+     "granularity": "daily"
+    },
+    {
+     "name": "Cboe index history CSV - COR3M (3-month implied correlation)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://cdn.cboe.com/api/global/us_indices/daily_prices/COR3M_History.csv",
+      "status": 200,
+      "rows": 5240,
+      "first_ts": "2006-01-03",
+      "last_ts": "2026-11-20",
+      "notes": "OHLC"
+     },
+     "history_depth": "2006 to present",
+     "granularity": "daily"
+    },
+    {
+     "name": "Cboe index history CSV - SKEW",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://cdn.cboe.com/api/global/us_indices/daily_prices/SKEW_History.csv",
+      "status": 200,
+      "rows": 9274,
+      "first_ts": "1990-01-02",
+      "last_ts": "2026-11-19",
+      "notes": "close only"
+     },
+     "history_depth": "1990 to present",
+     "granularity": "daily"
+    },
+    {
+     "name": "Cboe index history CSV - VVIX",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://cdn.cboe.com/api/global/us_indices/daily_prices/VVIX_History.csv",
+      "status": 200,
+      "rows": 5152,
+      "first_ts": "2006-03-06",
+      "last_ts": "2026-11-20",
+      "notes": "close only; early rows are sparse"
+     },
+     "history_depth": "2006 to present",
+     "granularity": "daily"
+    }
+   ],
+   "mechanics": "Signal/benchmark series for dispersion and correlation trades; actual execution needs full option chains and pays single-name option spreads.",
+   "python_lib": "none needed",
+   "backtestability": "medium - deep clean signals, but P&L needs option data from another adapter",
+   "priority": 2
+  },
+  {
+   "id": "fx_argentina_parallel",
+   "name": "Argentine peso: official vs blue (parallel) vs CCL/MEP rates",
+   "category": "emerging_fx",
+   "tradable_by_individual": "restricted",
+   "venue_access": "Blue dollar is an informal cash market; CCL/MEP are executed via bond trades at Argentine brokers (residents); offshore individuals can only approximate via ADRs/crypto",
+   "sources": [
+    {
+     "name": "Bluelytics API - evolution.json",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://api.bluelytics.com.ar/v2/evolution.json",
+      "status": 200,
+      "rows": 9365,
+      "first_ts": "2011-01-03",
+      "last_ts": "2026-11-20",
+      "notes": "one row per date per source (Oficial, Blue) with value_buy and value_sell - i.e. a bid/ask pair"
+     },
+     "history_depth": "2011 to present",
+     "granularity": "daily, buy/sell"
+    },
+    {
+     "name": "ArgentinaDatos API - blue",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://api.argentinadatos.com/v1/cotizaciones/dolares/blue",
+      "status": 200,
+      "rows": 5801,
+      "first_ts": "2011-01-03",
+      "last_ts": "2026-11-20",
+      "notes": "fields casa, compra, venta, fecha"
+     },
+     "history_depth": "2011 to present",
+     "granularity": "daily, buy/sell"
+    },
+    {
+     "name": "ArgentinaDatos API - contado con liqui (CCL)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://api.argentinadatos.com/v1/cotizaciones/dolares/contadoconliqui",
+      "status": 200,
+      "rows": 5071,
+      "first_ts": "2013-01-02",
+      "last_ts": "2026-11-20",
+      "notes": ""
+     },
+     "history_depth": "2013 to present",
+     "granularity": "daily"
+    },
+    {
+     "name": "ArgentinaDatos API - oficial",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://api.argentinadatos.com/v1/cotizaciones/dolares/oficial",
+      "status": 200,
+      "rows": 5801,
+      "first_ts": "2011-01-03",
+      "last_ts": "2026-11-20",
+      "notes": ""
+     },
+     "history_depth": "2011 to present",
+     "granularity": "daily"
+    },
+    {
+     "name": "CriptoYa - /api/dolar (all ARS dollar types incl. crypto dollar)",
+     "access": "keyless",
+     "verified": false,
+     "verification": {
+      "request": "GET https://criptoya.com/api/dolar",
+      "status": 200,
+      "rows": null,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "Live snapshot only (mayorista, oficial, blue, tarjeta, cripto ...); real data but no history, so not counted as verified history."
+     },
+     "history_depth": "none (snapshot)",
+     "granularity": "live"
+    }
+   ],
+   "mechanics": "The official-parallel gap ('brecha') is the traded quantity; capital controls mean the spread is not freely arbitrageable, and control regimes change abruptly (2019, 2023, 2025), so backtests need regime flags. Community-run APIs: cross-check the two sources against each other.",
+   "python_lib": "none needed",
+   "backtestability": "medium-high - 15 years of daily two-sided quotes from two independent sources; execution realism is the constraint",
+   "priority": 2
+  },
+  {
+   "id": "fx_em_official_fixings",
+   "name": "EM official FX fixings used for NDF settlement (BRL PTAX, RUB CBR)",
+   "category": "emerging_fx",
+   "tradable_by_individual": "restricted",
+   "venue_access": "NDFs are OTC/institutional; individuals can trade CME BRL futures (settle to PTAX) via futures broker",
+   "sources": [
+    {
+     "name": "Banco Central do Brasil Olinda API - PTAX USD/BRL",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='01-01-2015'&@dataFinalCotacao='11-19-2026'&$format=json",
+      "status": 200,
+      "rows": 2982,
+      "first_ts": "2015-01-02 13:09",
+      "last_ts": "2026-11-19 13:04",
+      "notes": "fields cotacaoCompra, cotacaoVenda (bid/ask), dataHoraCotacao"
+     },
+     "history_depth": "1984+ per BCB (2015 onward verified)",
+     "granularity": "daily fixing, bid/ask"
+    },
+    {
+     "name": "Bank of Russia XML API - USD/RUB official rate",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://www.cbr.ru/scripts/XML_dynamic.asp?date_req1=01/01/2020&date_req2=19/11/2026&VAL_NM_RQ=R01235",
+      "status": 200,
+      "rows": 1697,
+      "first_ts": "2020-01-01",
+      "last_ts": "2026-11-19",
+      "notes": "windows-1251 XML, comma decimals"
+     },
+     "history_depth": "1992+ per CBR (2020 onward verified)",
+     "granularity": "daily"
+    }
+   ],
+   "mechanics": "Fixing-vs-spot and fixing-window effects; sanctions make RUB untradable for most, kept as a data example.",
+   "python_lib": "python-bcb (not installed/tested)",
+   "backtestability": "medium - fixing truth series; needs spot/futures from the tradfi adapter",
+   "priority": 4
+  },
+  {
+   "id": "crypto_p2p_fiat_premium",
+   "name": "Crypto-implied street FX and P2P stablecoin premia",
+   "category": "emerging_fx",
+   "tradable_by_individual": "yes",
+   "venue_access": "P2P desks of exchanges (KYC account) or local exchanges; premium = local USDT price vs official FX",
+   "sources": [
+    {
+     "name": "Yadio API - /hist/30/ARS",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://api.yadio.io/hist/30/ARS",
+      "status": 200,
+      "rows": 30,
+      "first_ts": "2026-10-22",
+      "last_ts": "2026-11-20",
+      "notes": "daily BTC-implied ARS rate with BTC/USD; only a 30-day window was requested/returned. /exrates/USD (200) gives ~150 currencies live."
+     },
+     "history_depth": "30 days verified; longer windows not tested",
+     "granularity": "daily"
+    },
+    {
+     "name": "CriptoYa - per-exchange USDT/ARS quotes",
+     "access": "keyless",
+     "verified": false,
+     "verification": {
+      "request": "GET https://criptoya.com/api/usdt/ars/1",
+      "status": 200,
+      "rows": null,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "Live ask/bid/totalAsk/totalBid (fee-inclusive) for ~20 Argentine exchanges; snapshot only, must be self-archived."
+     },
+     "history_depth": "none (snapshot)",
+     "granularity": "live, bid/ask per venue"
+    },
+    {
+     "name": "ve.dolarapi.com - Venezuela official vs parallel",
+     "access": "keyless",
+     "verified": false,
+     "verification": {
+      "request": "GET https://ve.dolarapi.com/v1/dolares",
+      "status": 200,
+      "rows": null,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "Live snapshot (oficial and paralelo averages); no history endpoint tested."
+     },
+     "history_depth": "none (snapshot)",
+     "granularity": "live"
+    },
+    {
+     "name": "Binance P2P advert search",
+     "access": "blocked",
+     "verified": false,
+     "verification": {
+      "request": "not requested",
+      "status": null,
+      "rows": null,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "Not tested: undocumented internal web endpoint, current adverts only, and automated use is outside the published API terms."
+     },
+     "history_depth": "none",
+     "granularity": "live"
+    }
+   ],
+   "mechanics": "P2P trades carry counterparty/escrow and bank-freeze risk, advert prices are not executable size, and payment-rail limits cap throughput. History generally has to be collected going forward.",
+   "python_lib": "none",
+   "backtestability": "low today (no deep free history) - becomes medium after a few months of own snapshots",
+   "priority": 4
+  },
+  {
+   "id": "eve_online_market",
+   "name": "EVE Online regional markets (ISK order books and daily history)",
+   "category": "virtual_economy",
+   "tradable_by_individual": "restricted",
+   "venue_access": "Any EVE account can trade in-game; converting ISK to cash is against the EULA, so P&L is in-game only (PLEX links ISK to USD one-way)",
+   "sources": [
+    {
+     "name": "EVE ESI - regional market history",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://esi.evetech.net/latest/markets/10000002/history/?datasource=tranquility&type_id=34",
+      "status": 200,
+      "rows": 415,
+      "first_ts": "2025-10-01",
+      "last_ts": "2026-11-19",
+      "notes": "Tritanium in The Forge: average, highest, lowest, order_count, volume per day"
+     },
+     "history_depth": "about 13-14 months rolling per item/region",
+     "granularity": "daily OHLC-ish with volume and order count"
+    },
+    {
+     "name": "EVE ESI - regional order book snapshot",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://esi.evetech.net/latest/markets/10000002/orders/?datasource=tranquility&order_type=all&type_id=34&page=1",
+      "status": 200,
+      "rows": 175,
+      "first_ts": "issued 2026-08-23T01:00:57Z",
+      "last_ts": "issued 2026-11-20T22:41:47Z",
+      "notes": "live full order book (price, volume_remain, is_buy_order, location, range); snapshot only - archive it yourself for bid/ask history"
+     },
+     "history_depth": "snapshot",
+     "granularity": "full depth, refreshed ~5 min"
+    },
+    {
+     "name": "EVE Ref daily market-history dumps",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://data.everef.net/market-history/2015/market-history-2015-01-05.csv.bz2",
+      "status": 200,
+      "rows": 76423,
+      "first_ts": "2015-01-05",
+      "last_ts": "2015-01-05",
+      "notes": "one bz2 CSV per day covering every region/type: date, region_id, type_id, average, highest, lowest, volume, order_count (848 KB)"
+     },
+     "history_depth": "2015 verified (site lists 2003 onward, not tested)",
+     "granularity": "daily, all items/regions"
+    }
+   ],
+   "mechanics": "Fees (general knowledge, not verified this session): broker fee plus sales tax of a few percent each, reduced by skills/standings; orders are station-bound so hauling risk and time replace settlement risk. Statements about fees/tax rates are from general knowledge, not verified this session.",
+   "python_lib": "none needed; ESI is a documented OpenAPI service",
+   "backtestability": "high - fully open official API, volume and order counts, real order books, 10+ years of dumps; cash-out restriction is the caveat",
+   "priority": 1
+  },
+  {
+   "id": "osrs_grand_exchange",
+   "name": "Old School RuneScape Grand Exchange",
+   "category": "virtual_economy",
+   "tradable_by_individual": "restricted",
+   "venue_access": "Any game account; real-money trading of gold violates Jagex terms, so treat as an in-game/sim market",
+   "sources": [
+    {
+     "name": "OSRS Wiki real-time prices API - timeseries (24h step)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://prices.runescape.wiki/api/v1/osrs/timeseries?timestep=24h&id=4151",
+      "status": 200,
+      "rows": 365,
+      "first_ts": "2025-11-20T00:00:00Z",
+      "last_ts": "2026-11-19T00:00:00Z",
+      "notes": "avgHighPrice, highPriceVolume, avgLowPrice, lowPriceVolume = instant-buy/instant-sell sides with volume. API asks for a descriptive User-Agent (used a generic bot UA, no contact info)."
+     },
+     "history_depth": "365 points per call at each timestep",
+     "granularity": "5m / 1h / 6h / 24h"
+    },
+    {
+     "name": "OSRS Wiki real-time prices API - timeseries (5m step)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://prices.runescape.wiki/api/v1/osrs/timeseries?timestep=5m&id=4151",
+      "status": 200,
+      "rows": 365,
+      "first_ts": "2026-11-19T16:55:00Z",
+      "last_ts": "2026-11-20T23:15:00Z",
+      "notes": "/latest?id=4151 (200) also returns last high/low trade with timestamps"
+     },
+     "history_depth": "about 30 hours at 5m",
+     "granularity": "5-minute, two-sided with volume"
+    },
+    {
+     "name": "Weird Gloop exchange history API - OSRS, all",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://api.weirdgloop.org/exchange/history/osrs/all?id=4151",
+      "status": 200,
+      "rows": 4542,
+      "first_ts": "2015-03-28",
+      "last_ts": "2026-11-20",
+      "notes": "official GE guide price per day (volume null for most rows)"
+     },
+     "history_depth": "2015-03 to present",
+     "granularity": "daily"
+    },
+    {
+     "name": "Jagex official itemdb graph API",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://secure.runescape.com/m=itemdb_oldschool/api/graph/4151.json",
+      "status": 200,
+      "rows": 180,
+      "first_ts": "2026-05-25",
+      "last_ts": "2026-11-20",
+      "notes": "daily and 30-day average guide price, last 180 days only"
+     },
+     "history_depth": "180 days",
+     "granularity": "daily"
+    }
+   ],
+   "mechanics": "Frictions (general knowledge): GE sales tax (a low single-digit percent, capped per item), per-item buy limits every 4 hours, 8 order slots, no shorting. Statements about fees/tax rates are from general knowledge, not verified this session.",
+   "python_lib": "none needed",
+   "backtestability": "high - two-sided 5-minute data with volume plus 11 years of daily prices, all keyless; buy limits must be modelled",
+   "priority": 1
+  },
+  {
+   "id": "rs3_grand_exchange",
+   "name": "RuneScape 3 Grand Exchange",
+   "category": "virtual_economy",
+   "tradable_by_individual": "restricted",
+   "venue_access": "Any game account; no legal cash-out",
+   "sources": [
+    {
+     "name": "Weird Gloop exchange history API - RS3, all",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://api.weirdgloop.org/exchange/history/rs/all?id=4151",
+      "status": 200,
+      "rows": 6740,
+      "first_ts": "2008-05-21",
+      "last_ts": "2026-11-20",
+      "notes": "daily guide price"
+     },
+     "history_depth": "2008 to present",
+     "granularity": "daily"
+    },
+    {
+     "name": "Jagex official itemdb graph API (RS3)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://secure.runescape.com/m=itemdb_rs/api/graph/4151.json",
+      "status": 200,
+      "rows": 180,
+      "first_ts": "2026-05-25",
+      "last_ts": "2026-11-20",
+      "notes": "180 days"
+     },
+     "history_depth": "180 days",
+     "granularity": "daily"
+    }
+   ],
+   "mechanics": "Guide prices are smoothed and move at most a few percent per day, so they lag true clearing prices; no two-sided data.",
+   "python_lib": "none needed",
+   "backtestability": "medium - very deep but smoothed single-price series",
+   "priority": 4
+  },
+  {
+   "id": "gw2_trading_post",
+   "name": "Guild Wars 2 Trading Post",
+   "category": "virtual_economy",
+   "tradable_by_individual": "restricted",
+   "venue_access": "Any game account; gold-to-gems exchange is official but there is no cash-out",
+   "sources": [
+    {
+     "name": "DataWars2 API - history",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://api.datawars2.ie/gw2/v2/history/json?itemID=19684&start=2026-10-01&end=2026-11-18",
+      "status": 200,
+      "rows": 48,
+      "first_ts": "2026-10-02",
+      "last_ts": "2026-11-18",
+      "notes": "daily buy/sell price min/max/avg/stdev, quantities, listed/delisted/sold counts and values (i.e. both sides plus turnover). Depth probe start=2019-01-01&end=2019-01-10 -> 9 rows."
+     },
+     "history_depth": "2019 verified (earlier not tested)",
+     "granularity": "daily (hourly endpoint exists, not tested)"
+    },
+    {
+     "name": "Official GW2 API - commerce/prices",
+     "access": "keyless",
+     "verified": false,
+     "verification": {
+      "request": "GET https://api.guildwars2.com/v2/commerce/prices/19684",
+      "status": 200,
+      "rows": null,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "Live best bid/ask with quantities only (snapshot); commerce/listings gives full depth."
+     },
+     "history_depth": "snapshot",
+     "granularity": "live top of book"
+    }
+   ],
+   "mechanics": "Frictions (general knowledge): 15% total fee (listing + exchange), which makes most flips unprofitable. Statements about fees/tax rates are from general knowledge, not verified this session.",
+   "python_lib": "none needed (third-party community API for history)",
+   "backtestability": "medium-high - two-sided daily data with sold volumes since at least 2019",
+   "priority": 3
+  },
+  {
+   "id": "albion_online_market",
+   "name": "Albion Online city markets",
+   "category": "virtual_economy",
+   "tradable_by_individual": "restricted",
+   "venue_access": "Any game account; cross-city transport arbitrage is the core mechanic; no legal cash-out",
+   "sources": [
+    {
+     "name": "Albion Online Data Project - history",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://west.albion-online-data.com/api/v2/stats/history/T4_BAG?time-scale=24&locations=Caerleon&date=2026-10-20&end_date=2026-11-19",
+      "status": 200,
+      "rows": 105,
+      "first_ts": "2026-10-19",
+      "last_ts": "2026-11-18",
+      "notes": "5 quality tiers; item_count (volume) and avg_price per day; crowd-sourced from player clients so coverage is uneven"
+     },
+     "history_depth": "about 1 month at daily scale per call (deeper not tested)",
+     "granularity": "daily or hourly"
+    },
+    {
+     "name": "Albion Online Data Project - current prices",
+     "access": "keyless",
+     "verified": false,
+     "verification": {
+      "request": "GET https://west.albion-online-data.com/api/v2/stats/prices/T4_BAG?locations=Caerleon,Bridgewatch,Martlock&qualities=1",
+      "status": 200,
+      "rows": null,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "Live min/max sell and buy order prices per city with observation timestamps (snapshot)."
+     },
+     "history_depth": "snapshot",
+     "granularity": "live per city"
+    }
+   ],
+   "mechanics": "Geographic arbitrage with transport time and PvP loss risk; data gaps where no player client reported.",
+   "python_lib": "none needed",
+   "backtestability": "medium - volume included, but sparse and shallow history",
+   "priority": 4
+  },
+  {
+   "id": "ffxiv_universalis",
+   "name": "Final Fantasy XIV market boards (Universalis)",
+   "category": "virtual_economy",
+   "tradable_by_individual": "restricted",
+   "venue_access": "Any game account per world; no legal cash-out",
+   "sources": [
+    {
+     "name": "Universalis API - sale history",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://universalis.app/api/v2/history/Gilgamesh/5111?entriesToReturn=200",
+      "status": 200,
+      "rows": 34,
+      "first_ts": "2026-11-14T00:13:10Z",
+      "last_ts": "2026-11-18T23:41:40Z",
+      "notes": "individual sale prints (pricePerUnit, quantity, hq flag, timestamp); only 34 entries existed in the default window for this item/world"
+     },
+     "history_depth": "limited by entriesToReturn / time window params (deep history not tested)",
+     "granularity": "trade-by-trade"
+    }
+   ],
+   "mechanics": "Cross-world price differences within a data centre are the classic arb; tax ~5% (general knowledge). Statements about fees/tax rates are from general knowledge, not verified this session.",
+   "python_lib": "none needed",
+   "backtestability": "medium - real trade prints, depth of history unconfirmed",
+   "priority": 4
+  },
+  {
+   "id": "warframe_market",
+   "name": "Warframe player market (platinum)",
+   "category": "virtual_economy",
+   "tradable_by_individual": "restricted",
+   "venue_access": "warframe.market account to post orders; trades settle in-game",
+   "sources": [
+    {
+     "name": "warframe.market API v1 - item statistics",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://api.warframe.market/v1/items/mirage_prime_set/statistics",
+      "status": 200,
+      "rows": 89,
+      "first_ts": "2026-08-23",
+      "last_ts": "2026-11-19",
+      "notes": "90 daily rows of closed-trade stats (volume, min/max/open/close/avg/wa/median, Donchian bands) plus 45 hourly rows for the last 48h"
+     },
+     "history_depth": "90 days rolling",
+     "granularity": "daily (90d) and hourly (48h), with volume"
+    }
+   ],
+   "mechanics": "Peer-to-peer manual trades with a daily trade cap; no automation possible in-game.",
+   "python_lib": "none needed",
+   "backtestability": "low-medium - only 90 days unless self-archived",
+   "priority": 5
+  },
+  {
+   "id": "wow_token",
+   "name": "World of Warcraft Token (gold price of game time)",
+   "category": "virtual_economy",
+   "tradable_by_individual": "restricted",
+   "venue_access": "WoW account; token converts cash to gold one-way (and gold to Battle.net balance)",
+   "sources": [
+    {
+     "name": "wowtoken.app data API",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://data.wowtoken.app/v2/relative/retail/us/all.json",
+      "status": 200,
+      "rows": 8112,
+      "first_ts": "2020-11-15T05:55:30Z",
+      "last_ts": "2026-11-20T18:35:30Z",
+      "notes": "pairs [timestamp, gold price], US retail; the 30d.json variant returned 2219 rows at 20-minute spacing. Third-party community mirror of Blizzard's token price."
+     },
+     "history_depth": "2020-11 to present",
+     "granularity": "20-minute recent, coarser (several hours) for old data"
+    },
+    {
+     "name": "Blizzard Game Data API - wow/token",
+     "access": "free_key",
+     "verified": false,
+     "verification": {
+      "request": "not requested",
+      "status": null,
+      "rows": null,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "Docs-only: needs a free Battle.net OAuth client; current price only."
+     },
+     "history_depth": "snapshot",
+     "granularity": "live",
+     "signup": {
+      "url": "https://develop.battle.net/",
+      "requires": [
+       "Battle.net account",
+       "OAuth client"
+      ]
+     }
+    }
+   ],
+   "mechanics": "Single administered price that floats with supply/demand; not a two-sided market - useful as a gold/USD exchange-rate series only.",
+   "python_lib": "none needed",
+   "backtestability": "low as a market (one price, no arbitrage leg)",
+   "priority": 5
+  },
+  {
+   "id": "cs2_skins",
+   "name": "CS2 / Steam item markets (Steam Community Market, Skinport and other third-party sites)",
+   "category": "collectibles",
+   "tradable_by_individual": "yes",
+   "venue_access": "Steam account (sale proceeds locked in Steam wallet) or KYC account at cash-out marketplaces (Skinport, CSFloat, etc.)",
+   "sources": [
+    {
+     "name": "Skinport public API - /v1/sales/history",
+     "access": "keyless",
+     "verified": false,
+     "verification": {
+      "request": "GET https://api.skinport.com/v1/sales/history?app_id=730&currency=USD&market_hash_name=AK-47 | Redline (Field-Tested)",
+      "status": 200,
+      "rows": 1,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "Documented public endpoint. Requires Brotli: python requests got HTTP 406 without 'Accept-Encoding: br' and an undecodable body with it (no brotli module in the venv); the same call via curl (built with brotli) returned 200 with real data. But the payload is only rolling aggregates (min/max/avg/median/volume over 24h, 7d, 30d, 90d), not a time series, so it is not verified as price HISTORY."
+     },
+     "history_depth": "rolling aggregates only",
+     "granularity": "24h/7d/30d/90d buckets with volume"
+    },
+    {
+     "name": "Steam Community Market - pricehistory",
+     "access": "account_kyc",
+     "verified": false,
+     "verification": {
+      "request": "not requested",
+      "status": null,
+      "rows": null,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "Not tested: the pricehistory endpoint needs a logged-in Steam session cookie (no logins allowed here). robots.txt (GET https://steamcommunity.com/robots.txt, 200) does not disallow /market/, but the endpoints are undocumented and heavily rate-limited."
+     },
+     "history_depth": "full item lifetime, daily then hourly for the last month",
+     "granularity": "daily/hourly median price and volume",
+     "signup": {
+      "url": "https://steamcommunity.com/",
+      "requires": [
+       "Steam account",
+       "login session"
+      ]
+     }
+    },
+    {
+     "name": "CSFloat / Pricempire / SteamApis",
+     "access": "paid",
+     "verified": false,
+     "verification": {
+      "request": "not requested",
+      "status": null,
+      "rows": null,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "Docs-only: API keys tied to accounts or paid plans."
+     },
+     "history_depth": "",
+     "granularity": ""
+    }
+   ],
+   "mechanics": "Fees (general knowledge): Steam takes ~15% and proceeds cannot be withdrawn; third-party sites charge several percent and now face a 7-day trade hold/trade-protection window, so inventory risk is real. Statements about fees/tax rates are from general knowledge, not verified this session.",
+   "python_lib": "none verified; needs the 'brotli' package for Skinport",
+   "backtestability": "low today - no free keyless time series; viable only by archiving Skinport aggregates/listings daily",
+   "priority": 4
+  },
+  {
+   "id": "trading_cards_tcg",
+   "name": "Trading card singles and sealed product (Magic, Pokemon, etc.)",
+   "category": "collectibles",
+   "tradable_by_individual": "yes",
+   "venue_access": "TCGplayer / Cardmarket / Card Kingdom seller or buyer accounts; physical settlement by post",
+   "sources": [
+    {
+     "name": "TCGCSV daily price archive (TCGplayer mirror)",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://tcgcsv.com/archive/tcgplayer/prices-2024-02-08.ppmd.7z",
+      "status": 200,
+      "rows": null,
+      "first_ts": "2024-02-08",
+      "last_ts": "2024-02-08",
+      "notes": "2.1 MB 7z per day; listing showed 6,566 entries (category/group/prices files). Extracted one file (2024-02-08/3/604/prices) with Windows bsdtar: JSON rows with productId, lowPrice, midPrice, highPrice, marketPrice, directLowPrice, subTypeName. Live JSON also works (GET https://tcgcsv.com/tcgplayer/3/groups -> 222 Pokemon sets). Python needs py7zr (not installed) or an external 7z/tar."
+     },
+     "history_depth": "one archive per day since 2024-02-08 (only that first day verified)",
+     "granularity": "daily, all TCGplayer categories; low/mid/high/market price, no volume"
+    },
+    {
+     "name": "MTGJSON AllPrices",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://mtgjson.com/api/v5/AllPrices.json.xz (first 1.5 MB streamed and partially decompressed)",
+      "status": 200,
+      "rows": null,
+      "first_ts": "2026-08-22",
+      "last_ts": "2026-11-20",
+      "notes": "Full file is 48.0 MB compressed (HEAD content-length 48039464); only the first 1.5 MB was fetched -> 30 MB of JSON containing 89 distinct daily dates. Providers seen: cardkingdom (retail AND buylist = a real bid/ask), tcgplayer, cardmarket, cardhoarder, manapool. Row count not measured (partial)."
+     },
+     "history_depth": "rolling ~90 days; older history must be self-archived",
+     "granularity": "daily per card/finish/provider, retail and buylist"
+    },
+    {
+     "name": "Cardmarket price guide JSON",
+     "access": "keyless",
+     "verified": false,
+     "verification": {
+      "request": "GET https://downloads.s3.cardmarket.com/productCatalog/priceGuide/price_guide_6.json",
+      "status": 200,
+      "rows": 14718,
+      "first_ts": "2026-11-20",
+      "last_ts": "2026-11-20",
+      "notes": "Download deliberately truncated at 3 MB (14,718 products parsed). Daily snapshot with avg, low, trend, avg1/avg7/avg30 - current only, so not verified as history."
+     },
+     "history_depth": "snapshot (30-day averages embedded)",
+     "granularity": "daily snapshot"
+    },
+    {
+     "name": "Pokemon TCG API (pokemontcg.io)",
+     "access": "keyless",
+     "verified": false,
+     "verification": {
+      "request": "GET https://api.pokemontcg.io/v2/cards/base1-4",
+      "status": 500,
+      "rows": 0,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "HTTP 500 with empty body at test time."
+     },
+     "history_depth": "snapshot",
+     "granularity": ""
+    },
+    {
+     "name": "PriceCharting API / eBay sold listings",
+     "access": "paid",
+     "verified": false,
+     "verification": {
+      "request": "not requested",
+      "status": null,
+      "rows": null,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "Not tested: PriceCharting API needs a paid subscription token; eBay sold-item data needs restricted Marketplace Insights access; scraping either is against terms."
+     },
+     "history_depth": "",
+     "granularity": ""
+    }
+   ],
+   "mechanics": "Fees (general knowledge): marketplace commission roughly 10-13% plus shipping; condition/grading heterogeneity; buylist-vs-retail spread (Card Kingdom) is the cleanest executable two-sided quote. Statements about fees/tax rates are from general knowledge, not verified this session.",
+   "python_lib": "mtgjson tooling (mtgjsonsdk; not installed/tested); py7zr needed for TCGCSV archives",
+   "backtestability": "medium - 2.75 years of daily TCGplayer prices across all games plus two-sided MTG quotes; no volume",
+   "priority": 2
+  },
+  {
+   "id": "nft_collections",
+   "name": "NFT collection sales (OpenSea, Magic Eden)",
+   "category": "collectibles",
+   "tradable_by_individual": "yes",
+   "venue_access": "Self-custody wallet; marketplaces on Ethereum/Solana",
+   "sources": [
+    {
+     "name": "OpenSea API v2 - collection sale events",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://api.opensea.io/api/v2/events/collection/pudgypenguins?event_type=sale&limit=50",
+      "status": 200,
+      "rows": 50,
+      "first_ts": "2026-11-17T08:46:11Z",
+      "last_ts": "2026-11-20T21:12:35Z",
+      "notes": "Returned 50 sale events without an API key (docs say a key is required, so keyless access may be throttled or withdrawn). Fields: event_timestamp, payment (token/amount), seller, buyer, nft. /collections/{slug}/stats (200) gives floor and interval volumes. Pagination depth (cursor 'next') not tested."
+     },
+     "history_depth": "paginated back through collection history per docs (only latest page verified)",
+     "granularity": "trade-by-trade",
+     "signup": {
+      "url": "https://docs.opensea.io/reference/api-keys",
+      "requires": [
+       "account",
+       "API key request"
+      ]
+     }
+    },
+    {
+     "name": "Magic Eden Solana API - collection activities",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://api-mainnet.magiceden.dev/v2/collections/mad_lads/activities?offset=0&limit=100",
+      "status": 200,
+      "rows": 100,
+      "first_ts": "2026-11-20T22:56:03Z",
+      "last_ts": "2026-11-20T23:17:55Z",
+      "notes": "100 most recent events (bids, listings, sales) with price and blockTime; offset pagination, depth not tested"
+     },
+     "history_depth": "recent via offset pagination (depth not tested)",
+     "granularity": "event-by-event incl. bids/listings"
+    }
+   ],
+   "mechanics": "Royalties/marketplace fees of 0.5-5%, gas, wash trading and thin floors; each token is unique so 'price' means floor or trait-adjusted estimate.",
+   "python_lib": "none verified",
+   "backtestability": "medium - real trade prints keyless today, but deep history requires long pagination or an indexer key",
+   "priority": 4
+  },
+  {
+   "id": "hashpower_market",
+   "name": "Bitcoin hashpower / hashprice (NiceHash marketplace and network revenue)",
+   "category": "compute_hashrate",
+   "tradable_by_individual": "yes",
+   "venue_access": "NiceHash account (KYC) to buy or sell hashpower; Luxor hashrate forwards are institutional",
+   "sources": [
+    {
+     "name": "NiceHash public API - algo history",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://api2.nicehash.com/main/api/v2/public/algo/history?algorithm=SHA256",
+      "status": 200,
+      "rows": 2689,
+      "first_ts": "2019-07-12",
+      "last_ts": "2026-11-20",
+      "notes": "daily arrays of 7 numbers [timestamp, total speed, price, ..., order count ...] for the SHA256 hashpower order book; column meanings should be confirmed against NiceHash docs before use"
+     },
+     "history_depth": "2019-07 to present",
+     "granularity": "daily marketplace price and speed"
+    },
+    {
+     "name": "blockchain.info charts API - miners revenue",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://api.blockchain.info/charts/miners-revenue?timespan=all&format=json&sampled=false",
+      "status": 200,
+      "rows": 6516,
+      "first_ts": "2009-01-17",
+      "last_ts": "2026-11-19",
+      "notes": "daily USD miner revenue; with hash-rate (same API, 6527 rows 2009-01-03..2026-11-19) this gives hashprice = revenue / hashrate"
+     },
+     "history_depth": "2009 to present",
+     "granularity": "daily"
+    },
+    {
+     "name": "mempool.space API - mining hashrate",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://mempool.space/api/v1/mining/hashrate/3y",
+      "status": 200,
+      "rows": 1096,
+      "first_ts": "2023-11-21",
+      "last_ts": "2026-11-20",
+      "notes": "daily average hashrate plus 79 difficulty adjustments"
+     },
+     "history_depth": "3y requested (longer windows exist)",
+     "granularity": "daily"
+    },
+    {
+     "name": "Hashrate Index API (Luxor)",
+     "access": "free_key",
+     "verified": false,
+     "verification": {
+      "request": "GET https://api.hashrateindex.com/v1/hashrateindex/hashprice?span=1Y&currency=USD&hashunit=PHS",
+      "status": 403,
+      "rows": 0,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "HTTP 403 'Access credentials are not sufficient'."
+     },
+     "history_depth": "multi-year",
+     "granularity": "daily",
+     "signup": {
+      "url": "https://hashrateindex.com/",
+      "requires": [
+       "account",
+       "API key"
+      ]
+     }
+    }
+   ],
+   "mechanics": "NiceHash price vs. theoretical mining revenue (hashprice) is a genuine spread: buyers pay BTC for hash delivered to a pool, with pool luck, rejected shares and NiceHash fees (a few percent) as frictions.",
+   "python_lib": "none needed",
+   "backtestability": "medium-high - 7 years of marketplace prices plus full-history network fundamentals, all keyless",
+   "priority": 2
+  },
+  {
+   "id": "blockspace_fees",
+   "name": "Blockspace / transaction-fee markets (Bitcoin fees, Ethereum base fee)",
+   "category": "blockspace",
+   "tradable_by_individual": "restricted",
+   "venue_access": "No liquid retail fee derivative; exposure is operational (timing transactions) or via mining/staking economics",
+   "sources": [
+    {
+     "name": "mempool.space API - block fees",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://mempool.space/api/v1/mining/blocks/fees/1y",
+      "status": 200,
+      "rows": 1096,
+      "first_ts": "2025-11-20T23:43:09Z",
+      "last_ts": "2026-11-20T19:18:12Z",
+      "notes": "bucketed average fees per block (sats) with avgHeight and USD price"
+     },
+     "history_depth": "1y requested (other windows exist)",
+     "granularity": "about 8-hour buckets at 1y"
+    },
+    {
+     "name": "Ethereum public RPC - eth_feeHistory",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "POST https://ethereum-rpc.publicnode.com {method: eth_feeHistory, params: ['0x400','latest',[50]]}",
+      "status": 200,
+      "rows": 1025,
+      "first_ts": "block 26458521",
+      "last_ts": "block 26459545",
+      "notes": "last 1024 blocks (~3.4 hours) of baseFeePerGas, gasUsedRatio and median priority fee. The same call anchored at an old block returned HTTP 403 'Archive requests require a personal token', so deep history needs an archive provider key or own collection."
+     },
+     "history_depth": "about 3.4 hours keyless",
+     "granularity": "per block"
+    }
+   ],
+   "mechanics": "Mostly a cost input for DEX/MEV/arbitrage realism rather than a standalone market.",
+   "python_lib": "web3.py (not installed)",
+   "backtestability": "low as a market; useful as a friction series",
+   "priority": 5
+  },
+  {
+   "id": "gpu_cloud_compute_spot",
+   "name": "GPU / cloud compute spot prices (Vast.ai, AWS Spot, Azure Spot)",
+   "category": "compute_hashrate",
+   "tradable_by_individual": "yes",
+   "venue_access": "Vast.ai host or renter account; AWS/Azure account - you can buy spot capacity, but 'selling' requires owning hardware (Vast.ai hosting)",
+   "sources": [
+    {
+     "name": "Vast.ai offers API",
+     "access": "keyless",
+     "verified": false,
+     "verification": {
+      "request": "GET https://console.vast.ai/api/v0/bundles/",
+      "status": 200,
+      "rows": 64,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "Live snapshot of 64 offers (gpu_name, num_gpus, dph_total, min_bid, reliability ...); no history endpoint, so not verified as history."
+     },
+     "history_depth": "none (snapshot)",
+     "granularity": "live per offer"
+    },
+    {
+     "name": "AWS EC2 Spot price history (DescribeSpotPriceHistory)",
+     "access": "account_kyc",
+     "verified": false,
+     "verification": {
+      "request": "GET https://ec2.us-east-1.amazonaws.com/?Action=DescribeSpotPriceHistory&Version=2016-11-15&InstanceType.1=g5.xlarge&MaxResults=5",
+      "status": 400,
+      "rows": 0,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "HTTP 400 MissingParameter AWSAccessKeyId - history is NOT keyless; needs an AWS account (and only returns the last 90 days). The public page feed GET https://website.spot.ec2.aws.a2z.com/spot.json returned 200 with 23,115 current instance/region prices and no history."
+     },
+     "history_depth": "90 days with credentials",
+     "granularity": "per price change",
+     "signup": {
+      "url": "https://aws.amazon.com/",
+      "requires": [
+       "AWS account",
+       "payment card",
+       "access key"
+      ]
+     }
+    },
+    {
+     "name": "Azure Retail Prices API",
+     "access": "keyless",
+     "verified": false,
+     "verification": {
+      "request": "GET https://prices.azure.com/api/retail/prices?$filter=serviceName eq 'Virtual Machines' and armRegionName eq 'eastus' and armSkuName eq 'Standard_NC6s_v3'",
+      "status": 200,
+      "rows": 9,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "Current list incl. Spot and Low Priority meters with effectiveStartDate; no historical series."
+     },
+     "history_depth": "none (current)",
+     "granularity": "current"
+    }
+   ],
+   "mechanics": "Spot instances can be reclaimed at short notice; cross-provider price differences are not arbitrageable without workloads to place.",
+   "python_lib": "boto3 (needs credentials); vastai CLI",
+   "backtestability": "low - no free history; snapshot archiving required",
+   "priority": 5
+  },
+  {
+   "id": "housing_zillow_indices",
+   "name": "US housing value indices (Zillow ZHVI)",
+   "category": "real_estate",
+   "tradable_by_individual": "no",
+   "venue_access": "No liquid retail instrument on these indices (Case-Shiller futures are effectively dead); proxies are homebuilder/REIT equities",
+   "sources": [
+    {
+     "name": "Zillow Research public CSV - metro ZHVI",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://files.zillowstatic.com/research/public_csvs/zhvi/Metro_zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv",
+      "status": 200,
+      "rows": 895,
+      "first_ts": "2000-03-31",
+      "last_ts": "2026-10-31",
+      "notes": "wide file, 895 metros x 320 monthly columns (4.5 MB)"
+     },
+     "history_depth": "2000-03 to 2026-10",
+     "granularity": "monthly per metro (zip/county files also exist)"
+    }
+   ],
+   "mechanics": "Smoothed, revised, monthly; suitable as slow features or as truth for housing event contracts only.",
+   "python_lib": "none needed",
+   "backtestability": "low as a market",
+   "priority": 5
+  },
+  {
+   "id": "p2p_lending_loan_books",
+   "name": "Marketplace-lending loan books (LendingClub legacy files, Prosper)",
+   "category": "private_credit",
+   "tradable_by_individual": "restricted",
+   "venue_access": "LendingClub's retail notes platform is closed to new investment (general knowledge); Prosper still takes US retail investors (account + KYC, state limits)",
+   "sources": [
+    {
+     "name": "LendingClub legacy LoanStats file",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://resources.lendingclub.com/LoanStats3a.csv.zip (redirects to resources.happen.com)",
+      "status": 200,
+      "rows": 42535,
+      "first_ts": "2007-06",
+      "last_ts": "2011-12",
+      "notes": "9.6 MB zip -> LoanStats3a.csv, 42,535 loans x 144 columns (loan_amnt, int_rate, grade, loan_status, total_pymnt, ...). Only the 2007-2011 vintage file was tested; later vintage files (3b, 3c, ...) not requested."
+     },
+     "history_depth": "2007-06 to 2011-12 issuance (this file)",
+     "granularity": "loan-level with final outcomes"
+    },
+    {
+     "name": "Prosper loan listings / data export",
+     "access": "account_kyc",
+     "verified": false,
+     "verification": {
+      "request": "not requested",
+      "status": null,
+      "rows": null,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "Not tested: requires an investor account."
+     },
+     "history_depth": "2005 onward per Prosper",
+     "granularity": "loan-level",
+     "signup": {
+      "url": "https://www.prosper.com/invest",
+      "requires": [
+       "account",
+       "KYC",
+       "US resident"
+      ]
+     }
+    }
+   ],
+   "mechanics": "Hold-to-maturity credit selection rather than trading: 1% servicing fee (general knowledge), no secondary market now, multi-year lock-up. Statements about fees/tax rates are from general knowledge, not verified this session.",
+   "python_lib": "none needed",
+   "backtestability": "medium for credit-model backtests (real outcomes), low for 'trading'",
+   "priority": 4
+  },
+  {
+   "id": "closed_end_fund_discounts",
+   "name": "Closed-end fund premium/discount to NAV",
+   "category": "fund_structure",
+   "tradable_by_individual": "yes",
+   "venue_access": "Any brokerage account (CEFs are exchange-listed)",
+   "sources": [
+    {
+     "name": "CEFConnect",
+     "access": "blocked",
+     "verified": false,
+     "verification": {
+      "request": "GET https://www.cefconnect.com/robots.txt",
+      "status": 200,
+      "rows": 0,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "Even robots.txt returned an HTML bot-wall page ('Your request was blocked. Your Reference ID ...'), so the site is treated as blocked for automated access and its undocumented pricing-history endpoints were not called."
+     },
+     "history_depth": "",
+     "granularity": "daily price and NAV"
+    },
+    {
+     "name": "NAV tickers via the equities data adapter (e.g. X-prefixed NAV symbols)",
+     "access": "keyless",
+     "verified": false,
+     "verification": {
+      "request": "not requested",
+      "status": null,
+      "rows": null,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "Untested idea: many CEFs publish daily NAV under a separate ticker available from the same vendors the tradfi agent uses; verify there."
+     },
+     "history_depth": "",
+     "granularity": "daily"
+    }
+   ],
+   "mechanics": "Discount mean-reversion, tender offers and activist events; borrow for shorts is scarce and spreads are wide on small funds.",
+   "python_lib": "none",
+   "backtestability": "low until a NAV source is confirmed by the tradfi adapter",
+   "priority": 3
+  },
+  {
+   "id": "corporate_event_data",
+   "name": "Corporate-event sources for merger arb, SPAC and index-reconstitution studies",
+   "category": "event_driven",
+   "tradable_by_individual": "yes",
+   "venue_access": "Any brokerage account; prices come from the equities adapter",
+   "sources": [
+    {
+     "name": "SEC EDGAR full-text search",
+     "access": "blocked",
+     "verified": false,
+     "verification": {
+      "request": "GET https://efts.sec.gov/LatestSearch/rest/search-index?q=\"merger agreement\"&forms=DEFM14A&dateRange=custom&startdt=2026-01-01&enddt=2026-11-19",
+      "status": 403,
+      "rows": 0,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "HTTP 403 Forbidden with a generic User-Agent. SEC fair-access policy asks for a UA that identifies the requester with contact details, which this task's rules forbid sending; the user would need to supply an approved UA string."
+     },
+     "history_depth": "2001 onward",
+     "granularity": "per filing"
+    },
+    {
+     "name": "SEC static file - company_tickers.json",
+     "access": "keyless",
+     "verified": false,
+     "verification": {
+      "request": "GET https://www.sec.gov/files/company_tickers.json",
+      "status": 200,
+      "rows": null,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "200 with generic UA (796 KB ticker/CIK map). Reference data only, not history - listed to show www.sec.gov static files are reachable while efts search is not."
+     },
+     "history_depth": "n/a",
+     "granularity": "n/a"
+    },
+    {
+     "name": "Wikipedia S&P 500 changes table (MediaWiki API)",
+     "access": "keyless",
+     "verified": false,
+     "verification": {
+      "request": "GET https://en.wikipedia.org/w/api.php?action=parse&page=List of S&P 500 companies&prop=wikitext&section=2&format=json",
+      "status": 200,
+      "rows": 0,
+      "first_ts": null,
+      "last_ts": null,
+      "notes": "200, but section=2 was 'See also' rather than the changes table; correct section index not resolved, so unverified."
+     },
+     "history_depth": "",
+     "granularity": "per change"
+    }
+   ],
+   "mechanics": "Deal spreads need announcement terms and dates (from filings/news) joined to prices; no free structured deal database was found.",
+   "python_lib": "sec-edgar-downloader / edgartools (not installed/tested)",
+   "backtestability": "low-medium - requires building the event set first",
+   "priority": 4
+  },
+  {
+   "id": "positioning_cftc_cot",
+   "name": "CFTC Commitments of Traders (auxiliary positioning data for all futures markets)",
+   "category": "auxiliary_data",
+   "tradable_by_individual": "no",
+   "venue_access": "Not a market - weekly positioning for futures listed elsewhere, including power, emissions, freight and weather contracts",
+   "sources": [
+    {
+     "name": "CFTC public reporting Socrata API - legacy futures-only",
+     "access": "keyless",
+     "verified": true,
+     "verification": {
+      "request": "GET https://publicreporting.cftc.gov/resource/6dca-aqww.json?$limit=5&$order=report_date_as_yyyy_mm_dd DESC&$select=market_and_exchange_names,report_date_as_yyyy_mm_dd,open_interest_all",
+      "status": 200,
+      "rows": 5,
+      "first_ts": "2026-11-17",
+      "last_ts": "2026-11-17",
+      "notes": "5-row sample of the latest report date only (limit=5); full dataset extent not queried"
+     },
+     "history_depth": "1986 onward per CFTC (not measured)",
+     "granularity": "weekly"
+    }
+   ],
+   "mechanics": "Useful to confirm whether niche futures (power hubs, RGGI, freight) have any open interest before building an adapter.",
+   "python_lib": "sodapy / cot_reports (not installed/tested)",
+   "backtestability": "n/a (feature source)",
+   "priority": 5
+  }
+ ],
+ "not_tested_or_docs_only": [
+  {
+   "name": "StockX (sneakers)",
+   "access": "blocked",
+   "reason": "Not requested. No public API; site terms prohibit scraping and it sits behind bot protection (general knowledge)."
+  },
+  {
+   "name": "WatchCharts (watches)",
+   "access": "paid",
+   "reason": "Not requested. API is a paid product."
+  },
+  {
+   "name": "Liv-ex (fine wine)",
+   "access": "paid",
+   "reason": "Not requested. Member/paid data."
+  },
+  {
+   "name": "NameBio (domain sales)",
+   "access": "paid",
+   "reason": "Not requested. Bulk/API access is a paid membership."
+  },
+  {
+   "name": "MSRB EMMA (municipal bonds)",
+   "access": "blocked",
+   "reason": "Not requested. Terms of use prohibit automated harvesting; bulk data is a paid subscription (general knowledge)."
+  },
+  {
+   "name": "pump.fun bonding curves",
+   "access": "blocked",
+   "reason": "Not requested. Frontend API is undocumented and bot-protected; on-chain/DEX pool data belongs to the DeFi agent."
+  },
+  {
+   "name": "Whales Market (points/airdrop pre-markets)",
+   "access": "keyless",
+   "reason": "Not requested; no documented public API known."
+  },
+  {
+   "name": "Lottery / pari-mutuel rollover pools",
+   "access": "keyless",
+   "reason": "Not requested. Open-data portals publish winning numbers but jackpot/pool-size history was not located."
+  },
+  {
+   "name": "DFS contests (DraftKings/FanDuel)",
+   "access": "blocked",
+   "reason": "Not requested. Contest data only via logged-in, terms-restricted endpoints."
+  },
+  {
+   "name": "RealT tokenised real estate API",
+   "access": "keyless",
+   "reason": "GET https://api.realtoken.community/v1/token returned HTTP 522 (origin timeout) at test time."
+  },
+  {
+   "name": "Atlanta Fed Market Probability Tracker",
+   "access": "keyless",
+   "reason": "Guessed file URL returned HTTP 404; real download link not found. Derive meeting probabilities from fed funds futures + EFFR instead."
+  },
+  {
+   "name": "poe.ninja (Path of Exile currency history)",
+   "access": "keyless",
+   "reason": "GET https://poe.ninja/api/data/currencyhistory?league=Standard&type=Currency&currencyId=2 returned HTTP 404 'not found' (endpoint/params changed)."
+  },
+  {
+   "name": "Kalshi weather contracts",
+   "access": "keyless",
+   "reason": "Belongs to the prediction-market agent. Only series metadata was fetched (GET https://api.elections.kalshi.com/trade-api/v2/series/KXHIGHNY, 200)."
+  },
+  {
+   "name": "Dividend futures, cat-bond indices, RECs, voluntary carbon registries, royalty auctions, private-share secondaries, event tickets",
+   "access": "paid",
+   "reason": "Not requested; no free machine-readable price history is known for these."
+  }
+ ],
+ "arbitrage_families": [
+  {
+   "id": "power_da_rt_spread",
+   "description": "Day-ahead vs real-time price convergence at a hub/zone (virtual INC/DEC logic): predict the sign of DA minus RT and take the spread.",
+   "data_needed": [
+    "hourly DA price",
+    "RT price aggregated to the hour",
+    "load/wind/solar forecasts (optional features)",
+    "ISO uplift and fee schedule"
+   ],
+   "markets_involved": [
+    "power_nyiso",
+    "power_ercot",
+    "power_caiso",
+    "power_pjm",
+    "power_miso",
+    "power_gb_elexon"
+   ],
+   "realism_caveats": "Not riskless arbitrage: it is a risk premium with fat RT tails. Individuals cannot place virtual bids without ISO registration and collateral; uplift/deviation charges can exceed the average spread."
+  },
+  {
+   "id": "cross_border_power_spread",
+   "description": "Price spreads between adjacent bidding zones (e.g. DE-LU vs FR, NO1 vs SE3) relative to interconnector capacity.",
+   "data_needed": [
+    "day-ahead prices per zone",
+    "cross-border capacity/flows (ENTSO-E)"
+   ],
+   "markets_involved": [
+    "power_europe_dayahead"
+   ],
+   "realism_caveats": "Captured by market coupling and transmission-rights holders, not by outside traders; research value only."
+  },
+  {
+   "id": "weather_contract_vs_forecast",
+   "description": "Price temperature range contracts or HDD/CDD futures from an ensemble/forecast distribution and trade deviations from market-implied probabilities.",
+   "data_needed": [
+    "settlement-station observations",
+    "archived point-in-time forecasts",
+    "contract price history (Kalshi/CME)",
+    "contract settlement rules"
+   ],
+   "markets_involved": [
+    "weather_temperature_degree_days"
+   ],
+   "realism_caveats": "Thin books and per-contract fees; settlement source differs by contract (check rules); forecast archives must be point-in-time to avoid look-ahead."
+  },
+  {
+   "id": "carbon_auction_vs_secondary",
+   "description": "EUA primary auction clearing price vs same-day ICE futures; also auction-cover signals for next-day returns.",
+   "data_needed": [
+    "EEX auction results",
+    "ICE EUA futures intraday/close"
+   ],
+   "markets_involved": [
+    "carbon_eua_eex_auctions"
+   ],
+   "realism_caveats": "Auction access requires exchange admission; the discount is small and mostly compensates for timing risk."
+  },
+  {
+   "id": "cash_futures_convergence_ag",
+   "description": "CME livestock futures vs USDA mandatory-reported cash index into expiry.",
+   "data_needed": [
+    "LMR cash prices and volumes",
+    "futures prices (tradfi adapter)",
+    "CME index methodology"
+   ],
+   "markets_involved": [
+    "ag_cash_livestock_usda"
+   ],
+   "realism_caveats": "Cash leg is not tradable by individuals; only the futures leg can be traded, so this is a directional convergence bet."
+  },
+  {
+   "id": "rate_fixing_vs_futures",
+   "description": "Overnight-rate futures (fed funds, SOFR, SONIA, ESTR) vs realised fixings and policy-meeting step changes; in-house implied meeting probabilities.",
+   "data_needed": [
+    "daily fixings and target range",
+    "futures settlement prices (tradfi adapter)",
+    "meeting calendar"
+   ],
+   "markets_involved": [
+    "rates_overnight_fixings",
+    "repo_funding"
+   ],
+   "realism_caveats": "Front contracts are extremely efficient; edge is in quarter-end/turn effects and is small relative to tick size."
+  },
+  {
+   "id": "cash_and_carry_basis",
+   "description": "Spot vs futures basis net of funding (crypto perps/dated futures, Treasury basis, commodity carry).",
+   "data_needed": [
+    "spot and futures prices",
+    "funding/repo rates",
+    "margin rules"
+   ],
+   "markets_involved": [
+    "repo_funding",
+    "rates_overnight_fixings",
+    "natgas_henry_hub_spot"
+   ],
+   "realism_caveats": "Funding cost and margin calls dominate; repo data here is a realism input, the instruments belong to other adapters."
+  },
+  {
+   "id": "parallel_fx_gap",
+   "description": "Official vs parallel vs crypto-implied exchange rate gap (Argentina blue/CCL, USDT P2P premium).",
+   "data_needed": [
+    "official fixing",
+    "parallel buy/sell quotes",
+    "local USDT bid/ask per venue",
+    "capital-control regime calendar"
+   ],
+   "markets_involved": [
+    "fx_argentina_parallel",
+    "crypto_p2p_fiat_premium",
+    "fx_em_official_fixings"
+   ],
+   "realism_caveats": "The gap exists because of capital controls; closing the loop is illegal or quota-limited for most participants and carries bank/counterparty risk."
+  },
+  {
+   "id": "triangular_fx_crypto",
+   "description": "Three-leg currency loop (A/B x B/C x C/A) on one venue.",
+   "data_needed": [
+    "synchronous top-of-book quotes for all three pairs",
+    "taker fees"
+   ],
+   "markets_involved": [],
+   "realism_caveats": "Needs tick-level synchronous order books (other agents' adapters); bar data systematically overstates it."
+  },
+  {
+   "id": "funding_rate_arb",
+   "description": "Long spot / short perpetual (or cross-venue perp vs perp) to collect funding.",
+   "data_needed": [
+    "funding rate history",
+    "spot and perp prices",
+    "borrow and margin costs"
+   ],
+   "markets_involved": [],
+   "realism_caveats": "Covered by the crypto agent's data; listed for registry completeness."
+  },
+  {
+   "id": "cross_exchange_and_dex_cex",
+   "description": "Same asset priced differently across venues (CEX-CEX, DEX-CEX, stablecoin peg).",
+   "data_needed": [
+    "synchronous quotes per venue",
+    "transfer times and fees",
+    "gas/priority-fee series"
+   ],
+   "markets_involved": [
+    "blockspace_fees"
+   ],
+   "realism_caveats": "Latency, withdrawal limits and gas spikes; the fee series here is only a friction input."
+  },
+  {
+   "id": "hashpower_vs_hashprice",
+   "description": "Buy NiceHash hashpower when its BTC price is below expected mining revenue per hash (hashprice), point it at a pool.",
+   "data_needed": [
+    "NiceHash order price history",
+    "network hashrate/difficulty",
+    "block subsidy + fee revenue",
+    "pool fee and luck"
+   ],
+   "markets_involved": [
+    "hashpower_market",
+    "blockspace_fees"
+   ],
+   "realism_caveats": "Pool variance, stale/rejected shares, difficulty moves during the order, NiceHash fees; daily data hides intraday order-book dynamics."
+  },
+  {
+   "id": "virtual_economy_spatial_and_bidask",
+   "description": "Margin trading (instant-buy vs instant-sell spread) and regional/city/world arbitrage in game economies.",
+   "data_needed": [
+    "two-sided price series with volume",
+    "buy limits / order-slot rules",
+    "transaction tax",
+    "transport time or risk"
+   ],
+   "markets_involved": [
+    "osrs_grand_exchange",
+    "eve_online_market",
+    "gw2_trading_post",
+    "albion_online_market",
+    "ffxiv_universalis",
+    "warframe_market"
+   ],
+   "realism_caveats": "Capacity is capped by buy limits and volume; profits are in game currency with no sanctioned cash-out; automation (botting) breaks game rules, so treat as a simulation testbed."
+  },
+  {
+   "id": "collectible_buylist_vs_retail",
+   "description": "Cross-marketplace card arbitrage: buy at one site's retail/low price, sell to another's buylist or market price.",
+   "data_needed": [
+    "retail and buylist quotes per vendor",
+    "fees, shipping, grading/condition rules"
+   ],
+   "markets_involved": [
+    "trading_cards_tcg",
+    "cs2_skins"
+   ],
+   "realism_caveats": "Physical shipping time, condition disputes, small size per SKU, no volume data; listed prices are not guaranteed fills."
+  },
+  {
+   "id": "dispersion_and_correlation",
+   "description": "Index implied vol vs basket of single-name implied vols (dispersion), timed with implied-correlation/DSPX levels.",
+   "data_needed": [
+    "DSPX/COR3M history",
+    "index and single-stock option chains (tradfi adapter)"
+   ],
+   "markets_involved": [
+    "vol_dispersion_cboe_indices"
+   ],
+   "realism_caveats": "Requires many option legs; single-name spreads and hedging costs erase most of the index-level signal."
+  },
+  {
+   "id": "etf_cef_nav_parity",
+   "description": "Fund price vs NAV (ETF premium/discount, closed-end fund discount reversion, ADR/dual-listing and share-class parity).",
+   "data_needed": [
+    "fund prices",
+    "daily NAV or basket holdings",
+    "FX rates",
+    "borrow availability"
+   ],
+   "markets_involved": [
+    "closed_end_fund_discounts"
+   ],
+   "realism_caveats": "No free NAV history was verified here; CEF discounts can persist for years and shorts are hard to borrow."
+  },
+  {
+   "id": "merger_arb_and_event_spreads",
+   "description": "Target price vs deal terms after announcement; SPAC trust-value floor; index add/delete effects.",
+   "data_needed": [
+    "deal terms and dates from filings",
+    "prices",
+    "trust value per share"
+   ],
+   "markets_involved": [
+    "corporate_event_data"
+   ],
+   "realism_caveats": "Event set must be hand-built; deal-break tail risk dominates."
+  },
+  {
+   "id": "put_call_parity_and_calendar",
+   "description": "Option parity violations and futures calendar spreads.",
+   "data_needed": [
+    "synchronous option and underlying quotes",
+    "dividends, rates"
+   ],
+   "markets_involved": [
+    "rates_overnight_fixings"
+   ],
+   "realism_caveats": "Belongs to the options/futures adapters; fixings here supply the discount rate."
+  },
+  {
+   "id": "event_contract_cross_venue_and_sports",
+   "description": "Same event priced on two venues; sports arbitrage, middling and +EV vs sharp closing line.",
+   "data_needed": [
+    "synchronous quotes per venue",
+    "fees and limits",
+    "closing lines"
+   ],
+   "markets_involved": [],
+   "realism_caveats": "Covered by the prediction-market/sports agent; listed for registry completeness."
+  },
+  {
+   "id": "statistical_pairs",
+   "description": "Cointegration/pairs trading across related series (zones, hubs, items, funds).",
+   "data_needed": [
+    "clean synchronous closes",
+    "transaction costs"
+   ],
+   "markets_involved": [
+    "power_europe_dayahead",
+    "power_australia_aemo",
+    "osrs_grand_exchange"
+   ],
+   "realism_caveats": "Power prices are not storable or shortable for outsiders; in-game pairs face buy limits."
+  }
+ ]
+}

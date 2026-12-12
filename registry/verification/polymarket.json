@@ -1,0 +1,246 @@
+{
+ "data": {
+  "adapter": "polymarket",
+  "checked_at": "2026-11-21T06:45:52Z",
+  "checks": [
+   {
+    "end": "2024-11-10",
+    "first_ts": "2024-01-05T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2024-11-07T00:00:00+00:00",
+    "ok": true,
+    "rows": 308,
+    "sha256": "8add8c337a1765e1d9ac564f76f77375f46e94046806aac7082ec4702e4e5f21",
+    "start": "2024-01-01",
+    "symbol": "21742633143463906290569050155826241533067272736897614950488156847949938836455"
+   },
+   {
+    "end": "2024-11-08",
+    "first_ts": "2024-11-01T00:00:00+00:00",
+    "interval": "1h",
+    "kind": "bars",
+    "last_ts": "2024-11-06T16:00:00+00:00",
+    "ok": true,
+    "rows": 137,
+    "sha256": "0b4d708bd14930e5453ebb274be1d7d676419b5e0af9d598726b8bf3aca69ca2",
+    "start": "2024-11-01",
+    "symbol": "21742633143463906290569050155826241533067272736897614950488156847949938836455"
+   },
+   {
+    "end": "2024-11-06",
+    "first_ts": "2024-11-03T11:59:02+00:00",
+    "interval": "1d",
+    "kind": "events",
+    "last_ts": "2024-11-04T11:59:02+00:00",
+    "ok": true,
+    "rows": 64,
+    "sha256": "8d736639e6f087e67c702b87c67169c3e3b8a5524cfc3770a2e14c3f27350809",
+    "start": "2024-11-04",
+    "symbol": "politics@v20000000"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "event"
+  ],
+  "n_periods": 177,
+  "n_trades": 49,
+  "ok": true,
+  "ran_at": "2026-11-21T06:45:57Z",
+  "seconds": 1.1,
+  "summary": {
+   "bands": {
+    "favourites": [
+     0.8,
+     0.95
+    ],
+    "longshots": [
+     0.05,
+     0.2
+    ]
+   },
+   "calibration_24h_before_schedule": [
+    {
+     "avg_price": 0.007821759259259261,
+     "price_bucket": "(0.0, 0.05]",
+     "tokens": 216,
+     "win_rate": 0.0
+    },
+    {
+     "avg_price": 0.11711224489795921,
+     "price_bucket": "(0.05, 0.2]",
+     "tokens": 49,
+     "win_rate": 0.1836734693877551
+    },
+    {
+     "avg_price": 0.2921250000000001,
+     "price_bucket": "(0.2, 0.4]",
+     "tokens": 60,
+     "win_rate": 0.4166666666666667
+    },
+    {
+     "avg_price": 0.5014925373134329,
+     "price_bucket": "(0.4, 0.6]",
+     "tokens": 67,
+     "win_rate": 0.4925373134328358
+    },
+    {
+     "avg_price": 0.7112083333333334,
+     "price_bucket": "(0.6, 0.8]",
+     "tokens": 60,
+     "win_rate": 0.5833333333333334
+    },
+    {
+     "avg_price": 0.8846145833333333,
+     "price_bucket": "(0.8, 0.95]",
+     "tokens": 48,
+     "win_rate": 0.8333333333333334
+    },
+    {
+     "avg_price": 0.9921782407407407,
+     "price_bucket": "(0.95, 1.0]",
+     "tokens": 216,
+     "win_rate": 1.0
+    }
+   ],
+   "comparison": {
+    "favourites_frictionless": {
+     "avg_price_paid": 0.8828877551020408,
+     "avg_price_quoted": 0.8828877551020408,
+     "fees": 0.0,
+     "final_bankroll": 98098.34629049673,
+     "n_bets": 49,
+     "roi_on_stakes": -0.07802229449804256,
+     "skipped_no_cash": 0,
+     "spread_slippage": 0.0,
+     "total_staked": 24373.2092440707,
+     "win_rate": 0.8163265306122449,
+     "win_rate_minus_price_z": -1.4489901829245082
+    },
+    "favourites_net": {
+     "avg_price_paid": 0.892302193877551,
+     "avg_price_quoted": 0.8828877551020408,
+     "fees": 131.08740000000003,
+     "final_bankroll": 97735.55076406474,
+     "n_bets": 49,
+     "roi_on_stakes": -0.09307585879622618,
+     "skipped_no_cash": 0,
+     "spread_slippage": 257.1028718764074,
+     "total_staked": 24329.071632772986,
+     "win_rate": 0.8163265306122449,
+     "win_rate_minus_price_z": -1.4489901829245082
+    },
+    "longshots_frictionless": {
+     "avg_price_paid": 0.11711224489795921,
+     "avg_price_quoted": 0.11711224489795921,
+     "fees": 0.0,
+     "final_bankroll": 112170.72224001306,
+     "n_bets": 49,
+     "roi_on_stakes": 0.4899399430617864,
+     "skipped_no_cash": 0,
+     "spread_slippage": 0.0,
+     "total_staked": 24841.25332577388,
+     "win_rate": 0.1836734693877551,
+     "win_rate_minus_price_z": 1.4489901829245093
+    },
+    "longshots_net": {
+     "avg_price_paid": 0.12269780612244899,
+     "avg_price_quoted": 0.11711224489795921,
+     "fees": 1078.3325699999998,
+     "final_bankroll": 109085.35630820248,
+     "n_bets": 49,
+     "roi_on_stakes": 0.36969120073688816,
+     "skipped_no_cash": 0,
+     "spread_slippage": 1296.3204317190687,
+     "total_staked": 24575.527602748203,
+     "win_rate": 0.1836734693877551,
+     "win_rate_minus_price_z": 1.4489901829245093
+    }
+   },
+   "cost_model": {
+    "fee_formula": true,
+    "half_spread_abs": 0.005,
+    "max_participation": 0.01,
+    "notes": "PUBLISHED: taker fee = shares x 0.05 x p x (1-p), rounded to 5 dp; makers pay nothing; coefficients by category since 2026-11-20 23:59 UTC are in FEE_COEFFICIENTS (geopolitics 0); a live market's own feeSchedule.rate is used when present, otherwise 0.05 (today's highest) \u2014 markets resolved before 2026 were fee-free when they traded. Taker rebates (10-60 % of fees) need >= 200k USD of 30-day weighted volume and maker rebates (3-15 %) need maker fills: neither is credited; every fill is a taker fill. ASSUMPTIONS: half-spread of half a cent in absolute terms (a one-cent-wide book: 1 % of a 50c price but 10 % of a 5c longshot) and slippage 0.5 % of price - no historical book exists to measure either; liquidity is capped per bet through the events' max_stake column (0.1 % of lifetime volume, at most 1,000 USD) because no per-bar volume or depth history exists. No gas is charged (trading is relayed) and no deposit/bridge costs are modelled.",
+    "settlement": "binary: 1.00 or 0.00 per share after UMA resolution; stake locked until then",
+    "slippage_bps": 50.0,
+    "sources": [
+     "https://docs.polymarket.com/programs/fee-and-rebate-changes-november-2026",
+     "https://docs.polymarket.com/trading/fees",
+     "https://gamma-api.polymarket.com/markets (per-market feesEnabled / feeSchedule.rate)"
+    ]
+   },
+   "costs": {
+    "fees": 131.08740000000003,
+    "profit_commission": 0.0,
+    "spread_slippage_impact": 257.1028718764074
+   },
+   "data": {
+    "fetched_at": "2026-11-21T01:01:44Z",
+    "first_ts": "2024-12-24T17:59:02+00:00",
+    "last_ts": "2025-06-29T11:59:06+00:00",
+    "rows": 716,
+    "sha256": "4f1b7608578ef8d67b11ba139ced580a7151b6a32fedca32255364fecdc00a9b"
+   },
+   "engines": [
+    "event"
+   ],
+   "events": "polymarket:all@v2000000",
+   "fidelity": "settlement",
+   "first_entry": "2024-12-24 17:59:02+00:00",
+   "last_settlement": "2025-07-09 00:30:39+00:00",
+   "market": "prediction_market",
+   "markets": 358,
+   "metrics": {
+    "avg_price": 0.8828877551020408,
+    "bet_win_rate": 0.8163265306122449,
+    "cagr": -0.04613497025693292,
+    "calmar": -1.7888637719793545,
+    "final_bankroll": 97735.55076406474,
+    "hit_rate": 0.4393939393939394,
+    "kurtosis": 16.249056456224523,
+    "max_drawdown": -0.02579009703231072,
+    "n_bets": 49,
+    "n_periods": 177,
+    "psr_vs_zero": 0.025245811391631345,
+    "roi_on_stakes": -0.09307585879622618,
+    "sharpe": -2.2436329353346194,
+    "sharpe_per_period": -0.11743711518654418,
+    "skew": -3.577836325557236,
+    "skipped_no_cash": 0,
+    "skipped_no_edge": 0,
+    "sortino": -1.2206358394067414,
+    "total_return": -0.022644492359353063,
+    "total_staked": 24329.071632772986,
+    "volatility": 0.02095314581000547,
+    "years": 0.485
+   },
+   "n_trades": 49,
+   "rows": 716,
+   "selection": {
+    "anchor": "scheduled",
+    "closed_before_entry": 334,
+    "horizon": "1 days 00:00:00",
+    "min_volume": 2000000.0,
+    "resolved_binary_markets": 699,
+    "rows": 716,
+    "tokens_priced_at_0_or_1": 0,
+    "tokens_without_price": 14
+   },
+   "sizing": {
+    "capital": 100000.0,
+    "sizing": "flat",
+    "stake_frac": 0.005
+   },
+   "window": {
+    "end": "2025-07-01",
+    "interval": "1d",
+    "start": "2025-01-01"
+   }
+  }
+ }
+}

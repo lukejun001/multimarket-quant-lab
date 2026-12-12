@@ -1,0 +1,571 @@
+{
+ "data": {
+  "adapter": "football_data",
+  "checked_at": "2026-11-21T06:42:36Z",
+  "checks": [
+   {
+    "end": "2024-06-01",
+    "first_ts": "2023-08-11T19:00:00+00:00",
+    "interval": "native",
+    "kind": "events",
+    "last_ts": "2024-05-19T15:00:00+00:00",
+    "ok": true,
+    "rows": 2660,
+    "sha256": "a42a1d319f4b723c49be08f7db156cf793cce2ad04c2c4a26b01d8f0acd52873",
+    "start": "2023-08-01",
+    "symbol": "E0/2324"
+   },
+   {
+    "end": "2013-06-01",
+    "first_ts": "2012-08-24T00:00:00+00:00",
+    "interval": "native",
+    "kind": "events",
+    "last_ts": "2013-05-18T00:00:00+00:00",
+    "ok": true,
+    "rows": 1530,
+    "sha256": "e351bef4a86646ed85263c81fc85900fb572684adeb4d463876aed4efa5becf7",
+    "start": "2012-08-01",
+    "symbol": "D1/1213"
+   },
+   {
+    "end": "2025-06-01",
+    "first_ts": "2024-08-15T17:00:00+00:00",
+    "interval": "native",
+    "kind": "events",
+    "last_ts": "2025-05-25T19:00:00+00:00",
+    "ok": true,
+    "rows": 2660,
+    "sha256": "3c3e077c443c87c36803a3cc98d541bc8fa0affbad3146a8001ba4e3dd5866ce",
+    "start": "2024-08-01",
+    "symbol": "SP1/2425"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "event"
+  ],
+  "n_periods": 1753,
+  "n_trades": 5322,
+  "ok": true,
+  "ran_at": "2026-11-21T06:42:39Z",
+  "seconds": 2.2,
+  "summary": {
+   "avg_overround_by_source": {
+    "avg_close": {
+     "avg_overround": 0.04317,
+     "matches": 5330
+    },
+    "avg_pre": {
+     "avg_overround": 0.04393,
+     "matches": 5330
+    },
+    "bet365_close": {
+     "avg_overround": 0.05531,
+     "matches": 5330
+    },
+    "bet365_pre": {
+     "avg_overround": 0.05434,
+     "matches": 5330
+    },
+    "bwin_close": {
+     "avg_overround": 0.05431,
+     "matches": 5301
+    },
+    "bwin_pre": {
+     "avg_overround": 0.0549,
+     "matches": 5309
+    },
+    "interwetten_close": {
+     "avg_overround": 0.05172,
+     "matches": 4776
+    },
+    "interwetten_pre": {
+     "avg_overround": 0.05172,
+     "matches": 4795
+    },
+    "max_close": {
+     "avg_overround": -0.01048,
+     "matches": 5330
+    },
+    "max_pre": {
+     "avg_overround": 0.00089,
+     "matches": 5330
+    },
+    "pinnacle_close": {
+     "avg_overround": 0.02639,
+     "matches": 5330
+    },
+    "pinnacle_pre": {
+     "avg_overround": 0.02861,
+     "matches": 5327
+    },
+    "vcbet_close": {
+     "avg_overround": 0.05128,
+     "matches": 5330
+    },
+    "vcbet_pre": {
+     "avg_overround": 0.05914,
+     "matches": 5330
+    },
+    "william_hill_close": {
+     "avg_overround": 0.0604,
+     "matches": 5330
+    },
+    "william_hill_pre": {
+     "avg_overround": 0.06079,
+     "matches": 5330
+    }
+   },
+   "betfair_exchange": {
+    "avg_overround": {
+     "betfair_ex_close": {
+      "avg_overround": 0.00554,
+      "matches": 1066
+     },
+     "max_close": {
+      "avg_overround": 0.00109,
+      "matches": 1066
+     },
+     "pinnacle_close": {
+      "avg_overround": 0.03006,
+      "matches": 1066
+     }
+    },
+    "commission_on_net_winnings": 0.05,
+    "home_at_betfair_exchange_close_net": {
+     "avg_odds": 2.915,
+     "final_bankroll": 85209.89,
+     "n_bets": 1066,
+     "profit_commission": 2307.41,
+     "roi_level_stakes_direct": -0.12637,
+     "roi_on_stakes": -0.14754,
+     "roi_std_error": 0.03832,
+     "skipped_no_cash": 0,
+     "total_staked": 100244.18,
+     "win_rate": 0.4146
+    },
+    "home_at_betfair_exchange_close_no_commission": {
+     "avg_odds": 2.915,
+     "final_bankroll": 87317.42,
+     "n_bets": 1066,
+     "profit_commission": 0.0,
+     "roi_level_stakes_direct": -0.12637,
+     "roi_on_stakes": -0.12495,
+     "roi_std_error": 0.03832,
+     "skipped_no_cash": 0,
+     "total_staked": 101504.02,
+     "win_rate": 0.4146
+    },
+    "home_at_pinnacle_close_same_matches": {
+     "avg_odds": 2.803,
+     "final_bankroll": 85512.41,
+     "n_bets": 1066,
+     "profit_commission": 0.0,
+     "roi_level_stakes_direct": -0.14599,
+     "roi_on_stakes": -0.14422,
+     "roi_std_error": 0.0371,
+     "skipped_no_cash": 0,
+     "total_staked": 100455.94,
+     "win_rate": 0.4146
+    },
+    "season": "2425"
+   },
+   "caveats": [
+    "Bookmaker commission is zero because the margin is in the odds; the loss in (a) is that margin.",
+    "The market maximum is the best of many bookmakers at one snapshot: taking it every time needs funded, unrestricted accounts everywhere, and bookmakers limit accounts that win - the engine cannot model that.",
+    "GBP 500 stake cap per bet is an assumption; no limits, liquidity or matched volume are in the data.",
+    "Fixed leagues, seasons, threshold and stake; nothing was tuned."
+   ],
+   "cost_models": {
+    "betfair_exchange": {
+     "max_participation": 1.0,
+     "notes": "Betfair Exchange: commission on NET WINNINGS only, at the 5 % rate of the default 'Rewards' package for UK and Ireland customers (published; the alternatives are 'Basic' 2 % and 'Rewards+' 8 %, and the Expert Fee on large long-run profits is not included). Betfair nets winnings per market; the engine charges per bet, which is identical for one bet per match market and overstates commission when several selections of one market are backed. Assumptions: the recorded closing back price could be matched for up to GBP 500 with no slippage - the file has no order book, lay prices or matched volume. Betfair's own charges page is geo-blocked from the US, so the rate is cited from a UK guide that quotes it.",
+     "profit_fee_frac": 0.05,
+     "settlement": "at full time (90 minutes plus stoppage)",
+     "sources": [
+      "https://www.sportinglife.com/free-bets/guides/betfair-exchange-education/how-does-commission-work",
+      "https://www.betfair.com/aboutUs/Betfair.Charges/"
+     ]
+    },
+    "sportsbook": {
+     "max_participation": 1.0,
+     "notes": "Fixed-odds bookmaker: commission is ZERO because the bookmaker's margin (overround, about 2-3 % at Pinnacle and 5-6 % at high-street books on 1X2) is already in the recorded odds, so the cost is paid through the price. Fact: the odds are the site's recorded snapshots. Assumptions: the recorded price could be taken with no slippage, and a stake cap of GBP 500 per bet (`max_stake` from `to_bets`; GBP 500 in top divisions, GBP 100 below) - real limits are not in the data. NOT modelled and not modellable by the engine: bookmakers limit or close winning accounts within weeks, void obvious errors and delay bets, and the `max` column is the best price across many books at one instant, obtainable only with funded, unrestricted accounts at all of them. Treat any profit found at soft-book or market-maximum odds as an upper bound.",
+     "settlement": "at full time (90 minutes plus stoppage; extra time does not count)",
+     "sources": [
+      "https://www.football-data.co.uk/notes.txt",
+      "https://www.football-data.co.uk/data.php"
+     ]
+    }
+   },
+   "costs": {
+    "fees": 0.0,
+    "profit_commission": 0.0,
+    "spread_slippage_impact": 0.0
+   },
+   "data": [
+    {
+     "fetched_at": "2026-11-21T00:57:29Z",
+     "first_ts": "2019-08-09T19:00:00+00:00",
+     "last_ts": "2020-07-26T15:00:00+00:00",
+     "rows": 2660,
+     "sha256": "3087644d4d05357a4845b8cd2b4ca98ca55bfd67dce33d2b55864ef9d0c035f7",
+     "symbol": "E0/1920"
+    },
+    {
+     "fetched_at": "2026-11-21T00:57:29Z",
+     "first_ts": "2019-08-16T19:00:00+00:00",
+     "last_ts": "2020-07-19T19:00:00+00:00",
+     "rows": 2660,
+     "sha256": "a080d19ebc0e61cbc61a7018e0143a7760110cc7ce8f3577ba340a43340c3d61",
+     "symbol": "SP1/1920"
+    },
+    {
+     "fetched_at": "2026-11-21T00:57:30Z",
+     "first_ts": "2019-08-16T18:30:00+00:00",
+     "last_ts": "2020-06-27T13:30:00+00:00",
+     "rows": 2142,
+     "sha256": "0a2be50cfccb694ba326823ca7d9a2be8e5d9676003d4fdf5d536b6dd6358a27",
+     "symbol": "D1/1920"
+    },
+    {
+     "fetched_at": "2026-11-21T00:57:31Z",
+     "first_ts": "2020-09-12T11:30:00+00:00",
+     "last_ts": "2021-05-23T15:00:00+00:00",
+     "rows": 2660,
+     "sha256": "13443305bfa3bae649dd909e6b14967d69aae077370eac1a0c778198c8545fd7",
+     "symbol": "E0/2021"
+    },
+    {
+     "fetched_at": "2026-11-21T00:57:32Z",
+     "first_ts": "2020-09-12T14:00:00+00:00",
+     "last_ts": "2021-05-23T19:00:00+00:00",
+     "rows": 2660,
+     "sha256": "37e3b01caa2ec343c90fb58d9858ee4e88bd4d47a0f7c8c54441838754d120fd",
+     "symbol": "SP1/2021"
+    },
+    {
+     "fetched_at": "2026-11-21T00:57:33Z",
+     "first_ts": "2020-09-18T18:30:00+00:00",
+     "last_ts": "2021-05-22T13:30:00+00:00",
+     "rows": 2142,
+     "sha256": "90c00fae11205bbc153559fb6bba51c619ef8eccb9e0f4ba7fdeeb6029014990",
+     "symbol": "D1/2021"
+    },
+    {
+     "fetched_at": "2026-11-21T00:57:34Z",
+     "first_ts": "2021-08-13T19:00:00+00:00",
+     "last_ts": "2022-05-22T15:00:00+00:00",
+     "rows": 2660,
+     "sha256": "e6f2356c1e3460bfb38eb898c7ff50bd16baf5b512f20fdb1269fbb8c3dcba84",
+     "symbol": "E0/2122"
+    },
+    {
+     "fetched_at": "2026-11-21T00:57:35Z",
+     "first_ts": "2021-08-13T19:00:00+00:00",
+     "last_ts": "2022-05-22T20:00:00+00:00",
+     "rows": 2660,
+     "sha256": "4fa0f1785ab9d20a46a856206ba4905f698bf914a47c47dfb507c54890f4adf5",
+     "symbol": "SP1/2122"
+    },
+    {
+     "fetched_at": "2026-11-21T00:57:36Z",
+     "first_ts": "2021-08-13T18:30:00+00:00",
+     "last_ts": "2022-05-14T13:30:00+00:00",
+     "rows": 2142,
+     "sha256": "dfd76dc6ea458ebbd3a90153e08b7c5d4fd8bef75e99aa927e5f8b949d9234fa",
+     "symbol": "D1/2122"
+    },
+    {
+     "fetched_at": "2026-11-21T00:57:37Z",
+     "first_ts": "2022-08-05T19:00:00+00:00",
+     "last_ts": "2023-05-28T15:30:00+00:00",
+     "rows": 2660,
+     "sha256": "fbd38751a03823a5ac5fcf197540a57dd0217f2b59f4a6db4cd080e8f121c5d2",
+     "symbol": "E0/2223"
+    },
+    {
+     "fetched_at": "2026-11-21T00:57:38Z",
+     "first_ts": "2022-08-12T19:00:00+00:00",
+     "last_ts": "2023-06-04T19:00:00+00:00",
+     "rows": 2660,
+     "sha256": "4e95477c578e91d859444ae25968cf9562516ce56340ff1cec62b209bc0c3dbc",
+     "symbol": "SP1/2223"
+    },
+    {
+     "fetched_at": "2026-11-21T00:57:39Z",
+     "first_ts": "2022-08-05T18:30:00+00:00",
+     "last_ts": "2023-05-27T13:30:00+00:00",
+     "rows": 2142,
+     "sha256": "94c2f06310a71f4a8e158c5e60a2a7cd25aa023218f18d76fa7f8c0704c97a99",
+     "symbol": "D1/2223"
+    },
+    {
+     "fetched_at": "2026-11-21T00:57:40Z",
+     "first_ts": "2023-08-11T19:00:00+00:00",
+     "last_ts": "2024-05-19T15:00:00+00:00",
+     "rows": 2660,
+     "sha256": "a42a1d319f4b723c49be08f7db156cf793cce2ad04c2c4a26b01d8f0acd52873",
+     "symbol": "E0/2324"
+    },
+    {
+     "fetched_at": "2026-11-21T00:57:41Z",
+     "first_ts": "2023-08-11T17:30:00+00:00",
+     "last_ts": "2024-05-26T19:00:00+00:00",
+     "rows": 2660,
+     "sha256": "ef6e9c56fd1e084195909bb08f6de9720eb864d1a6e29ddd08ef5f31b147e881",
+     "symbol": "SP1/2324"
+    },
+    {
+     "fetched_at": "2026-11-21T00:57:42Z",
+     "first_ts": "2023-08-18T18:30:00+00:00",
+     "last_ts": "2024-05-18T13:30:00+00:00",
+     "rows": 2142,
+     "sha256": "be31bc49483c0b1177d07398655f1d82ceed71a856122c6cbe96a9bef5e5603f",
+     "symbol": "D1/2324"
+    },
+    {
+     "fetched_at": "2026-11-21T00:57:43Z",
+     "first_ts": "2024-08-16T19:00:00+00:00",
+     "last_ts": "2025-05-25T15:00:00+00:00",
+     "rows": 2660,
+     "sha256": "90605855ffcb8dbace670f9793bd1b689a1ab5eba99bfb7c6ab6773b702ec6c4",
+     "symbol": "E0/2425"
+    },
+    {
+     "fetched_at": "2026-11-21T00:57:44Z",
+     "first_ts": "2024-08-15T17:00:00+00:00",
+     "last_ts": "2025-05-25T19:00:00+00:00",
+     "rows": 2660,
+     "sha256": "3c3e077c443c87c36803a3cc98d541bc8fa0affbad3146a8001ba4e3dd5866ce",
+     "symbol": "SP1/2425"
+    },
+    {
+     "fetched_at": "2026-11-21T00:57:45Z",
+     "first_ts": "2024-08-23T18:30:00+00:00",
+     "last_ts": "2025-05-17T13:30:00+00:00",
+     "rows": 2142,
+     "sha256": "de36b1338cb1139549e671510ceb58e3abb5fb8043a57233ea9a25b647289d73",
+     "symbol": "D1/2425"
+    }
+   ],
+   "engines": [
+    "event"
+   ],
+   "fidelity": "settlement",
+   "instruments": [
+    "E0/1920",
+    "SP1/1920",
+    "D1/1920",
+    "E0/2021",
+    "SP1/2021",
+    "D1/2021",
+    "E0/2122",
+    "SP1/2122",
+    "D1/2122",
+    "E0/2223",
+    "SP1/2223",
+    "D1/2223",
+    "E0/2324",
+    "SP1/2324",
+    "D1/2324",
+    "E0/2425",
+    "SP1/2425",
+    "D1/2425"
+   ],
+   "knowable_when": "Closing odds are only known at kick-off, so every bet here is placed AT THE CLOSE (entry_ts = kick-off). The value rule compares two closing snapshots: it assumes the best bookmaker's price and Pinnacle's were available simultaneously and that the best price could be taken, which the data cannot confirm.",
+   "leagues": [
+    "E0",
+    "SP1",
+    "D1"
+   ],
+   "market": "sportsbook_odds",
+   "markets": [
+    "sportsbook_odds",
+    "betting_exchange"
+   ],
+   "matches": 5330,
+   "metrics": {
+    "avg_price": 0.25432549263807025,
+    "bet_win_rate": 0.26362269823374673,
+    "cagr": 0.05780074906992083,
+    "calmar": 0.473128849651369,
+    "final_bankroll": 130980.13598830435,
+    "hit_rate": 0.4065934065934066,
+    "kurtosis": 20.792022148405575,
+    "max_drawdown": -0.1221670357081629,
+    "n_bets": 5322,
+    "n_periods": 1753,
+    "psr_vs_zero": 0.9759159130575887,
+    "roi_on_stakes": 0.04394491976225998,
+    "sharpe": 0.8518214581992809,
+    "sharpe_per_period": 0.04458637289971834,
+    "skew": 2.6421572403256937,
+    "skipped_no_cash": 0,
+    "skipped_no_edge": 0,
+    "sortino": 1.2892901714047467,
+    "total_return": 0.309801359883042,
+    "total_staked": 704976.5059511752,
+    "volatility": 0.06872511623521434,
+    "years": 4.803
+   },
+   "n_trades": 5322,
+   "naive_back_every_home_team": {
+    "avg_close": {
+     "avg_odds": 2.845,
+     "avg_overround_of_source": 0.04317,
+     "final_bankroll": 85598.52,
+     "n_bets": 5330,
+     "profit_commission": 0.0,
+     "roi_expected_from_margin": -0.04138,
+     "roi_level_stakes_direct": -0.02821,
+     "roi_on_stakes": -0.02915,
+     "roi_std_error": 0.01909,
+     "skipped_no_cash": 0,
+     "total_staked": 494060.53,
+     "win_rate": 0.4424
+    },
+    "bet365_close": {
+     "avg_odds": 2.794,
+     "avg_overround_of_source": 0.05531,
+     "final_bankroll": 78361.18,
+     "n_bets": 5330,
+     "profit_commission": 0.0,
+     "roi_expected_from_margin": -0.05241,
+     "roi_level_stakes_direct": -0.04482,
+     "roi_on_stakes": -0.04574,
+     "roi_std_error": 0.01871,
+     "skipped_no_cash": 0,
+     "total_staked": 473119.83,
+     "win_rate": 0.4424
+    },
+    "max_close": {
+     "avg_odds": 3.078,
+     "avg_overround_of_source": -0.01048,
+     "final_bankroll": 118092.46,
+     "n_bets": 5330,
+     "profit_commission": 0.0,
+     "roi_expected_from_margin": 0.01059,
+     "roi_level_stakes_direct": 0.03239,
+     "roi_on_stakes": 0.03084,
+     "roi_std_error": 0.02123,
+     "skipped_no_cash": 0,
+     "total_staked": 586745.1,
+     "win_rate": 0.4424
+    },
+    "pinnacle_close": {
+     "avg_odds": 2.903,
+     "avg_overround_of_source": 0.02639,
+     "final_bankroll": 92375.98,
+     "n_bets": 5330,
+     "profit_commission": 0.0,
+     "roi_expected_from_margin": -0.02571,
+     "roi_level_stakes_direct": -0.01388,
+     "roi_on_stakes": -0.01484,
+     "roi_std_error": 0.01943,
+     "skipped_no_cash": 0,
+     "total_staked": 513846.38,
+     "win_rate": 0.4424
+    }
+   },
+   "seasons": [
+    "1920",
+    "2021",
+    "2122",
+    "2223",
+    "2324"
+   ],
+   "value_rule": {
+    "at_bet365_close_only": {
+     "avg_odds": 7.493,
+     "final_bankroll": 104833.61,
+     "n_bets": 268,
+     "profit_commission": 0.0,
+     "roi_level_stakes_direct": 0.18082,
+     "roi_on_stakes": 0.17395,
+     "roi_std_error": 0.1896,
+     "skipped_no_cash": 0,
+     "total_staked": 27787.26,
+     "win_rate": 0.194
+    },
+    "at_market_max_close": {
+     "avg_odds": 5.62,
+     "final_bankroll": 130980.14,
+     "n_bets": 5322,
+     "profit_commission": 0.0,
+     "roi_level_stakes_direct": 0.05306,
+     "roi_on_stakes": 0.04394,
+     "roi_std_error": 0.03109,
+     "skipped_no_cash": 0,
+     "total_staked": 704976.51,
+     "win_rate": 0.2636
+    },
+    "at_market_max_close_by_season": {
+     "1920": {
+      "n_bets": 1053,
+      "roi_on_stakes": 0.19245
+     },
+     "2021": {
+      "n_bets": 1068,
+      "roi_on_stakes": 0.10959
+     },
+     "2122": {
+      "n_bets": 1259,
+      "roi_on_stakes": 0.011
+     },
+     "2223": {
+      "n_bets": 1015,
+      "roi_on_stakes": 0.06354
+     },
+     "2324": {
+      "n_bets": 927,
+      "roi_on_stakes": -0.14215
+     }
+    },
+    "at_market_max_close_including_suspect_rows": {
+     "avg_odds": 5.601,
+     "final_bankroll": 134078.91,
+     "n_bets": 5522,
+     "profit_commission": 0.0,
+     "roi_level_stakes_direct": 0.05543,
+     "roi_on_stakes": 0.04641,
+     "roi_std_error": 0.03065,
+     "skipped_no_cash": 0,
+     "total_staked": 734369.53,
+     "win_rate": 0.2666
+    },
+    "fair_odds": "Pinnacle closing 1X2, margin removed by proportional normalisation",
+    "share_of_those_bets_where_max_close_equals_max_pre": 0.0526,
+    "suspect_rows": {
+     "event_ids": [
+      "D1/1920:20190824:Schalke 04 v Bayern Munich",
+      "D1/1920:20190901:Werder Bremen v Augsburg",
+      "D1/1920:20190914:RB Leipzig v Bayern Munich",
+      "D1/1920:20191220:Hoffenheim v Dortmund",
+      "D1/1920:20200119:Hertha v Bayern Munich",
+      "D1/1920:20200606:Leverkusen v Bayern Munich",
+      "D1/1920:20200612:Hoffenheim v RB Leipzig",
+      "D1/1920:20200620:Fortuna Dusseldorf v Augsburg",
+      "D1/1920:20200620:Hertha v Leverkusen",
+      "D1/1920:20200620:Hoffenheim v Union Berlin",
+      "D1/1920:20200620:Paderborn v M'gladbach",
+      "D1/1920:20200620:Schalke 04 v Wolfsburg",
+      "D1/2021:20201023:Stuttgart v FC Koln",
+      "D1/2021:20201101:Freiburg v Leverkusen",
+      "D1/2021:20210205:Hertha v Bayern Munich",
+      "D1/2122:20210911:Greuther Furth v Wolfsburg",
+      "D1/2122:20210918:Augsburg v M'gladbach",
+      "D1/2122:20210925:M'gladbach v Dortmund",
+      "D1/2122:20211120:Union Berlin v Hertha",
+      "D1/2122:20220107:Bayern Munich v M'gladbach"
+     ],
+     "matches": 95,
+     "rule": "market-maximum closing book below 0.95 (an arbitrage of more than 5 % across bookmakers at the close is taken to be a stale or mis-recorded quote, not a takeable price); excluded from the headline, included in the line above"
+    },
+    "threshold": 0.02
+   }
+  }
+ }
+}

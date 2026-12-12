@@ -1,0 +1,29 @@
+name: Bug report
+description: Something did not work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please never paste keys, tokens, `.env` contents or licensed data (CRSP rows or ids). The doctor below shows key names only.
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `python -m mqlab doctor`
+      description: Run it in the repository folder and paste everything it prints.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: The command you ran and what it printed
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected instead
+    validations:
+      required: false

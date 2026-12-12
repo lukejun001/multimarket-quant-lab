@@ -1,0 +1,188 @@
+{
+ "data": {
+  "adapter": "manifold",
+  "checked_at": "2026-11-21T06:45:24Z",
+  "checks": [
+   {
+    "end": "2024-07-01",
+    "first_ts": "2023-06-07T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2024-06-08T00:00:00+00:00",
+    "ok": true,
+    "rows": 56,
+    "sha256": "09570d65c2a1ecc1547b3ef5444d209462871165756a9f888d1dd63042c7b869",
+    "start": "2023-06-01",
+    "symbol": "jLe53Wo2iIAgqUcSVtkY"
+   },
+   {
+    "end": "2023-06-08",
+    "first_ts": null,
+    "interval": "1d",
+    "kind": "events",
+    "last_ts": null,
+    "ok": true,
+    "rows": 46,
+    "sha256": "b47ca9f24a2c608440314836454fcaf87214454b71f410afdfee7d8d959ffab8",
+    "start": "2023-06-01",
+    "symbol": "resolved@24+50"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "event"
+  ],
+  "n_periods": 1053,
+  "n_trades": 223,
+  "ok": true,
+  "ran_at": "2026-11-21T06:45:35Z",
+  "seconds": 1.5,
+  "summary": {
+   "calibration": [
+    {
+     "markets": 138,
+     "mean_probability": 0.03222470506582481,
+     "probability_24h_before_close": "(0.0, 0.1]",
+     "resolved_yes": 0.007246376811594203
+    },
+    {
+     "markets": 16,
+     "mean_probability": 0.13436815068043753,
+     "probability_24h_before_close": "(0.1, 0.2]",
+     "resolved_yes": 0.1875
+    },
+    {
+     "markets": 14,
+     "mean_probability": 0.30933896974242486,
+     "probability_24h_before_close": "(0.2, 0.4]",
+     "resolved_yes": 0.21428571428571427
+    },
+    {
+     "markets": 20,
+     "mean_probability": 0.5031189966717747,
+     "probability_24h_before_close": "(0.4, 0.6]",
+     "resolved_yes": 0.7
+    },
+    {
+     "markets": 24,
+     "mean_probability": 0.6820605101328575,
+     "probability_24h_before_close": "(0.6, 0.8]",
+     "resolved_yes": 0.7916666666666666
+    },
+    {
+     "markets": 9,
+     "mean_probability": 0.8772535070142321,
+     "probability_24h_before_close": "(0.8, 0.9]",
+     "resolved_yes": 1.0
+    },
+    {
+     "markets": 57,
+     "mean_probability": 0.9676687912824703,
+     "probability_24h_before_close": "(0.9, 1.0]",
+     "resolved_yes": 1.0
+    }
+   ],
+   "comparison": {
+    "fade_the_crowd_net": {
+     "avg_price": 0.04446929077178384,
+     "bet_win_rate": 0.017937219730941704,
+     "max_drawdown": -0.7175100805576329,
+     "n_bets": 223,
+     "roi_on_stakes": -0.8426942544054744,
+     "skipped_no_cash": 0,
+     "total_return": -0.7175100805576329
+    },
+    "follow_the_crowd_frictionless": {
+     "avg_price": 0.9555307092282161,
+     "bet_win_rate": 0.9730941704035875,
+     "max_drawdown": -0.011047960383709032,
+     "n_bets": 223,
+     "roi_on_stakes": 0.028202773715590553,
+     "skipped_no_cash": 0,
+     "total_return": 0.027541008919445886
+    },
+    "follow_the_crowd_net": {
+     "avg_price": 0.9555307092282161,
+     "bet_win_rate": 0.9730941704035875,
+     "max_drawdown": -0.01170023773019735,
+     "n_bets": 223,
+     "roi_on_stakes": 0.007423238304682941,
+     "skipped_no_cash": 0,
+     "total_return": 0.00724458178057974
+    }
+   },
+   "cost_model": {
+    "max_participation": 0.05,
+    "notes": "All amounts are MANA, a play-money currency: nothing here is a real-money cost or return. Published facts (manifoldmarkets/manifold, common/src/fees.ts and calculate-cpmm.ts): trading fees are currently zero (a taker fee applied from 2024-04-16 for a period; the fee actually charged on each historical bet is in the bars' `fees_mana` column); binary markets are a constant-product AMM, YES^p * NO^(1-p) = k, so every purchase moves the price against the buyer. Assumption: the pool state at past bets is not published, so impact is modelled as a flat 2.5 % worse fill, which is what the AMM formula gives for a stake of 5 % of a market's subsidised liquidity at a 50 % price (stake b into pools y = n = L: shares = L + b - L^2/(L + b); b = 0.05 L pays 0.512 per share instead of 0.500). Event rows carry `max_stake` = 5 % of the market's liquidity so bets stay inside that regime; resting limit orders, which add depth, are ignored. Not modelled: loans, daily bonuses, liquidity provision, selling before resolution.",
+    "settlement": "at resolution, in mana (play money)",
+    "slippage_bps": 250.0,
+    "sources": [
+     "https://github.com/manifoldmarkets/manifold/blob/main/common/src/fees.ts",
+     "https://github.com/manifoldmarkets/manifold/blob/main/common/src/calculate-cpmm.ts",
+     "https://docs.manifold.markets/api",
+     "https://docs.manifold.markets/faq"
+    ]
+   },
+   "costs": {
+    "fees": 0.0,
+    "profit_commission": 0.0,
+    "spread_slippage_impact": 196.54299641744905
+   },
+   "currency": "MANA (play money)",
+   "data": {
+    "brier_score_24h_before_close": 0.054090750503435675,
+    "first_entry": "2023-06-03 10:37:29.428000+00:00",
+    "last_settlement": "2026-04-24 01:12:28.182000+00:00",
+    "median_max_stake_mana": 41.5,
+    "median_unique_bettors": 31.0,
+    "resolutions": {
+     "CANCEL": 6,
+     "MKT": 5,
+     "NO": 172,
+     "YES": 106
+    },
+    "resolved_markets": 289,
+    "voids": 6
+   },
+   "engines": [
+    "event"
+   ],
+   "fidelity": "settlement",
+   "market": "prediction_market",
+   "metrics": {
+    "avg_price": 0.9555307092282161,
+    "bet_win_rate": 0.9730941704035875,
+    "cagr": 0.002505260223535366,
+    "calmar": 0.21412045475533337,
+    "final_bankroll": 10072.445817805798,
+    "hit_rate": 0.9557522123893806,
+    "kurtosis": 448.86207195518404,
+    "max_drawdown": -0.01170023773019735,
+    "n_bets": 223,
+    "n_periods": 1053,
+    "psr_vs_zero": 0.7193991688507211,
+    "roi_on_stakes": 0.007423238304682941,
+    "sharpe": 0.40946065587892994,
+    "sharpe_per_period": 0.021432150264651117,
+    "skew": -17.757631032551064,
+    "skipped_no_cash": 0,
+    "skipped_no_edge": 0,
+    "sortino": 0.03906861563025204,
+    "total_return": 0.00724458178057974,
+    "total_staked": 9759.328049604703,
+    "volatility": 0.006157236441473026,
+    "years": 2.885
+   },
+   "n_trades": 223,
+   "rule": "buy YES above 80%, buy NO below 20%, 24h before close; flat 1% of bankroll capped at 5% of liquidity",
+   "universe": "resolved@24+20",
+   "window_markets_created": {
+    "end": "2023-06-11",
+    "start": "2023-06-01"
+   }
+  }
+ }
+}

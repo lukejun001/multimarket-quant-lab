@@ -1,0 +1,42 @@
+name: Feature or data source
+description: Propose a feature, a new data source or a new universe
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Trading-strategy ideas do not need an issue: write one as a file and test it locally with `python -m mqlab submit my_first_idea.py` (see "Test your own idea" in the README). Use this form for changes to the lab itself.
+
+        Please never paste keys, tokens or licensed data.
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like added?
+      description: The feature, data source or universe, in a few sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why?
+      description: What it would let you test or do that you cannot today.
+    validations:
+      required: true
+  - type: input
+    id: market
+    attributes:
+      label: Which market or asset class?
+      description: For example US stocks, FX, futures, crypto, rates. Leave blank if it is not about a market.
+    validations:
+      required: false
+  - type: dropdown
+    id: free
+    attributes:
+      label: Is the data free and keyless?
+      options:
+        - Free, no key
+        - Free, key needed
+        - Paid or licensed
+        - Not a data request
+    validations:
+      required: true

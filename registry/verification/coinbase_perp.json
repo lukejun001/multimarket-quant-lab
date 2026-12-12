@@ -1,0 +1,119 @@
+{
+ "data": {
+  "adapter": "coinbase_perp",
+  "checked_at": "2026-12-04T07:31:58Z",
+  "checks": [
+   {
+    "end": "2025-11-01",
+    "first_ts": "2025-08-01T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2025-10-31T00:00:00+00:00",
+    "ok": true,
+    "rows": 92,
+    "sha256": "a3c9c9b0c272cd69fc611e28a04ad26238b6da89151953fe78e6779968d2568e",
+    "start": "2025-08-01",
+    "symbol": "BIP"
+   },
+   {
+    "end": "2026-03-09",
+    "first_ts": "2026-03-02T00:00:00+00:00",
+    "interval": "1h",
+    "kind": "bars",
+    "last_ts": "2026-03-08T23:00:00+00:00",
+    "ok": true,
+    "rows": 167,
+    "sha256": "b701759903a1a372993934df2cd6c6b7609cfa9ca6034aaa106d8fc13cd8531b",
+    "start": "2026-03-02",
+    "symbol": "ETP"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "vector"
+  ],
+  "n_periods": 456,
+  "n_trades": 1,
+  "ok": true,
+  "ran_at": "2026-12-04T07:32:00Z",
+  "seconds": 3.4,
+  "summary": {
+   "basis_bps_perp_over_spot": {
+    "days": 457,
+    "median": -2.2078786389556626,
+    "p05": -13.504706114352949,
+    "p95": 9.79308776863252
+   },
+   "contract": {
+    "product": "BIP-20DEC30-CDE",
+    "size_in_coins": 0.01,
+    "whole_contracts_only": 1.0
+   },
+   "costs": {
+    "borrow": 0.0,
+    "fees": 9.989208067671568,
+    "financing": 0.0,
+    "funding": 0.0,
+    "spread_slippage_impact": 43.89391098872338
+   },
+   "engines": [
+    "vector"
+   ],
+   "fidelity": "bars",
+   "funding_recorded_so_far": {
+    "average_rate_per_year": 0.11388,
+    "coverage": 1.0,
+    "days": 0.04,
+    "first": "2026-12-04T07:00:00+00:00",
+    "hours": 1,
+    "last": "2026-12-04T07:00:00+00:00"
+   },
+   "instruments": [
+    "coinbase_perp:BIP"
+   ],
+   "market": "crypto_perp",
+   "metrics": {
+    "annual_turnover": 0.7995747685745882,
+    "avg_gross_exposure": 0.9978096921611966,
+    "cagr": -0.2593872754866854,
+    "calmar": -0.488251023659044,
+    "hit_rate": 0.47912087912087914,
+    "kurtosis": 8.749026907480554,
+    "max_drawdown": -0.5312580269525886,
+    "n_periods": 456,
+    "psr_vs_zero": 0.29092913915281793,
+    "sharpe": -0.4934905853556453,
+    "sharpe_per_period": -0.025830477794819253,
+    "skew": -0.005893340489539006,
+    "sortino": -0.699143488130714,
+    "total_cost_frac_of_capital": 0.0010776623811278988,
+    "total_return": -0.31280770266602853,
+    "unfilled_turnover": 0.0,
+    "volatility": 0.42506468475234277,
+    "years": 1.249
+   },
+   "n_trades": 1,
+   "note": "funding is NOT applied in this window: none was recorded before 2026-12-04",
+   "perp": {
+    "annual_turnover": 0.7995747685745882,
+    "max_drawdown": -0.5312580269525886,
+    "sharpe": -0.4934905853556453,
+    "total_return": -0.31280770266602853
+   },
+   "spot_bitcoin": {
+    "annual_turnover": 0.798761677631579,
+    "max_drawdown": -0.5297155556910718,
+    "sharpe": -0.49630811994743235,
+    "total_return": -0.3121058156320139
+   },
+   "window": {
+    "end": "2026-11-01",
+    "interval": "1d",
+    "start": "2025-08-01"
+   }
+  }
+ }
+}

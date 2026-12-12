@@ -1,0 +1,2090 @@
+{
+ "generated_at": "2026-12-04T07:32:04Z",
+ "summary": {
+  "operational": 7,
+  "partial": 44,
+  "blocked": 16,
+  "unsupported": 1
+ },
+ "market_types_operational": [
+  "crypto_perp",
+  "crypto_spot",
+  "equity",
+  "etf",
+  "future",
+  "volatility"
+ ],
+ "by_market_type": {
+  "betting_exchange": {
+   "operational": 0,
+   "partial": 2,
+   "blocked": 1,
+   "unsupported": 0
+  },
+  "bond": {
+   "operational": 0,
+   "partial": 1,
+   "blocked": 1,
+   "unsupported": 0
+  },
+  "collectible": {
+   "operational": 0,
+   "partial": 1,
+   "blocked": 1,
+   "unsupported": 1
+  },
+  "commodity": {
+   "operational": 0,
+   "partial": 3,
+   "blocked": 1,
+   "unsupported": 0
+  },
+  "crypto_future": {
+   "operational": 0,
+   "partial": 2,
+   "blocked": 0,
+   "unsupported": 0
+  },
+  "crypto_option": {
+   "operational": 0,
+   "partial": 1,
+   "blocked": 0,
+   "unsupported": 0
+  },
+  "crypto_perp": {
+   "operational": 1,
+   "partial": 4,
+   "blocked": 0,
+   "unsupported": 0
+  },
+  "crypto_spot": {
+   "operational": 2,
+   "partial": 0,
+   "blocked": 0,
+   "unsupported": 0
+  },
+  "dex_spot": {
+   "operational": 0,
+   "partial": 1,
+   "blocked": 1,
+   "unsupported": 0
+  },
+  "emissions": {
+   "operational": 0,
+   "partial": 0,
+   "blocked": 1,
+   "unsupported": 0
+  },
+  "equity": {
+   "operational": 1,
+   "partial": 3,
+   "blocked": 1,
+   "unsupported": 0
+  },
+  "etf": {
+   "operational": 1,
+   "partial": 3,
+   "blocked": 0,
+   "unsupported": 0
+  },
+  "future": {
+   "operational": 1,
+   "partial": 1,
+   "blocked": 1,
+   "unsupported": 0
+  },
+  "fx": {
+   "operational": 0,
+   "partial": 3,
+   "blocked": 0,
+   "unsupported": 0
+  },
+  "index": {
+   "operational": 0,
+   "partial": 1,
+   "blocked": 0,
+   "unsupported": 0
+  },
+  "lending_rate": {
+   "operational": 0,
+   "partial": 1,
+   "blocked": 1,
+   "unsupported": 0
+  },
+  "option": {
+   "operational": 0,
+   "partial": 1,
+   "blocked": 2,
+   "unsupported": 0
+  },
+  "other": {
+   "operational": 0,
+   "partial": 1,
+   "blocked": 1,
+   "unsupported": 0
+  },
+  "power": {
+   "operational": 0,
+   "partial": 4,
+   "blocked": 3,
+   "unsupported": 0
+  },
+  "prediction_market": {
+   "operational": 0,
+   "partial": 4,
+   "blocked": 0,
+   "unsupported": 0
+  },
+  "rate": {
+   "operational": 0,
+   "partial": 3,
+   "blocked": 0,
+   "unsupported": 0
+  },
+  "sportsbook_odds": {
+   "operational": 0,
+   "partial": 1,
+   "blocked": 1,
+   "unsupported": 0
+  },
+  "virtual_economy": {
+   "operational": 0,
+   "partial": 2,
+   "blocked": 0,
+   "unsupported": 0
+  },
+  "volatility": {
+   "operational": 1,
+   "partial": 0,
+   "blocked": 0,
+   "unsupported": 0
+  },
+  "yield": {
+   "operational": 0,
+   "partial": 1,
+   "blocked": 0,
+   "unsupported": 0
+  }
+ },
+ "entries": [
+  {
+   "id": "binance_spot/crypto_spot",
+   "adapter": "binance_spot",
+   "name": "Binance spot (public data mirror)",
+   "market_type": "crypto_spot",
+   "status": "operational",
+   "reason": "",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://data-api.binance.vision/api/v3",
+   "data_kinds": [
+    "bars"
+   ],
+   "intervals": [
+    "1m",
+    "5m",
+    "15m",
+    "30m",
+    "1h",
+    "4h",
+    "8h",
+    "1d",
+    "1w"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:39:25Z",
+   "verified_rows": 1263,
+   "verified_range": [
+    "2021-01-01T00:00:00+00:00",
+    "2024-03-07T23:00:00+00:00"
+   ],
+   "example": "examples/binance_spot.py",
+   "test": "tests/test_adapter_binance_spot.py"
+  },
+  {
+   "id": "cboe_vx/future",
+   "adapter": "cboe_vx",
+   "name": "Cboe VIX futures, individual contracts (2013 onward), and the VIX index",
+   "market_type": "future",
+   "status": "operational",
+   "reason": "",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://www.cboe.com/us/futures/market_statistics/historical_data/",
+   "data_kinds": [
+    "bars"
+   ],
+   "intervals": [
+    "1d"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:39:29Z",
+   "verified_rows": 556,
+   "verified_range": [
+    "2013-01-02T00:00:00+00:00",
+    "2020-12-31T00:00:00+00:00"
+   ],
+   "example": "examples/cboe_vx.py",
+   "test": "tests/test_adapter_cboe_vx.py"
+  },
+  {
+   "id": "cboe_vx/volatility",
+   "adapter": "cboe_vx",
+   "name": "Cboe VIX futures, individual contracts (2013 onward), and the VIX index",
+   "market_type": "volatility",
+   "status": "operational",
+   "reason": "",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://www.cboe.com/us/futures/market_statistics/historical_data/",
+   "data_kinds": [
+    "bars"
+   ],
+   "intervals": [
+    "1d"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:39:29Z",
+   "verified_rows": 556,
+   "verified_range": [
+    "2013-01-02T00:00:00+00:00",
+    "2020-12-31T00:00:00+00:00"
+   ],
+   "example": "examples/cboe_vx.py",
+   "test": "tests/test_adapter_cboe_vx.py"
+  },
+  {
+   "id": "hyperliquid/crypto_perp",
+   "adapter": "hyperliquid",
+   "name": "Hyperliquid perpetuals",
+   "market_type": "crypto_perp",
+   "status": "operational",
+   "reason": "",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://api.hyperliquid.xyz/info",
+   "data_kinds": [
+    "bars",
+    "funding"
+   ],
+   "intervals": [
+    "1d",
+    "1h",
+    "4h",
+    "15m"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:45:11Z",
+   "verified_rows": 702,
+   "verified_range": [
+    "2024-01-01T00:00:00+00:00",
+    "2024-12-31T00:00:00+00:00"
+   ],
+   "example": "examples/hyperliquid.py",
+   "test": "tests/test_adapter_hyperliquid.py"
+  },
+  {
+   "id": "okx/crypto_spot",
+   "adapter": "okx",
+   "name": "OKX spot, perpetual swaps and dated futures",
+   "market_type": "crypto_spot",
+   "status": "operational",
+   "reason": "",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://www.okx.com/api/v5",
+   "data_kinds": [
+    "bars",
+    "funding",
+    "open_interest"
+   ],
+   "intervals": [
+    "1m",
+    "5m",
+    "15m",
+    "30m",
+    "1h",
+    "4h",
+    "1d",
+    "1w"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:45:45Z",
+   "verified_rows": 275,
+   "verified_range": [
+    "2024-01-01T00:00:00+00:00",
+    "2024-03-31T16:00:00+00:00"
+   ],
+   "example": "examples/okx.py",
+   "test": "tests/test_adapter_okx.py"
+  },
+  {
+   "id": "yahoo/equity",
+   "adapter": "yahoo",
+   "name": "Yahoo Finance daily bars (stocks, ETFs, indices, FX, continuous futures)",
+   "market_type": "equity",
+   "status": "operational",
+   "reason": "",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart",
+   "data_kinds": [
+    "bars"
+   ],
+   "intervals": [
+    "1d"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:46:40Z",
+   "verified_rows": 377,
+   "verified_range": [
+    "2020-03-02T00:00:00+00:00",
+    "2024-02-29T00:00:00+00:00"
+   ],
+   "example": "examples/yahoo.py",
+   "test": "tests/test_adapter_yahoo.py"
+  },
+  {
+   "id": "yahoo/etf",
+   "adapter": "yahoo",
+   "name": "Yahoo Finance daily bars (stocks, ETFs, indices, FX, continuous futures)",
+   "market_type": "etf",
+   "status": "operational",
+   "reason": "",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart",
+   "data_kinds": [
+    "bars"
+   ],
+   "intervals": [
+    "1d"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:46:40Z",
+   "verified_rows": 377,
+   "verified_range": [
+    "2020-03-02T00:00:00+00:00",
+    "2024-02-29T00:00:00+00:00"
+   ],
+   "example": "examples/yahoo.py",
+   "test": "tests/test_adapter_yahoo.py"
+  },
+  {
+   "id": "alpaca/equity",
+   "adapter": "alpaca",
+   "name": "Alpaca market data (US stocks and ETFs: daily and intraday consolidated bars, live IEX quote)",
+   "market_type": "equity",
+   "status": "partial",
+   "reason": "free plan: consolidated-tape bars from 2016, delayed 15 minutes; the live quote is IEX only, not the national best bid and offer",
+   "access": "free_key",
+   "requires_env": [
+    "ALPACA_API_KEY",
+    "ALPACA_API_SECRET"
+   ],
+   "source": "https://data.alpaca.markets/v2/stocks",
+   "data_kinds": [
+    "bars"
+   ],
+   "intervals": [
+    "1d",
+    "1h",
+    "15m",
+    "5m",
+    "1m"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-12-03T08:51:27Z",
+   "verified_rows": 363,
+   "verified_range": [
+    "2023-01-03T00:00:00+00:00",
+    "2024-03-08T20:00:00+00:00"
+   ],
+   "example": "examples/alpaca.py",
+   "test": "tests/test_adapter_alpaca.py"
+  },
+  {
+   "id": "alpaca/etf",
+   "adapter": "alpaca",
+   "name": "Alpaca market data (US stocks and ETFs: daily and intraday consolidated bars, live IEX quote)",
+   "market_type": "etf",
+   "status": "partial",
+   "reason": "free plan: consolidated-tape bars from 2016, delayed 15 minutes; the live quote is IEX only, not the national best bid and offer",
+   "access": "free_key",
+   "requires_env": [
+    "ALPACA_API_KEY",
+    "ALPACA_API_SECRET"
+   ],
+   "source": "https://data.alpaca.markets/v2/stocks",
+   "data_kinds": [
+    "bars"
+   ],
+   "intervals": [
+    "1d",
+    "1h",
+    "15m",
+    "5m",
+    "1m"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-12-03T08:51:27Z",
+   "verified_rows": 363,
+   "verified_range": [
+    "2023-01-03T00:00:00+00:00",
+    "2024-03-08T20:00:00+00:00"
+   ],
+   "example": "examples/alpaca.py",
+   "test": "tests/test_adapter_alpaca.py"
+  },
+  {
+   "id": "argentina_fx/fx",
+   "adapter": "argentina_fx",
+   "name": "Argentina: official vs blue vs CCL/MEP dollar (ArgentinaDatos, Bluelytics)",
+   "market_type": "fx",
+   "status": "partial",
+   "reason": "Informal and bond-implied quotes collected by aggregator sites, one buy/sell pair a day: not exchange prints, no volume, no intraday data. Access to every rate is restricted by Argentine regulation (the blue market is informal). Before about 2018 the official and blue quotes are rounded to whole pesos with buy = sell, and CCL/MEP have no two-sided quote before 2023-09-08; the two sources are identical for 2011-2022, so they cross-check each other only from 2023.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://api.argentinadatos.com/v1/cotizaciones/dolares",
+   "data_kinds": [
+    "quotes",
+    "bars"
+   ],
+   "intervals": [
+    "1d"
+   ],
+   "fidelity": "quotes",
+   "engines": [
+    "spread"
+   ],
+   "verified_at": "2026-11-21T06:39:10Z",
+   "verified_rows": 563,
+   "verified_range": [
+    "2023-01-02T00:00:00+00:00",
+    "2023-12-29T00:00:00+00:00"
+   ],
+   "example": "examples/argentina_fx.py",
+   "test": "tests/test_adapter_argentina_fx.py"
+  },
+  {
+   "id": "betfair_bsp/betting_exchange",
+   "adapter": "betfair_bsp",
+   "name": "Betfair Exchange starting prices, ANZ racing (Betfair hub files)",
+   "market_type": "betting_exchange",
+   "status": "partial",
+   "reason": "BSP-fill research only: one reconciled starting price, summary volumes and the result per runner. No pre-off price ladder, no order-book replay, no in-play trading, no reduction factors for late withdrawals, and place-market dead heats are approximate. Coverage is Australian and New Zealand thoroughbred, harness and greyhound win/place markets from 2020 (New Zealand harness has no BSP); nothing from the UK, Ireland or other sports, because betfair.com's own files answer 403 'Betfair Restricted, Region: US' from this machine. Betfair does not accept US residents: data research only.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://betfair-datascientists.github.io/data/dataListing/",
+   "data_kinds": [
+    "events"
+   ],
+   "intervals": [
+    "native"
+   ],
+   "fidelity": "settlement",
+   "engines": [
+    "event"
+   ],
+   "verified_at": "2026-11-21T06:39:11Z",
+   "verified_rows": 9604,
+   "verified_range": [
+    "2024-11-01T00:01:08+00:00",
+    "2026-10-07T11:17:54+00:00"
+   ],
+   "example": "examples/betfair_bsp.py",
+   "test": "tests/test_adapter_betfair_bsp.py"
+  },
+  {
+   "id": "binance_futures/crypto_perp",
+   "adapter": "binance_futures",
+   "name": "Binance USD-M perpetual futures (public bulk archive)",
+   "market_type": "crypto_perp",
+   "status": "partial",
+   "reason": "Data research only: Binance does not accept US persons for derivatives trading and its live futures API is geo-blocked (HTTP 451) from the US, so this adapter reads the public bulk archive. History starts 2020-01 (no 2019 files). Funding has monthly files only, so it ends with the last complete month; bars run to yesterday via daily files. No instrument metadata is published in the archive: tick size, lot size, minimum notional and leverage brackets are None/unknown. No live quote (the default last-bar quote is used). Margin, liquidation and auto-deleveraging are not modelled. Dated delivery contracts (symbols like BTCUSDT_210326) are not served.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://data.binance.vision/data/futures/um",
+   "data_kinds": [
+    "bars",
+    "funding"
+   ],
+   "intervals": [
+    "1d",
+    "8h",
+    "4h",
+    "1h",
+    "30m",
+    "15m",
+    "5m",
+    "1m"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:39:17Z",
+   "verified_rows": 352,
+   "verified_range": [
+    "2024-01-01T00:00:00+00:00",
+    "2024-03-31T16:00:00+00:00"
+   ],
+   "example": "examples/binance_futures.py",
+   "test": "tests/test_adapter_binance_futures.py"
+  },
+  {
+   "id": "coinbase_perp/crypto_perp",
+   "adapter": "coinbase_perp",
+   "name": "Coinbase US perpetual-style futures (nano BTC and ETH, CFTC-regulated)",
+   "market_type": "crypto_perp",
+   "status": "partial",
+   "reason": "no public funding history: funding is recorded by this lab from 2026-12-04 and has gaps when the machine was off",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://api.coinbase.com/api/v3/brokerage/market",
+   "data_kinds": [
+    "bars",
+    "funding"
+   ],
+   "intervals": [
+    "15m",
+    "1h",
+    "1d"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-12-04T07:31:58Z",
+   "verified_rows": 259,
+   "verified_range": [
+    "2025-08-01T00:00:00+00:00",
+    "2026-03-08T23:00:00+00:00"
+   ],
+   "example": "examples/coinbase_perp.py",
+   "test": "tests/test_adapter_coinbase_perp.py"
+  },
+  {
+   "id": "defillama/lending_rate",
+   "adapter": "defillama",
+   "name": "DefiLlama yields, lending supply rates and stablecoins (free API)",
+   "market_type": "lending_rate",
+   "status": "partial",
+   "reason": "Supply-side rates only: historical borrow APY and utilisation are behind DefiLlama's paid tier (HTTP 402). One snapshot a day (about 23:00 UTC), so intraday rate spikes are missed. A rate series, not a price: it omits smart-contract, bad-debt, depeg and withdrawal-liquidity risk and the effect of a large deposit on the rate. Gas is a stated constant per chain.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://yields.llama.fi",
+   "data_kinds": [
+    "curve"
+   ],
+   "intervals": [
+    "1d",
+    "1h"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:39:49Z",
+   "verified_rows": 762,
+   "verified_range": [
+    "2023-01-01T00:00:00+00:00",
+    "2024-12-31T00:00:00+00:00"
+   ],
+   "example": "examples/defillama.py",
+   "test": "tests/test_adapter_defillama.py"
+  },
+  {
+   "id": "defillama/yield",
+   "adapter": "defillama",
+   "name": "DefiLlama yields, lending supply rates and stablecoins (free API)",
+   "market_type": "yield",
+   "status": "partial",
+   "reason": "Daily APY and TVL snapshots only, no price or share-value series: a liquid-staking token's discount to par, an LP position's impermanent loss and reward-token price moves are not in the series (reward APYs depend on token prices and are excluded by default). Protocol, depeg, slashing and withdrawal-queue risk are omitted. Stablecoin prices are daily points; the hourly series is an aggregated price, not a pool price.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://yields.llama.fi",
+   "data_kinds": [
+    "curve"
+   ],
+   "intervals": [
+    "1d",
+    "1h"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:39:49Z",
+   "verified_rows": 762,
+   "verified_range": [
+    "2023-01-01T00:00:00+00:00",
+    "2024-12-31T00:00:00+00:00"
+   ],
+   "example": "examples/defillama.py",
+   "test": "tests/test_adapter_defillama.py"
+  },
+  {
+   "id": "deribit/crypto_future",
+   "adapter": "deribit",
+   "name": "Deribit options, dated futures and perpetuals (public data)",
+   "market_type": "crypto_future",
+   "status": "partial",
+   "reason": "Chart bars for dated futures start about June 2018 (older contracts: trades only). Daily bars are hourly bars aggregated on UTC days, with the final bar set to the published delivery price. Inverse contracts are treated as USD-linear exposure; the coin collateral's own exposure, margin and liquidation are not modelled. The delivery fee is not charged by the bar engine (use `delivery_fee`). No US persons: data research only.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://docs.deribit.com/",
+   "data_kinds": [
+    "bars",
+    "trades",
+    "funding",
+    "curve"
+   ],
+   "intervals": [
+    "1d",
+    "1h"
+   ],
+   "fidelity": "trades",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:39:55Z",
+   "verified_rows": 554,
+   "verified_range": [
+    "2022-10-20T00:00:00+00:00",
+    "2024-12-27T00:00:00+00:00"
+   ],
+   "example": "examples/deribit.py",
+   "test": "tests/test_adapter_deribit.py"
+  },
+  {
+   "id": "deribit/crypto_option",
+   "adapter": "deribit",
+   "name": "Deribit options, dated futures and perpetuals (public data)",
+   "market_type": "crypto_option",
+   "status": "partial",
+   "reason": "History is the trade tape only (price, size, side, trade implied volatility, index): no historical quotes, order books or greeks surface, so option bars exist only for periods with trades and are sparse for far strikes. The full list of expired options is not downloaded: expired contracts are addressed by name or found on the tape. Coin-quoted premiums are converted to USD at each trade's index price. Margin, portfolio margin and liquidation are not modelled. Deribit does not accept US persons for trading: data research only.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://docs.deribit.com/",
+   "data_kinds": [
+    "bars",
+    "trades",
+    "funding",
+    "curve"
+   ],
+   "intervals": [
+    "1d",
+    "1h"
+   ],
+   "fidelity": "trades",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:39:55Z",
+   "verified_rows": 554,
+   "verified_range": [
+    "2022-10-20T00:00:00+00:00",
+    "2024-12-27T00:00:00+00:00"
+   ],
+   "example": "examples/deribit.py",
+   "test": "tests/test_adapter_deribit.py"
+  },
+  {
+   "id": "deribit/crypto_perp",
+   "adapter": "deribit",
+   "name": "Deribit options, dated futures and perpetuals (public data)",
+   "market_type": "crypto_perp",
+   "status": "partial",
+   "reason": "Funding history starts 2019-04-30 (BTC-PERPETUAL listed 2018-08-14); Deribit funds continuously and the series is its hourly accrual. Margin and liquidation are not modelled. No US persons: data research only.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://docs.deribit.com/",
+   "data_kinds": [
+    "bars",
+    "trades",
+    "funding",
+    "curve"
+   ],
+   "intervals": [
+    "1d",
+    "1h"
+   ],
+   "fidelity": "trades",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:39:55Z",
+   "verified_rows": 554,
+   "verified_range": [
+    "2022-10-20T00:00:00+00:00",
+    "2024-12-27T00:00:00+00:00"
+   ],
+   "example": "examples/deribit.py",
+   "test": "tests/test_adapter_deribit.py"
+  },
+  {
+   "id": "dolthub_options/option",
+   "adapter": "dolthub_options",
+   "name": "US equity/ETF option chains, end of day (DoltHub post-no-preference/options, 2019 onward)",
+   "market_type": "option",
+   "status": "partial",
+   "reason": "partial chains only: 3-4 expirations (about 2, 4 and 7-9 weeks out) and a sparse strike grid re-centred on spot each day, so most contracts are quoted on ONE day only, none in its last ~2 weeks and none at expiry: positions cannot be marked or closed at a quote before expiry, and settlement is computed from the underlying's close, not observed; no volume, open interest, sizes or last trade (no liquidity constraint can come from the data); one snapshot per day at an unstated time; weekly (Saturday-stamped) in 2019, Monday/Wednesday/Friday until August 2024, daily after, with multi-day holes and some stale holiday snapshots; community-maintained scrape with no stated provenance or licence; US equity and ETF options only (no index options); early exercise and assignment before expiry, contract adjustments after splits and margin for short options are not modelled",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://www.dolthub.com/repositories/post-no-preference/options",
+   "data_kinds": [
+    "chain",
+    "quotes",
+    "bars"
+   ],
+   "intervals": [
+    "1d"
+   ],
+   "fidelity": "quotes",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:40:06Z",
+   "verified_rows": 459,
+   "verified_range": [
+    "2021-06-15T00:00:00+00:00",
+    "2021-08-20T00:00:00+00:00"
+   ],
+   "example": "examples/dolthub_options.py",
+   "test": "tests/test_adapter_dolthub_options.py"
+  },
+  {
+   "id": "dukascopy/commodity",
+   "adapter": "dukascopy",
+   "name": "Dukascopy historical tick datafeed (spot FX and metals, bid/ask)",
+   "market_type": "commodity",
+   "status": "partial",
+   "reason": "Spot gold and silver (XAUUSD, XAGUSD) only. One Swiss ECN broker's (Dukascopy) own top-of-book quotes and quoted sizes, not a consolidated interbank tape; no trades. Retrieval is throttled to one hourly file every several seconds, so long tick histories and long daily histories are impractical (a daily bar costs 24 files; fetch refuses windows needing many new files). Overnight rollover (swap) is not charged. Curated instrument list. The provider's terms restrict redistribution: the cache is local only.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://datafeed.dukascopy.com/datafeed",
+   "data_kinds": [
+    "bars",
+    "quotes"
+   ],
+   "intervals": [
+    "1m",
+    "5m",
+    "15m",
+    "1h",
+    "1d"
+   ],
+   "fidelity": "quotes",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T07:20:43Z",
+   "verified_rows": 7166,
+   "verified_range": [
+    "2020-03-16T13:00:00+00:00",
+    "2024-06-12T14:59:59.668000+00:00"
+   ],
+   "example": "examples/dukascopy.py",
+   "test": "tests/test_adapter_dukascopy.py"
+  },
+  {
+   "id": "dukascopy/fx",
+   "adapter": "dukascopy",
+   "name": "Dukascopy historical tick datafeed (spot FX and metals, bid/ask)",
+   "market_type": "fx",
+   "status": "partial",
+   "reason": "One Swiss ECN broker's (Dukascopy) own top-of-book quotes and quoted sizes, not a consolidated interbank tape; no trades. Retrieval is throttled to one hourly file every several seconds, so long tick histories and long daily histories are impractical (a daily bar costs 24 files; fetch refuses windows needing many new files). Overnight rollover (swap) is not charged. Curated instrument list. The provider's terms restrict redistribution: the cache is local only.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://datafeed.dukascopy.com/datafeed",
+   "data_kinds": [
+    "bars",
+    "quotes"
+   ],
+   "intervals": [
+    "1m",
+    "5m",
+    "15m",
+    "1h",
+    "1d"
+   ],
+   "fidelity": "quotes",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T07:20:43Z",
+   "verified_rows": 7166,
+   "verified_range": [
+    "2020-03-16T13:00:00+00:00",
+    "2024-06-12T14:59:59.668000+00:00"
+   ],
+   "example": "examples/dukascopy.py",
+   "test": "tests/test_adapter_dukascopy.py"
+  },
+  {
+   "id": "elexon/power",
+   "adapter": "elexon",
+   "name": "GB power: market index and system (imbalance) prices (Elexon BMRS)",
+   "market_type": "power",
+   "status": "partial",
+   "reason": "Published prices only (research on public prices): wholesale trading needs exchange membership and imbalance settlement needs a BSC Party with an energy account (or a contract with a supplier or aggregator), so an individual cannot trade or be settled at these prices directly. The market index is a volume-weighted average, not an executable quote; system prices are the latest settlement run (revised after the day), not the indicative values known at the time; the source has whole days without market index data; no order book, no bid/offer stack, no credit or collateral rules.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://data.elexon.co.uk/bmrs/api/v1",
+   "data_kinds": [
+    "curve"
+   ],
+   "intervals": [
+    "30m"
+   ],
+   "fidelity": "settlement",
+   "engines": [
+    "spread"
+   ],
+   "verified_at": "2026-11-21T06:41:34Z",
+   "verified_rows": 1632,
+   "verified_range": [
+    "2021-01-07T00:00:00+00:00",
+    "2023-10-31T23:30:00+00:00"
+   ],
+   "example": "examples/elexon.py",
+   "test": "tests/test_adapter_elexon.py"
+  },
+  {
+   "id": "energy_charts/power",
+   "adapter": "energy_charts",
+   "name": "European day-ahead power by bidding zone (Energy-Charts / SMARD)",
+   "market_type": "power",
+   "status": "partial",
+   "reason": "Published day-ahead auction prices only (research on public prices): trading them needs exchange membership (EPEX SPOT / Nord Pool via a clearing member) and a balance-responsible party or an aggregator contract, so an individual cannot trade these prices directly. No bid curves, block orders, intraday or imbalance prices. Only the 16 bidding zones the API licenses as CC BY 4.0 are served; all other zones are refused.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://api.energy-charts.info/price",
+   "data_kinds": [
+    "curve"
+   ],
+   "intervals": [
+    "1h",
+    "15m",
+    "native"
+   ],
+   "fidelity": "settlement",
+   "engines": [
+    "spread"
+   ],
+   "verified_at": "2026-11-21T06:41:36Z",
+   "verified_rows": 990,
+   "verified_range": [
+    "2022-08-01T00:00:00+00:00",
+    "2025-10-02T23:45:00+00:00"
+   ],
+   "example": "examples/energy_charts.py",
+   "test": "tests/test_adapter_energy_charts.py"
+  },
+  {
+   "id": "ercot/power",
+   "adapter": "ercot",
+   "name": "ERCOT day-ahead and real-time settlement point prices (hubs and load zones)",
+   "market_type": "power",
+   "status": "partial",
+   "reason": "Research on public settlement prices only. Trading the day-ahead vs real-time spread at ERCOT requires registered market-participant (QSE / Counter-Party) status and posted collateral, which an individual does not have; ERCOT also has no formal virtual-bid product (the spread is taken with DAM energy-only bids and offers by qualified entities). Hubs and load zones only (no resource nodes); cleared prices only (no bid curves, no clearing risk, no credit rules); uplift is an estimate; the current year lags by up to ~6 weeks.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://www.ercot.com/misapp/servlets/IceDocListJsonWS?reportTypeId=13060",
+   "data_kinds": [
+    "curve"
+   ],
+   "intervals": [
+    "1h",
+    "15m"
+   ],
+   "fidelity": "settlement",
+   "engines": [
+    "spread"
+   ],
+   "verified_at": "2026-11-21T06:42:10Z",
+   "verified_rows": 2016,
+   "verified_range": [
+    "2021-02-01T00:00:00+00:00",
+    "2021-11-14T23:45:00+00:00"
+   ],
+   "example": "examples/ercot.py",
+   "test": "tests/test_adapter_ercot.py"
+  },
+  {
+   "id": "eve_online/virtual_economy",
+   "adapter": "eve_online",
+   "name": "EVE Online regional markets (ESI)",
+   "market_type": "virtual_economy",
+   "status": "partial",
+   "reason": "Daily bars only, with no true open/close in the source: high = highest, low = lowest, open = close = the day's average price, volume = units traded. ESI keeps a rolling window of about 13.5 months of daily history (415 rows on 2026-11-21), so fixed historical windows age out of the source. The order book is a live snapshot with no history (live_quote / order_book only), so fills are modelled at the day's average price. The seller-only sales tax is charged half on each side of a trade because the bar engine's fee hook has no trade direction; relist fees, hauling between stations and order-book queueing are not modelled.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://esi.evetech.net/latest",
+   "data_kinds": [
+    "bars"
+   ],
+   "intervals": [
+    "1d"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:42:27Z",
+   "verified_rows": 457,
+   "verified_range": [
+    "2026-01-01T00:00:00+00:00",
+    "2026-10-31T00:00:00+00:00"
+   ],
+   "example": "examples/eve_online.py",
+   "test": "tests/test_adapter_eve_online.py"
+  },
+  {
+   "id": "football_data/betting_exchange",
+   "adapter": "football_data",
+   "name": "football-data.co.uk match odds (bookmakers and Betfair Exchange)",
+   "market_type": "betting_exchange",
+   "status": "partial",
+   "reason": "exchange closing odds only: one pre-closing and one closing Betfair Exchange back-price snapshot per selection, from 2024/25 - no order book, no lay prices, no matched volume, no price path, so fills and liquidity cannot be simulated beyond a stated stake-cap assumption",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://www.football-data.co.uk/data.php",
+   "data_kinds": [
+    "events"
+   ],
+   "intervals": [
+    "native"
+   ],
+   "fidelity": "settlement",
+   "engines": [
+    "event"
+   ],
+   "verified_at": "2026-11-21T06:42:36Z",
+   "verified_rows": 6850,
+   "verified_range": [
+    "2012-08-24T00:00:00+00:00",
+    "2025-05-25T19:00:00+00:00"
+   ],
+   "example": "examples/football_data.py",
+   "test": "tests/test_adapter_football_data.py"
+  },
+  {
+   "id": "football_data/sportsbook_odds",
+   "adapter": "football_data",
+   "name": "football-data.co.uk match odds (bookmakers and Betfair Exchange)",
+   "market_type": "sportsbook_odds",
+   "status": "partial",
+   "reason": "one pre-closing and one closing odds snapshot per match and bookmaker - no odds time series; closing odds exist only from 2012/13 (Pinnacle) and 2019/20 (other books), Pinnacle thins out in 2025/26 and is absent in 2026/27; no stake limits, bet delays or account restrictions in the data (the stake cap is a stated assumption); main European leagues only",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://www.football-data.co.uk/data.php",
+   "data_kinds": [
+    "events"
+   ],
+   "intervals": [
+    "native"
+   ],
+   "fidelity": "settlement",
+   "engines": [
+    "event"
+   ],
+   "verified_at": "2026-11-21T06:42:36Z",
+   "verified_rows": 6850,
+   "verified_range": [
+    "2012-08-24T00:00:00+00:00",
+    "2025-05-25T19:00:00+00:00"
+   ],
+   "example": "examples/football_data.py",
+   "test": "tests/test_adapter_football_data.py"
+  },
+  {
+   "id": "forecastex/prediction_market",
+   "adapter": "forecastex",
+   "name": "ForecastEx event contracts (IBKR) \u2014 public daily files",
+   "market_type": "prediction_market",
+   "status": "partial",
+   "reason": "daily matched-pair prices only (first/high/low/last, pair count, open interest, settlement); no order book or quote history, so spreads are an assumption; most contracts trade on few days (untraded days are gaps); data starts 2024-08-01; a contract's history needs one whole-market file per day, so windows are capped at 370 days; incentive coupons are not modelled",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://forecastex-public-data.s3.amazonaws.com/prices/",
+   "data_kinds": [
+    "bars",
+    "events"
+   ],
+   "intervals": [
+    "1d"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "event"
+   ],
+   "verified_at": "2026-11-21T06:42:41Z",
+   "verified_rows": 36,
+   "verified_range": [
+    "2024-08-19T00:00:00+00:00",
+    "2024-09-18T00:00:00+00:00"
+   ],
+   "example": "examples/forecastex.py",
+   "test": "tests/test_adapter_forecastex.py"
+  },
+  {
+   "id": "fred/rate",
+   "adapter": "fred",
+   "name": "FRED daily macro and credit reference series (yields, curve, credit spreads, breakevens, dollar)",
+   "market_type": "rate",
+   "status": "partial",
+   "reason": "reference series, not tradable; values are as revised today, not as first published (point-in-time vintages need FRED's keyed API, which takes the key only in the URL and is therefore not used)",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://fred.stlouisfed.org/graph/fredgraph.csv",
+   "data_kinds": [
+    "bars"
+   ],
+   "intervals": [
+    "1d"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-12-03T08:50:45Z",
+   "verified_rows": 294,
+   "verified_range": [
+    "2019-08-01T00:00:00+00:00",
+    "2023-12-29T00:00:00+00:00"
+   ],
+   "example": "examples/fred.py",
+   "test": "tests/test_adapter_fred.py"
+  },
+  {
+   "id": "geckoterminal/dex_spot",
+   "adapter": "geckoterminal",
+   "name": "GeckoTerminal DEX pools (public API v2)",
+   "market_type": "dex_spot",
+   "status": "partial",
+   "reason": "Keyless history is a rolling window of about 180 days per pool (older requests are refused). Bars are aggregated USD OHLCV, not per-swap or tick-level pool state; there is no historical liquidity distribution, so price impact uses the pool's CURRENT in-range depth (fitted from its last 300 swaps, or its reserves) for the whole backtest and assumes liquidity is flat across the ticks a trade crosses. Gas is a stated typical cost per chain, not a per-block series; MEV is an assumed allowance; every order is modelled as one swap in one pool (no order splitting or routing). Trades are a live tail only.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://api.geckoterminal.com/api/v2",
+   "data_kinds": [
+    "bars",
+    "trades"
+   ],
+   "intervals": [
+    "1m",
+    "5m",
+    "15m",
+    "1h",
+    "4h",
+    "1d"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:42:49Z",
+   "verified_rows": 290,
+   "verified_range": [
+    "2026-09-01T00:00:00+00:00",
+    "2026-10-31T23:00:00+00:00"
+   ],
+   "example": "examples/geckoterminal.py",
+   "test": "tests/test_adapter_geckoterminal.py"
+  },
+  {
+   "id": "hashpower/other",
+   "adapter": "hashpower",
+   "name": "Bitcoin hashpower: NiceHash SHA-256 marketplace price and network hashprice",
+   "market_type": "other",
+   "status": "partial",
+   "reason": "one average price per UTC day per order book (no intraday range, no order-book depth, no individual orders or fills); a buyer's own fill depends on its bid, the pool it points at and NiceHash's minimum order (0.001 BTC) and speed limits; HASHPRICE is expected revenue per unit of hashrate, so block-finding luck, stale/rejected shares and pool payout schemes are not modelled; USD values use one daily BTC close; buying hashpower needs a NiceHash account with identity verification",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://api2.nicehash.com/main/api/v2",
+   "data_kinds": [
+    "bars"
+   ],
+   "intervals": [
+    "1d"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "spread"
+   ],
+   "verified_at": "2026-11-21T06:45:04Z",
+   "verified_rows": 548,
+   "verified_range": [
+    "2020-01-01T00:00:00+00:00",
+    "2024-06-30T00:00:00+00:00"
+   ],
+   "example": "examples/hashpower.py",
+   "test": "tests/test_adapter_hashpower.py"
+  },
+  {
+   "id": "kalshi/prediction_market",
+   "adapter": "kalshi",
+   "name": "Kalshi event contracts (public market data)",
+   "market_type": "prediction_market",
+   "status": "partial",
+   "reason": "Bid/ask is top-of-book at each candle close only: no depth and no size at the quote, so how much could be filled at the ask is unknown and is capped by a volume proxy (a share of the contracts traded in the 24 h before entry). EVENTS enter at an hourly candle close measured back from the recorded close time, which for markets that closed early was not known in advance. BARS are last-trade prices (add a spread if you trade them). No historical order book; maker fills and early exits are not simulated.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://api.elections.kalshi.com/trade-api/v2",
+   "data_kinds": [
+    "bars",
+    "quotes",
+    "trades",
+    "events"
+   ],
+   "intervals": [
+    "1m",
+    "1h",
+    "1d"
+   ],
+   "fidelity": "quotes",
+   "engines": [
+    "event"
+   ],
+   "verified_at": "2026-11-21T06:45:14Z",
+   "verified_rows": 111,
+   "verified_range": [
+    "2025-08-01T00:00:00+00:00",
+    "2026-03-03T05:00:00+00:00"
+   ],
+   "example": "examples/kalshi.py",
+   "test": "tests/test_adapter_kalshi.py"
+  },
+  {
+   "id": "manifold/prediction_market",
+   "adapter": "manifold",
+   "name": "Manifold Markets (play money)",
+   "market_type": "prediction_market",
+   "status": "partial",
+   "reason": "PLAY MONEY: markets trade in mana, which is not real money, so results are forecasting/calibration research, not real-money returns. Binary cpmm-1 markets only; price impact is an assumption (the pool state at each past bet is not published); event horizons are measured from the actual close, which early resolution moves; settled sets are enumerated by creation date",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://api.manifold.markets/v0",
+   "data_kinds": [
+    "bars",
+    "events"
+   ],
+   "intervals": [
+    "1d",
+    "1h"
+   ],
+   "fidelity": "trades",
+   "engines": [
+    "event"
+   ],
+   "verified_at": "2026-11-21T06:45:24Z",
+   "verified_rows": 102,
+   "verified_range": [
+    "2023-06-07T00:00:00+00:00",
+    "2024-06-08T00:00:00+00:00"
+   ],
+   "example": "examples/manifold.py",
+   "test": "tests/test_adapter_manifold.py"
+  },
+  {
+   "id": "massive/equity",
+   "adapter": "massive",
+   "name": "Massive / Polygon.io aggregates (US stocks and ETFs, two years of daily and intraday bars on the free plan)",
+   "market_type": "equity",
+   "status": "partial",
+   "reason": "free plan: only the most recent two years, 5 requests a minute, end-of-day delay; prices adjusted for splits but not dividends",
+   "access": "free_key",
+   "requires_env": [
+    "MASSIVE_API_KEY"
+   ],
+   "source": "https://api.massive.com/v2/aggs",
+   "data_kinds": [
+    "bars"
+   ],
+   "intervals": [
+    "1d",
+    "1h",
+    "15m",
+    "5m",
+    "1m"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-12-03T08:52:09Z",
+   "verified_rows": 98,
+   "verified_range": [
+    "2025-06-02T00:00:00+00:00",
+    "2025-08-29T00:00:00+00:00"
+   ],
+   "example": "examples/massive.py",
+   "test": "tests/test_adapter_massive.py"
+  },
+  {
+   "id": "massive/etf",
+   "adapter": "massive",
+   "name": "Massive / Polygon.io aggregates (US stocks and ETFs, two years of daily and intraday bars on the free plan)",
+   "market_type": "etf",
+   "status": "partial",
+   "reason": "free plan: only the most recent two years, 5 requests a minute, end-of-day delay; prices adjusted for splits but not dividends",
+   "access": "free_key",
+   "requires_env": [
+    "MASSIVE_API_KEY"
+   ],
+   "source": "https://api.massive.com/v2/aggs",
+   "data_kinds": [
+    "bars"
+   ],
+   "intervals": [
+    "1d",
+    "1h",
+    "15m",
+    "5m",
+    "1m"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-12-03T08:52:09Z",
+   "verified_rows": 98,
+   "verified_range": [
+    "2025-06-02T00:00:00+00:00",
+    "2025-08-29T00:00:00+00:00"
+   ],
+   "example": "examples/massive.py",
+   "test": "tests/test_adapter_massive.py"
+  },
+  {
+   "id": "nyfed_rates/rate",
+   "adapter": "nyfed_rates",
+   "name": "Overnight reference rates (New York Fed SOFR/EFFR/OBFR/BGCR/TGCR, ECB \u20acSTR, BoE SONIA)",
+   "market_type": "rate",
+   "status": "partial",
+   "reason": "Reference rates only (published fixings, percent per annum): not instruments. No futures, swap or bill prices, so nothing here can be bought or sold and backtests are measurements of realised carry, not of a tradable position.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://markets.newyorkfed.org/api/rates",
+   "data_kinds": [
+    "curve"
+   ],
+   "intervals": [
+    "1d"
+   ],
+   "fidelity": "settlement",
+   "engines": [
+    "spread"
+   ],
+   "verified_at": "2026-11-21T06:45:36Z",
+   "verified_rows": 315,
+   "verified_range": [
+    "2019-09-03T00:00:00+00:00",
+    "2022-12-30T00:00:00+00:00"
+   ],
+   "example": "examples/nyfed_rates.py",
+   "test": "tests/test_adapter_nyfed_rates.py"
+  },
+  {
+   "id": "nyiso/power",
+   "adapter": "nyiso",
+   "name": "NYISO day-ahead and real-time zonal LBMP",
+   "market_type": "power",
+   "status": "partial",
+   "reason": "Research on public settlement prices only. Virtual bidding and wholesale settlement at NYISO require registered market-participant status and posted collateral, which an individual does not have. Zonal prices only (11 load zones and 4 external proxy buses; no generator nodes); cleared prices only (no bid curves, no clearing risk, no credit rules); the per-MWh charge is the 2024 Rate Schedule 1 rate applied to every year.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "http://mis.nyiso.com/public/",
+   "data_kinds": [
+    "curve"
+   ],
+   "intervals": [
+    "1h",
+    "5m"
+   ],
+   "fidelity": "settlement",
+   "engines": [
+    "spread"
+   ],
+   "verified_at": "2026-11-21T06:45:40Z",
+   "verified_rows": 1626,
+   "verified_range": [
+    "2022-03-12T00:00:00+00:00",
+    "2022-11-30T23:00:00+00:00"
+   ],
+   "example": "examples/nyiso.py",
+   "test": "tests/test_adapter_nyiso.py"
+  },
+  {
+   "id": "okx/crypto_future",
+   "adapter": "okx",
+   "name": "OKX spot, perpetual swaps and dated futures",
+   "market_type": "crypto_future",
+   "status": "partial",
+   "reason": "Data research only: OKX does not offer derivatives trading to US persons. Margin, liquidation and auto-deleveraging are not modelled. The instruments endpoint lists live contracts only and the candle API drops a contract about two months after it settles. Older expired contracts are rebuilt from OKX's 1-minute archive files (about 3.5 MB per family-month) with metadata inferred from a live contract of the same family; their official delivery price is not available (the API keeps ~3 months), so the last traded price stands in for settlement. No continuous or rolled series is built.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://www.okx.com/api/v5",
+   "data_kinds": [
+    "bars",
+    "funding",
+    "open_interest"
+   ],
+   "intervals": [
+    "1m",
+    "5m",
+    "15m",
+    "30m",
+    "1h",
+    "4h",
+    "1d",
+    "1w"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:45:45Z",
+   "verified_rows": 275,
+   "verified_range": [
+    "2024-01-01T00:00:00+00:00",
+    "2024-03-31T16:00:00+00:00"
+   ],
+   "example": "examples/okx.py",
+   "test": "tests/test_adapter_okx.py"
+  },
+  {
+   "id": "okx/crypto_perp",
+   "adapter": "okx",
+   "name": "OKX spot, perpetual swaps and dated futures",
+   "market_type": "crypto_perp",
+   "status": "partial",
+   "reason": "Data research only: OKX does not offer derivatives trading to US persons. Margin, liquidation and auto-deleveraging are not modelled. Funding history starts 2022-01-16 (monthly files; the API itself holds ~3 months), so a swap backtest before then is charged no funding. Open-interest history is about 1,000 days daily and 60 days hourly. Inverse (coin-margined) swaps are treated as plain USD exposure: the PnL of the coin collateral is not modelled. The fee table is not machine-readable; base-tier fees are taken from OKX's help pages.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://www.okx.com/api/v5",
+   "data_kinds": [
+    "bars",
+    "funding",
+    "open_interest"
+   ],
+   "intervals": [
+    "1m",
+    "5m",
+    "15m",
+    "30m",
+    "1h",
+    "4h",
+    "1d",
+    "1w"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:45:45Z",
+   "verified_rows": 275,
+   "verified_range": [
+    "2024-01-01T00:00:00+00:00",
+    "2024-03-31T16:00:00+00:00"
+   ],
+   "example": "examples/okx.py",
+   "test": "tests/test_adapter_okx.py"
+  },
+  {
+   "id": "osrs_ge/virtual_economy",
+   "adapter": "osrs_ge",
+   "name": "Old School RuneScape Grand Exchange (OSRS Wiki prices)",
+   "market_type": "virtual_economy",
+   "status": "partial",
+   "reason": "Bars have no true open/close in the source: high/low = the bucket's high-side (instant-buy) and low-side (instant-sell) average prices, open = close = their mid, volume = units traded on both sides. History is a rolling window of the last 365 buckets per step (1d: one year; 6h: about 91 days; 1h: about 15 days; 5m: about 30 hours), so fixed historical windows age out of the source. Volumes before 2026-09-30 are trades seen by the RuneLite client only (a sample); later volumes cover all clients. The sell-only tax is charged half on each side of a trade and the 4-hour buy limit is approximated by a share-of-volume cap, because the bar engine's fee and liquidity hooks know neither trade direction nor absolute unit limits.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://prices.runescape.wiki/api/v2/osrs",
+   "data_kinds": [
+    "bars",
+    "quotes"
+   ],
+   "intervals": [
+    "1d",
+    "6h",
+    "1h",
+    "5m"
+   ],
+   "fidelity": "quotes",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:45:49Z",
+   "verified_rows": 245,
+   "verified_range": [
+    "2026-06-01T00:00:00+00:00",
+    "2026-10-31T00:00:00+00:00"
+   ],
+   "example": "examples/osrs_ge.py",
+   "test": "tests/test_adapter_osrs_ge.py"
+  },
+  {
+   "id": "polymarket/prediction_market",
+   "adapter": "polymarket",
+   "name": "Polymarket (international CLOB, public data)",
+   "market_type": "prediction_market",
+   "status": "partial",
+   "reason": "Price trace only: no historical order book, bid/ask, trades or per-bar volume (volume is 0.0), so fills are assumed at the last sampled price plus an ASSUMED spread and liquidity limits are a rule of thumb, not measured depth. Bars are aggregated from sampled prices, not from trades. History exists only from about February 2023 and its minute-level route is slated for replacement. Binary markets only. The exchange is closed to US persons (polymarket.com/api/geoblock reports blocked for this machine): this is research on public data and nothing here can be traded from the US.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://clob.polymarket.com",
+   "data_kinds": [
+    "bars",
+    "events"
+   ],
+   "intervals": [
+    "1d",
+    "4h",
+    "1h",
+    "15m",
+    "5m",
+    "1m"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "event"
+   ],
+   "verified_at": "2026-11-21T06:45:52Z",
+   "verified_rows": 509,
+   "verified_range": [
+    "2024-01-05T00:00:00+00:00",
+    "2024-11-07T00:00:00+00:00"
+   ],
+   "example": "examples/polymarket.py",
+   "test": "tests/test_adapter_polymarket.py"
+  },
+  {
+   "id": "tcg_cards/collectible",
+   "adapter": "tcg_cards",
+   "name": "Trading cards: TCGplayer price guide (TCGCSV daily archive) and MTGJSON dealer quotes",
+   "market_type": "collectible",
+   "status": "partial",
+   "reason": "listing-derived indicative prices (TCGplayer's market price = average of recent sales; low/high = listing extremes), not transaction prints; no volume, so no liquidity constraint and no capacity estimate; one snapshot per day and history only from 2024-02-08; weekly/monthly bars are single period-end snapshots; condition, edition and seller differences are averaged away; dealer bid/ask quotes exist only for Magic singles and only for the last ~90 days; physical items with shipping delays, grading risk and sales tax that are not modelled; reading the archive needs 7-Zip (or bsdtar, which cannot decode some days); the source allows each daily archive to be downloaded once, so a refresh re-reads stored archives instead of the network",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://tcgcsv.com",
+   "data_kinds": [
+    "bars",
+    "quotes"
+   ],
+   "intervals": [
+    "1d",
+    "1w",
+    "1M"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:45:58Z",
+   "verified_rows": 11,
+   "verified_range": [
+    "2024-03-01T00:00:00+00:00",
+    "2024-09-26T00:00:00+00:00"
+   ],
+   "example": "examples/tcg_cards.py",
+   "test": "tests/test_adapter_tcg_cards.py"
+  },
+  {
+   "id": "tiingo/equity",
+   "adapter": "tiingo",
+   "name": "Tiingo end-of-day prices (US stocks and ETFs, long history, explicit dividends and splits)",
+   "market_type": "equity",
+   "status": "partial",
+   "reason": "free plan: end-of-day bars only, 500 distinct symbols a month and 50 requests an hour",
+   "access": "free_key",
+   "requires_env": [
+    "TIINGO_API_KEY"
+   ],
+   "source": "https://api.tiingo.com/tiingo/daily",
+   "data_kinds": [
+    "bars"
+   ],
+   "intervals": [
+    "1d"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-12-03T08:50:52Z",
+   "verified_rows": 314,
+   "verified_range": [
+    "1987-10-01T00:00:00+00:00",
+    "2023-12-29T00:00:00+00:00"
+   ],
+   "example": "examples/tiingo.py",
+   "test": "tests/test_adapter_tiingo.py"
+  },
+  {
+   "id": "tiingo/etf",
+   "adapter": "tiingo",
+   "name": "Tiingo end-of-day prices (US stocks and ETFs, long history, explicit dividends and splits)",
+   "market_type": "etf",
+   "status": "partial",
+   "reason": "free plan: end-of-day bars only, 500 distinct symbols a month and 50 requests an hour",
+   "access": "free_key",
+   "requires_env": [
+    "TIINGO_API_KEY"
+   ],
+   "source": "https://api.tiingo.com/tiingo/daily",
+   "data_kinds": [
+    "bars"
+   ],
+   "intervals": [
+    "1d"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-12-03T08:50:52Z",
+   "verified_rows": 314,
+   "verified_range": [
+    "1987-10-01T00:00:00+00:00",
+    "2023-12-29T00:00:00+00:00"
+   ],
+   "example": "examples/tiingo.py",
+   "test": "tests/test_adapter_tiingo.py"
+  },
+  {
+   "id": "us_treasury/bond",
+   "adapter": "us_treasury",
+   "name": "US Treasury securities by CUSIP (FedInvest end-of-day prices) and the official par / real yield curves",
+   "market_type": "bond",
+   "status": "partial",
+   "reason": "US Treasury securities only (no corporate, municipal, agency or foreign bonds). Prices are FedInvest's official EVALUATED end-of-day prices for government accounts, not executable quotes: no size, no volume, no intraday data, so no liquidity constraint can be applied and open/high/low equal the close. Per-CUSIP history with metadata starts 2009-06; the source serves one date per request, so long windows are slow by design. Total return covers fixed-coupon bills, notes and bonds only (TIPS inflation accretion and FRN coupons are not modelled). Short selling, repo financing and specialness are not modelled.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://www.treasurydirect.gov/GA-FI/FedInvest/selectSecurityPriceDate",
+   "data_kinds": [
+    "bars",
+    "curve"
+   ],
+   "intervals": [
+    "1d"
+   ],
+   "fidelity": "settlement",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:46:05Z",
+   "verified_rows": 519,
+   "verified_range": [
+    "2020-01-02T00:00:00+00:00",
+    "2022-12-30T00:00:00+00:00"
+   ],
+   "example": "examples/us_treasury.py",
+   "test": "tests/test_adapter_us_treasury.py"
+  },
+  {
+   "id": "us_treasury/rate",
+   "adapter": "us_treasury",
+   "name": "US Treasury securities by CUSIP (FedInvest end-of-day prices) and the official par / real yield curves",
+   "market_type": "rate",
+   "status": "partial",
+   "reason": "Treasury's par (constant-maturity) and real yield curves only: fitted, non-tradable reference yields at fixed tenors. No SOFR, fed funds, swap or bill-discount rates, and no intraday data.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://www.treasurydirect.gov/GA-FI/FedInvest/selectSecurityPriceDate",
+   "data_kinds": [
+    "bars",
+    "curve"
+   ],
+   "intervals": [
+    "1d"
+   ],
+   "fidelity": "settlement",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:46:05Z",
+   "verified_rows": 519,
+   "verified_range": [
+    "2020-01-02T00:00:00+00:00",
+    "2022-12-30T00:00:00+00:00"
+   ],
+   "example": "examples/us_treasury.py",
+   "test": "tests/test_adapter_us_treasury.py"
+  },
+  {
+   "id": "usda_cattle/commodity",
+   "adapter": "usda_cattle",
+   "name": "USDA 5-Area negotiated cash cattle (LMR report LM_CT100)",
+   "market_type": "commodity",
+   "status": "partial",
+   "reason": "physical cash market open only to cattle feeders and packers: a research index, not something the lab can trade; one summary row per report day (weighted average, range, head count), no individual transactions; each report covers the previous reporting day's purchases; about one report day in five has no publishable trades and is absent; a 5-area aggregate whose grade, weight and regional mix changes from day to day; negotiated trade only (formula, forward-contract and grid cattle, most of the volume, are in other reports)",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://mpr.datamart.ams.usda.gov/services/v1.1/reports/2466/Detail",
+   "data_kinds": [
+    "bars"
+   ],
+   "intervals": [
+    "1d"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:46:32Z",
+   "verified_rows": 370,
+   "verified_range": [
+    "2014-01-03T00:00:00+00:00",
+    "2023-12-29T00:00:00+00:00"
+   ],
+   "example": "examples/usda_cattle.py",
+   "test": "tests/test_adapter_usda_cattle.py"
+  },
+  {
+   "id": "worldbank_commodities/commodity",
+   "adapter": "worldbank_commodities",
+   "name": "World Bank Pink Sheet \u2014 monthly commodity benchmark prices",
+   "market_type": "commodity",
+   "status": "partial",
+   "reason": "Monthly AVERAGES of benchmark quotations, published about two business days after month-end and later revised: reference series, not tradable prices. No daily data, no OHLC, no volume, no futures curve or roll; several series splice different quotations over time. Usable for signal research only.",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://www.worldbank.org/en/research/commodity-markets",
+   "data_kinds": [
+    "curve"
+   ],
+   "intervals": [
+    "1M"
+   ],
+   "fidelity": "settlement",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:46:34Z",
+   "verified_rows": 1224,
+   "verified_range": [
+    "1960-01-01T00:00:00+00:00",
+    "2023-12-01T00:00:00+00:00"
+   ],
+   "example": "examples/worldbank_commodities.py",
+   "test": "tests/test_adapter_worldbank_commodities.py"
+  },
+  {
+   "id": "yahoo/future",
+   "adapter": "yahoo",
+   "name": "Yahoo Finance daily bars (stocks, ETFs, indices, FX, continuous futures)",
+   "market_type": "future",
+   "status": "partial",
+   "reason": "continuous front-month series only, stitched by Yahoo WITHOUT roll adjustment: no individual contracts, no roll cost; returns across roll dates include the calendar spread",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart",
+   "data_kinds": [
+    "bars"
+   ],
+   "intervals": [
+    "1d"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:46:40Z",
+   "verified_rows": 377,
+   "verified_range": [
+    "2020-03-02T00:00:00+00:00",
+    "2024-02-29T00:00:00+00:00"
+   ],
+   "example": "examples/yahoo.py",
+   "test": "tests/test_adapter_yahoo.py"
+  },
+  {
+   "id": "yahoo/fx",
+   "adapter": "yahoo",
+   "name": "Yahoo Finance daily bars (stocks, ETFs, indices, FX, continuous futures)",
+   "market_type": "fx",
+   "status": "partial",
+   "reason": "indicative composite daily quotes with no volume or bid/ask; no liquidity constraint or rollover (swap) cost can be applied",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart",
+   "data_kinds": [
+    "bars"
+   ],
+   "intervals": [
+    "1d"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:46:40Z",
+   "verified_rows": 377,
+   "verified_range": [
+    "2020-03-02T00:00:00+00:00",
+    "2024-02-29T00:00:00+00:00"
+   ],
+   "example": "examples/yahoo.py",
+   "test": "tests/test_adapter_yahoo.py"
+  },
+  {
+   "id": "yahoo/index",
+   "adapter": "yahoo",
+   "name": "Yahoo Finance daily bars (stocks, ETFs, indices, FX, continuous futures)",
+   "market_type": "index",
+   "status": "partial",
+   "reason": "index levels are reference series, not tradable instruments (trade them through an ETF or a future)",
+   "access": "keyless",
+   "requires_env": [],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart",
+   "data_kinds": [
+    "bars"
+   ],
+   "intervals": [
+    "1d"
+   ],
+   "fidelity": "bars",
+   "engines": [
+    "vector"
+   ],
+   "verified_at": "2026-11-21T06:46:40Z",
+   "verified_rows": 377,
+   "verified_range": [
+    "2020-03-02T00:00:00+00:00",
+    "2024-02-29T00:00:00+00:00"
+   ],
+   "example": "examples/yahoo.py",
+   "test": "tests/test_adapter_yahoo.py"
+  },
+  {
+   "adapter": null,
+   "access": "account",
+   "requires_env": [],
+   "engines": [],
+   "verified_at": null,
+   "verified_rows": 0,
+   "example": null,
+   "test": null,
+   "id": "declared/betfair_exchange_order_book",
+   "market_type": "betting_exchange",
+   "name": "Betfair Exchange historical order-book stream (pre-off and in-play)",
+   "status": "blocked",
+   "reason": "Betfair's historical data service, API, developer documentation and promo price files all return HTTP 403 \"Betfair Restricted ... Region: US\" from this machine, and a Betfair.com account is not available to US residents.",
+   "unblock": "Not available from the United States. Public stream-file fixtures and starting-price files are the only reachable Betfair data."
+  },
+  {
+   "adapter": null,
+   "access": "paid",
+   "requires_env": [],
+   "engines": [],
+   "verified_at": null,
+   "verified_rows": 0,
+   "example": null,
+   "test": null,
+   "id": "declared/corporate_bonds",
+   "market_type": "bond",
+   "name": "Corporate bond trades and quotes (TRACE)",
+   "status": "blocked",
+   "reason": "Trade-level TRACE history is licensed; FINRA's public pages give aggregates only. Bond ETFs (via the yahoo adapter) are the free proxy.",
+   "unblock": "A FINRA TRACE data licence or a vendor feed."
+  },
+  {
+   "adapter": null,
+   "access": "free_key",
+   "requires_env": [
+    "ENTSOE_API_TOKEN"
+   ],
+   "engines": [],
+   "verified_at": null,
+   "verified_rows": 0,
+   "example": null,
+   "test": null,
+   "id": "declared/entsoe_power",
+   "market_type": "power",
+   "name": "ENTSO-E transparency platform (all European bidding zones, flows, intraday)",
+   "status": "blocked",
+   "reason": "The ENTSO-E API needs a security token issued to a registered account. Energy-Charts covers day-ahead prices for some zones without one.",
+   "unblock": "Register at the ENTSO-E transparency platform, request API access and set ENTSOE_API_TOKEN."
+  },
+  {
+   "adapter": null,
+   "access": "paid",
+   "requires_env": [],
+   "engines": [],
+   "verified_at": null,
+   "verified_rows": 0,
+   "example": null,
+   "test": null,
+   "id": "declared/eu_carbon_secondary_market",
+   "market_type": "emissions",
+   "name": "EU carbon allowances (EUA) secondary-market futures",
+   "status": "blocked",
+   "reason": "ICE Endex EUA futures history is licensed. Only EEX primary-auction results are free (near-daily clearing prices).",
+   "unblock": "An ICE or vendor data subscription."
+  },
+  {
+   "adapter": null,
+   "access": "paid",
+   "requires_env": [
+    "DATABENTO_API_KEY"
+   ],
+   "engines": [],
+   "verified_at": null,
+   "verified_rows": 0,
+   "example": null,
+   "test": null,
+   "id": "declared/expired_futures_contracts",
+   "market_type": "future",
+   "name": "Individual expired futures contracts (CME, ICE, Eurex)",
+   "status": "blocked",
+   "reason": "Yahoo deletes a contract when it expires (ESZ25.CME returned 404), Stooq sits behind a JavaScript proof-of-work wall, and the CME site blocks automated requests. Only continuous front-month series (Yahoo) and Cboe VX contracts are free.",
+   "unblock": "Databento ($125 trial credit, payment card required)."
+  },
+  {
+   "adapter": null,
+   "access": "paid",
+   "requires_env": [],
+   "engines": [],
+   "verified_at": null,
+   "verified_rows": 0,
+   "example": null,
+   "test": null,
+   "id": "declared/index_options_history",
+   "market_type": "option",
+   "name": "Index option chains (SPX, VIX, NDX), history",
+   "status": "blocked",
+   "reason": "No free source of historical index option chains was verified; the public mirrors hold ETF and single-stock options only.",
+   "unblock": "Cboe DataShop, Databento OPRA, or an OptionsDX account (free tier unverified)."
+  },
+  {
+   "adapter": null,
+   "access": "keyless",
+   "requires_env": [],
+   "engines": [],
+   "verified_at": null,
+   "verified_rows": 0,
+   "example": null,
+   "test": null,
+   "id": "declared/lean_engine",
+   "market_type": "other",
+   "name": "QuantConnect LEAN engine (local backtests through Docker)",
+   "status": "blocked",
+   "reason": "The quantconnect/lean image is 13-14 GB compressed and roughly 30 GB unpacked, and Docker keeps both forms; the C: drive had 32 GB free, so it was not pulled. `lean init` also requires a QuantConnect login; the no-account route (running the image directly against its bundled sample data) is documented in research/engines.json but untested.",
+   "unblock": "Free about 60 GB on C:, then pull the image; a QuantConnect account (email) enables the lean CLI."
+  },
+  {
+   "adapter": null,
+   "access": "paid",
+   "requires_env": [],
+   "engines": [],
+   "verified_at": null,
+   "verified_rows": 0,
+   "example": null,
+   "test": null,
+   "id": "declared/lending_borrow_rate_history",
+   "market_type": "lending_rate",
+   "name": "Historical borrow APY and utilisation across lending protocols",
+   "status": "blocked",
+   "reason": "DefiLlama moved historical borrow rates behind its Pro tier (HTTP 402). Free substitutes are narrower (Aave's API covers one year; Morpho's is complete).",
+   "unblock": "DefiLlama Pro, or reconstruct rates from on-chain indices through an archive RPC."
+  },
+  {
+   "adapter": null,
+   "access": "account",
+   "requires_env": [],
+   "engines": [],
+   "verified_at": null,
+   "verified_rows": 0,
+   "example": null,
+   "test": null,
+   "id": "declared/nordpool_spp_power",
+   "market_type": "power",
+   "name": "Nord Pool history and SPP prices",
+   "status": "blocked",
+   "reason": "Nord Pool's history endpoints return 401 (only recent days are public) and SPP's file API now needs a token obtained through its web UI (404 without it).",
+   "unblock": "A Nord Pool data subscription; an SPP portal session token."
+  },
+  {
+   "adapter": null,
+   "access": "free_key",
+   "requires_env": [
+    "PJM_API_KEY"
+   ],
+   "engines": [],
+   "verified_at": null,
+   "verified_rows": 0,
+   "example": null,
+   "test": null,
+   "id": "declared/pjm_power",
+   "market_type": "power",
+   "name": "PJM day-ahead and real-time prices",
+   "status": "blocked",
+   "reason": "PJM's Data Miner API returns 401 without a subscription key (the only keyless calls that worked used the anonymous key embedded in PJM's own website, which is not a supported way to use it).",
+   "unblock": "Register for a free PJM API key and set PJM_API_KEY."
+  },
+  {
+   "adapter": null,
+   "access": "account",
+   "requires_env": [],
+   "engines": [],
+   "verified_at": null,
+   "verified_rows": 0,
+   "example": null,
+   "test": null,
+   "id": "declared/steam_market_items",
+   "market_type": "collectible",
+   "name": "Steam Community Market item price history (CS2 skins and similar)",
+   "status": "blocked",
+   "reason": "Steam's price-history endpoint requires a logged-in session; third-party aggregates (Skinport) return current aggregates only, not history.",
+   "unblock": "A logged-in Steam session cookie (personal account) - not automated here."
+  },
+  {
+   "adapter": null,
+   "access": "free_key",
+   "requires_env": [
+    "THEGRAPH_API_KEY"
+   ],
+   "engines": [],
+   "verified_at": null,
+   "verified_rows": 0,
+   "example": null,
+   "test": null,
+   "id": "declared/uniswap_subgraph_history",
+   "market_type": "dex_spot",
+   "name": "Uniswap and other AMM subgraphs (per-swap and tick-level history)",
+   "status": "blocked",
+   "reason": "No Uniswap subgraph is queryable without a key, and The Graph's Studio login appears to need a wallet signature, which this project does not do. Official Uniswap data APIs and Goldsky public endpoints were not reachable keyless.",
+   "unblock": "A human creates a Graph Studio API key (may require connecting a wallet) and sets THEGRAPH_API_KEY. Raw logs through Alchemy were tested on 2026-12-03 with a free key (sent as a Bearer header) - the key works and archive blocks are readable, but the free tier limits eth_getLogs to a 10-block range (about 720 requests per day of history), so a swap-level backfill needs Alchemy's pay-as-you-go tier. Archive eth_call (one pool-price read per bar) is within the free tier and is the practical route to long DEX price history; no adapter does that yet."
+  },
+  {
+   "adapter": null,
+   "access": "free_key",
+   "requires_env": [
+    "ALPACA_API_KEY",
+    "ALPACA_API_SECRET"
+   ],
+   "engines": [],
+   "verified_at": null,
+   "verified_rows": 0,
+   "example": null,
+   "test": null,
+   "id": "declared/us_equities_tick_history",
+   "market_type": "equity",
+   "name": "US equities tick-level trades and quotes (2016 onward)",
+   "status": "blocked",
+   "reason": "Intraday BARS since 2016 are served by the alpaca adapter. Tick-level trades and quotes are available from the same key but no adapter serves them and no fill model here uses them, so nothing at tick fidelity has been run or verified.",
+   "unblock": "Add the trades and quotes kinds to the alpaca adapter and a quote-level fill model."
+  },
+  {
+   "adapter": null,
+   "access": "paid",
+   "requires_env": [
+    "DATABENTO_API_KEY"
+   ],
+   "engines": [],
+   "verified_at": null,
+   "verified_rows": 0,
+   "example": null,
+   "test": null,
+   "id": "declared/us_equity_options_full_history",
+   "market_type": "option",
+   "name": "US equity and ETF option chains, full history",
+   "status": "blocked",
+   "reason": "Full historical chains (all underlyings, strikes and expiries) are not free anywhere that was tested. Free fragments only: DoltHub (2019 onward, about 1,500 names, 3-4 expiries, no volume or open interest) and Kaggle dumps of a few tickers.",
+   "unblock": "Databento OPRA ($125 trial credit, payment card required), a Polygon/Massive options plan, or Alpha Vantage premium."
+  },
+  {
+   "adapter": null,
+   "access": "paid",
+   "requires_env": [
+    "THE_ODDS_API_KEY"
+   ],
+   "engines": [],
+   "verified_at": null,
+   "verified_rows": 0,
+   "example": null,
+   "test": null,
+   "id": "declared/us_sportsbook_odds_history",
+   "market_type": "sportsbook_odds",
+   "name": "Timestamped multi-book US sportsbook odds history",
+   "status": "blocked",
+   "reason": "The Odds API returns 401 without a key and its historical odds are on paid plans; Pinnacle's official API returns 451; odds-archive sites forbid scraping.",
+   "unblock": "A paid plan at The Odds API (the free key covers live odds only)."
+  },
+  {
+   "id": "eia/commodity",
+   "adapter": "eia",
+   "name": "EIA daily energy spot benchmarks (WTI, Brent, Henry Hub, gasoline, heating oil)",
+   "market_type": "commodity",
+   "status": "blocked",
+   "reason": "real-data check failed: WTI bars: HttpError: 503 for https://api.eia.gov/v2/petroleum/pri/spt/data/: <!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>503 Service Unavailable</title>\n</head><body>\n<h1>Service Unavailable</h1>\n<p>The server is temporarily unable to service your\nrequest due to maintenance downtime or capacity\nproblems. Please try again later.</p>\n</body></html>\n; HENRY_HUB bars: HttpError: 503 for https://api.eia.gov/v2/natural-gas/pri/fut/data/: <!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>503 Service Unavailable</title>\n</head><body>\n<h1>Service Unavaila",
+   "access": "free_key",
+   "requires_env": [
+    "EIA_API_KEY"
+   ],
+   "source": "https://api.eia.gov/v2",
+   "data_kinds": [
+    "bars"
+   ],
+   "intervals": [
+    "1d"
+   ],
+   "fidelity": "bars",
+   "engines": [],
+   "verified_at": "2026-12-03T08:53:02Z",
+   "verified_rows": 0,
+   "verified_range": [
+    null,
+    null
+   ],
+   "example": "examples/eia.py",
+   "test": "tests/test_adapter_eia.py"
+  },
+  {
+   "adapter": null,
+   "access": "paid",
+   "requires_env": [],
+   "engines": [],
+   "verified_at": null,
+   "verified_rows": 0,
+   "example": null,
+   "test": null,
+   "id": "declared/sneakers_watches_wine_art",
+   "market_type": "collectible",
+   "name": "Sneakers, watches, wine and art price series (StockX, WatchCharts, Liv-ex, art indices)",
+   "status": "unsupported",
+   "reason": "No public machine-readable transaction history; the sites forbid scraping and their APIs are commercial.",
+   "unblock": "A commercial data agreement with each marketplace."
+  }
+ ]
+}

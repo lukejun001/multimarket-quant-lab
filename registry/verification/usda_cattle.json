@@ -1,0 +1,203 @@
+{
+ "data": {
+  "adapter": "usda_cattle",
+  "checked_at": "2026-11-21T06:46:32Z",
+  "checks": [
+   {
+    "end": "2024-01-01",
+    "first_ts": "2023-01-02T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2023-12-29T00:00:00+00:00",
+    "ok": true,
+    "rows": 209,
+    "sha256": "9fa74da7dbb91fa8a7655c42ab509ea9d01dbea91812bd4ac69f2928a3d974cb",
+    "start": "2023-01-01",
+    "symbol": "STEER_LIVE_FOB"
+   },
+   {
+    "end": "2015-01-01",
+    "first_ts": "2014-01-03T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2014-12-30T00:00:00+00:00",
+    "ok": true,
+    "rows": 161,
+    "sha256": "969985556762d1b047fd30b08ce090d0f421b4587f883cbe91c2c95b8519ec23",
+    "start": "2014-01-01",
+    "symbol": "STEER_DRESSED_DEL"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "vector"
+  ],
+  "n_periods": 2976,
+  "n_trades": 314,
+  "ok": true,
+  "ran_at": "2026-11-21T06:46:33Z",
+  "seconds": 1.2,
+  "summary": {
+   "basis_usd_per_cwt": {
+    "correlation_of_levels": 0.993523749231525,
+    "first": "2012-01-06",
+    "last": "2026-10-30",
+    "mean": 1.9082516101867655,
+    "mean_by_calendar_month": {
+     "1": 0.22,
+     "10": -1.24,
+     "11": -0.68,
+     "12": -0.27,
+     "2": -0.64,
+     "3": 2.26,
+     "4": 2.17,
+     "5": 8.32,
+     "6": 4.77,
+     "7": 3.72,
+     "8": 2.56,
+     "9": 0.0
+    },
+    "mean_by_year": {
+     "2012": 0.13,
+     "2013": -0.48,
+     "2014": 2.69,
+     "2015": 0.56,
+     "2016": 1.42,
+     "2017": 2.55,
+     "2018": 1.84,
+     "2019": 1.23,
+     "2020": 2.38,
+     "2021": 0.08,
+     "2022": 2.7,
+     "2023": 3.1,
+     "2024": 2.82,
+     "2025": 4.78,
+     "2026": 2.32
+    },
+    "median": 1.079996948242183,
+    "p05": -4.17799633789063,
+    "p95": 10.220998474121096,
+    "paired_days": 2877,
+    "share_within_10pct": 0.9798401112269726,
+    "share_within_5pct": 0.8717413972888426,
+    "std": 4.5057075186716435,
+    "widest": {
+     "basis": 20.194998474121093,
+     "date": "2020-05-20"
+    }
+   },
+   "cash_series": {
+    "head_count_total": 20929414.0,
+    "mean_monthly_return_by_calendar_month": {
+     "1": 0.0171,
+     "10": 0.0411,
+     "11": 0.0085,
+     "12": 0.0217,
+     "2": 0.0146,
+     "3": 0.0092,
+     "4": -0.0035,
+     "5": -0.0029,
+     "6": -0.0173,
+     "7": 0.0,
+     "8": -0.0152,
+     "9": -0.013
+    },
+    "median_head_per_report": 2974.0,
+    "record_high": {
+     "date": "2026-05-15",
+     "usd_per_cwt": 264.96
+    },
+    "rows": 2977
+   },
+   "comparison": {
+    "buy_and_hold_net": {
+     "annual_turnover": 0.03501166713709677,
+     "cagr": 0.024633194564877003,
+     "max_drawdown": -0.2768781378650671,
+     "sharpe": 0.2601772709942946,
+     "total_return": 0.43634282899551957
+    },
+    "ts_momentum_frictionless": {
+     "annual_turnover": 12.768817204301074,
+     "cagr": 0.042134500388909535,
+     "max_drawdown": -0.274956349979269,
+     "sharpe": 0.33969141159795396,
+     "total_return": 0.8480161074799282
+    },
+    "ts_momentum_net": {
+     "annual_turnover": 8.37470174259087,
+     "cagr": -0.03289596916233839,
+     "max_drawdown": -0.46781077444260777,
+     "sharpe": -0.13435290402564767,
+     "total_return": -0.3920874378231589
+    }
+   },
+   "costs": {
+    "borrow": 0.0,
+    "fees": 43278.33947358475,
+    "financing": 0.0,
+    "funding": 0.0,
+    "spread_slippage_impact": 796820.8613140428
+   },
+   "data": [
+    {
+     "adapter": "usda_cattle",
+     "fetched_at": "2026-11-21T05:54:58Z",
+     "first_ts": "2012-01-02T00:00:00+00:00",
+     "last_ts": "2026-10-30T00:00:00+00:00",
+     "rows": 2977,
+     "sha256": "97ad7be7009e5d6879b7bff64a0ddc904be8fab1bf52eb4f0b67f379a9646b70",
+     "symbol": "STEER_LIVE_FOB"
+    },
+    {
+     "adapter": "yahoo",
+     "fetched_at": "2026-11-21T05:54:58Z",
+     "first_ts": "2012-01-03T00:00:00+00:00",
+     "last_ts": "2026-10-30T00:00:00+00:00",
+     "rows": 3728,
+     "sha256": "721af6ac98b9daadaca00a955998f6d5f1f9202b131309e54be1d62e4704bc8f",
+     "symbol": "LE=F"
+    }
+   ],
+   "engines": [
+    "vector"
+   ],
+   "fidelity": "bars",
+   "instruments": [
+    "usda_cattle:STEER_LIVE_FOB",
+    "yahoo:LE=F"
+   ],
+   "label": "RESEARCH INDEX: physical cash cattle cannot be traded by the lab; the futures leg is an unadjusted continuous front month",
+   "market": "commodity",
+   "metrics": {
+    "annual_turnover": 8.37470174259087,
+    "avg_gross_exposure": 0.5920510139240072,
+    "cagr": -0.03289596916233839,
+    "calmar": -0.07031896433239194,
+    "hit_rate": 0.47709320695102686,
+    "kurtosis": 9.800492851741485,
+    "max_drawdown": -0.46781077444260777,
+    "n_periods": 2976,
+    "psr_vs_zero": 0.30236372008615187,
+    "sharpe": -0.13435290402564767,
+    "sharpe_per_period": -0.009500184950864087,
+    "skew": 0.20698360968257956,
+    "sortino": -0.1571417247970909,
+    "total_cost_frac_of_capital": 0.8400992007876276,
+    "total_return": -0.3920874378231589,
+    "unfilled_turnover": 95.60369316871989,
+    "volatility": 0.15714829065429423,
+    "years": 14.88
+   },
+   "n_trades": 314,
+   "window": {
+    "end": "2026-11-01",
+    "interval": "1d",
+    "start": "2012-01-01"
+   }
+  }
+ }
+}

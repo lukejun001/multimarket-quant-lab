@@ -1,0 +1,152 @@
+{
+ "data": {
+  "adapter": "cboe_vx",
+  "checked_at": "2026-11-21T06:39:29Z",
+  "checks": [
+   {
+    "end": "2020-04-01",
+    "first_ts": "2019-06-24T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2020-03-18T00:00:00+00:00",
+    "ok": true,
+    "rows": 186,
+    "sha256": "3f010e4fff174581f378cd303c835afa1a7ca62c810ab5f1f2e6258b8e2914e2",
+    "start": "2019-01-01",
+    "symbol": "VX_2020-03-18"
+   },
+   {
+    "end": "2013-07-01",
+    "first_ts": "2013-01-02T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2013-06-19T00:00:00+00:00",
+    "ok": true,
+    "rows": 117,
+    "sha256": "80066ed20c1d1113e547b651270d128ab48f76eeed75813b69655825bf2e0a58",
+    "start": "2013-01-01",
+    "symbol": "VX_2013-06-19"
+   },
+   {
+    "end": "2021-01-01",
+    "first_ts": "2020-01-02T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2020-12-31T00:00:00+00:00",
+    "ok": true,
+    "rows": 253,
+    "sha256": "4e2c8180941ba22c38804c2e4d5b51288c8461c3700d0b16154febcea0939f75",
+    "start": "2020-01-01",
+    "symbol": "VIX"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "vector"
+  ],
+  "n_periods": 2926,
+  "n_trades": 2978,
+  "ok": true,
+  "ran_at": "2026-11-21T06:39:31Z",
+  "seconds": 17.7,
+  "summary": {
+   "comparison": {
+    "always_long_front_net": {
+     "annual_turnover": 7.528249345645884,
+     "cagr": -0.12383102036513749,
+     "fees_and_spread": 6601.7645699468,
+     "impact": 76544.41725983439,
+     "max_drawdown": -0.8075515783311185,
+     "n_trades": 2975,
+     "sharpe": -0.5008605066298782,
+     "total_return": -0.7845326771655045,
+     "worst_day": "2018-02-06",
+     "worst_day_return": -0.07041589809339943
+    },
+    "always_short_front_frictionless": {
+     "annual_turnover": 8.595726239003978,
+     "cagr": 0.07394650972352368,
+     "fees_and_spread": 0.0,
+     "impact": 0.0,
+     "max_drawdown": -0.4749758879123095,
+     "n_trades": 2978,
+     "sharpe": 0.44141569797379937,
+     "total_return": 1.2895124115329613,
+     "worst_day": "2018-02-05",
+     "worst_day_return": -0.2816000000000001
+    },
+    "always_short_front_net": {
+     "annual_turnover": 8.592831910781353,
+     "cagr": 0.05771259860413336,
+     "fees_and_spread": 18139.091422708552,
+     "impact": 217888.24207540276,
+     "max_drawdown": -0.49343006863639893,
+     "n_trades": 2978,
+     "sharpe": 0.3715241100663578,
+     "total_return": 0.9183851730150523,
+     "worst_day": "2018-02-05",
+     "worst_day_return": -0.28192830066619134
+    },
+    "short_only_in_contango_net": {
+     "annual_turnover": 10.025855394945658,
+     "cagr": -0.00974484361200012,
+     "fees_and_spread": 15189.116391764474,
+     "impact": 179674.42168280875,
+     "max_drawdown": -0.5158395082905856,
+     "n_trades": 2600,
+     "sharpe": 0.04947022001742318,
+     "total_return": -0.1074773405895908,
+     "worst_day": "2018-02-05",
+     "worst_day_return": -0.2821014442867036
+    }
+   },
+   "contracts_used": 145,
+   "costs": {
+    "borrow": 0.0,
+    "fees": 18139.091422708552,
+    "financing": 0.0,
+    "funding": 0.0,
+    "spread_slippage_impact": 217888.24207540276
+   },
+   "engines": [
+    "vector"
+   ],
+   "fidelity": "bars",
+   "market": "volatility futures",
+   "metrics": {
+    "annual_turnover": 8.592831910781353,
+    "avg_gross_exposure": 0.24991452211152426,
+    "cagr": 0.05771259860413336,
+    "calmar": 0.11696206265585507,
+    "hit_rate": 0.5936731107205624,
+    "kurtosis": 71.07941333180497,
+    "max_drawdown": -0.49343006863639893,
+    "n_periods": 2926,
+    "psr_vs_zero": 0.8851104046063164,
+    "sharpe": 0.3715241100663578,
+    "sharpe_per_period": 0.02340381907857551,
+    "skew": -4.330389713788056,
+    "sortino": 0.3504933705211478,
+    "total_cost_frac_of_capital": 0.2360273334981113,
+    "total_return": 0.9183851730150523,
+    "unfilled_turnover": 0.0,
+    "volatility": 0.21806332012960475,
+    "years": 11.611
+   },
+   "n_trades": 2978,
+   "position_size": 0.25,
+   "return_on_2018-02-05": {
+    "always_short": -0.28192830066619134,
+    "front_contract_settle_move": 1.1264000000000003
+   },
+   "share_of_days_in_contango": 0.8510420225486847,
+   "window": [
+    "2013-03-01",
+    "2025-01-01"
+   ]
+  }
+ }
+}

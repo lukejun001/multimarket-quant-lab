@@ -1,0 +1,580 @@
+{
+ "data": {
+  "adapter": "tcg_cards",
+  "checked_at": "2026-11-21T06:45:58Z",
+  "checks": [
+   {
+    "end": "2024-09-27",
+    "first_ts": "2024-09-20T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2024-09-26T00:00:00+00:00",
+    "ok": true,
+    "rows": 7,
+    "sha256": "a100339ca7d6e200510e738602fe5798f7e1c73476d749a0a2c0bf4a0d93662f",
+    "start": "2024-09-20",
+    "symbol": "1/2708/226669"
+   },
+   {
+    "end": "2024-07-01",
+    "first_ts": "2024-03-01T00:00:00+00:00",
+    "interval": "1M",
+    "kind": "bars",
+    "last_ts": "2024-06-01T00:00:00+00:00",
+    "ok": true,
+    "rows": 4,
+    "sha256": "bba536abe9bd309a763e903f3dfe0c6834043dffd3571f645e7b694c3824832e",
+    "start": "2024-03-01",
+    "symbol": "3/2848/242436"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "vector"
+  ],
+  "n_periods": 32,
+  "n_trades": 330,
+  "ok": true,
+  "ran_at": "2026-11-21T06:46:03Z",
+  "seconds": 1.8,
+  "summary": {
+   "buy_one_of_each_and_sell_at_the_end": {
+    "basket": {
+     "frictionless_return": 1.8660065560474468,
+     "net_return_buylist_exit": 0.6711023697145153,
+     "net_return_marketplace_exit": 1.5499887822498584,
+     "paid_usd": 2663.19
+    },
+    "per_product": [
+     {
+      "bought": "2024-02-01",
+      "buy": 103.55,
+      "buylist_ratio": 0.606,
+      "buylist_ratio_is_measured": true,
+      "instrument": "tcg_cards:1/2708/226669",
+      "name": "Jeweled Lotus [Commander Legends] (Normal)",
+      "net_return_buylist": -0.7917989478718317,
+      "net_return_marketplace": -0.7006984696317552,
+      "price_return": -0.6371801062288749,
+      "round_trip_cost_frac_buylist": 0.4472339632685653,
+      "round_trip_cost_frac_marketplace": 0.19371905775885015,
+      "sealed": false,
+      "sell": 37.57,
+      "sold": "2026-10-01"
+     },
+     {
+      "bought": "2024-02-01",
+      "buy": 175.2,
+      "buylist_ratio": 0.589,
+      "buylist_ratio_is_measured": true,
+      "instrument": "tcg_cards:1/2655/214835",
+      "name": "Mana Crypt [Double Masters] (Normal)",
+      "net_return_buylist": -0.8803206583427923,
+      "net_return_marketplace": -0.8227511350737798,
+      "price_return": -0.785958904109589,
+      "round_trip_cost_frac_buylist": 0.4643333333333334,
+      "round_trip_cost_frac_marketplace": 0.19383333333333333,
+      "sealed": false,
+      "sell": 37.5,
+      "sold": "2026-10-01"
+     },
+     {
+      "bought": "2024-02-01",
+      "buy": 41.76,
+      "buylist_ratio": 0.683,
+      "buylist_ratio_is_measured": true,
+      "instrument": "tcg_cards:1/2809/239857",
+      "name": "Ragavan, Nimble Pilferer [Modern Horizons 2] (Normal)",
+      "net_return_buylist": -0.38143662301216086,
+      "net_return_marketplace": -0.2150415107577175,
+      "price_return": -0.03759578544061304,
+      "round_trip_cost_frac_buylist": 0.3667636227917392,
+      "round_trip_cost_frac_marketplace": 0.18972816621050012,
+      "sealed": false,
+      "sell": 40.19,
+      "sold": "2026-10-01"
+     },
+     {
+      "bought": "2024-02-01",
+      "buy": 80.94,
+      "buylist_ratio": 0.733,
+      "buylist_ratio_is_measured": true,
+      "instrument": "tcg_cards:1/3102/282800",
+      "name": "Sheoldred, the Apocalypse [Dominaria United] (Normal)",
+      "net_return_buylist": -0.14660410056138648,
+      "net_return_marketplace": 0.017523187698315866,
+      "price_return": 0.26291079812206575,
+      "round_trip_cost_frac_buylist": 0.3256969281940912,
+      "round_trip_cost_frac_marketplace": 0.19413177460379571,
+      "sealed": false,
+      "sell": 102.22,
+      "sold": "2026-10-01"
+     },
+     {
+      "bought": "2024-02-01",
+      "buy": 66.73,
+      "buylist_ratio": 0.671,
+      "buylist_ratio_is_measured": true,
+      "instrument": "tcg_cards:1/23019/487805",
+      "name": "The One Ring [Universes Beyond: The Lord of the Rings: Tales of Middle-earth] (Normal)",
+      "net_return_buylist": -0.0011934150302673253,
+      "net_return_marketplace": 0.3084929130370588,
+      "price_return": 0.6225086168140266,
+      "round_trip_cost_frac_buylist": 0.38441701302299797,
+      "round_trip_cost_frac_marketplace": 0.19068786367414797,
+      "sealed": false,
+      "sell": 108.27,
+      "sold": "2026-10-01"
+     },
+     {
+      "bought": "2024-02-01",
+      "buy": 172.27,
+      "buylist_ratio": 0.6,
+      "buylist_ratio_is_measured": false,
+      "instrument": "tcg_cards:1/2809/236354",
+      "name": "Modern Horizons 2 - Draft Booster Box [Modern Horizons 2] (Normal)",
+      "net_return_buylist": 0.07678949367775534,
+      "net_return_marketplace": 0.5842635806154013,
+      "price_return": 1.0357578220235673,
+      "round_trip_cost_frac_buylist": 0.46843455945252355,
+      "round_trip_cost_frac_marketplace": 0.20178999144568005,
+      "sealed": true,
+      "sell": 350.7,
+      "sold": "2026-10-01"
+     },
+     {
+      "bought": "2024-02-01",
+      "buy": 85.7,
+      "buylist_ratio": 0.6,
+      "buylist_ratio_is_measured": false,
+      "instrument": "tcg_cards:1/3102/275403",
+      "name": "Dominaria United - Draft Booster Box [Dominaria United] (Normal)",
+      "net_return_buylist": 0.010665301944728632,
+      "net_return_marketplace": 0.5129424257932444,
+      "price_return": 1.1536756126021004,
+      "round_trip_cost_frac_buylist": 0.5300319661916888,
+      "round_trip_cost_frac_marketplace": 0.26415736576908494,
+      "sealed": true,
+      "sell": 184.57,
+      "sold": "2026-10-01"
+     },
+     {
+      "bought": "2024-02-01",
+      "buy": 377.72,
+      "buylist_ratio": 0.6,
+      "buylist_ratio_is_measured": false,
+      "instrument": "tcg_cards:3/604/42382",
+      "name": "Charizard [Base Set] (Holofoil)",
+      "net_return_buylist": 0.5506918039712716,
+      "net_return_marketplace": 1.329298030207013,
+      "price_return": 1.6133908715450596,
+      "round_trip_cost_frac_buylist": 0.40607822677864114,
+      "round_trip_cost_frac_marketplace": 0.10735997285058706,
+      "sealed": false,
+      "sell": 987.13,
+      "sold": "2026-10-01"
+     },
+     {
+      "bought": "2024-02-01",
+      "buy": 558.36,
+      "buylist_ratio": 0.6,
+      "buylist_ratio_is_measured": false,
+      "instrument": "tcg_cards:3/2848/246723",
+      "name": "Umbreon VMAX (Alternate Art Secret) [SWSH07: Evolving Skies] (Holofoil)",
+      "net_return_buylist": 1.3613594107551485,
+      "net_return_marketplace": 2.708177649456522,
+      "price_return": 2.957572175657282,
+      "round_trip_cost_frac_buylist": 0.40271523928046166,
+      "round_trip_cost_frac_marketplace": 0.061791492250254564,
+      "sealed": false,
+      "sell": 2209.75,
+      "sold": "2026-10-01"
+     },
+     {
+      "bought": "2024-02-01",
+      "buy": 115.4,
+      "buylist_ratio": 0.6,
+      "buylist_ratio_is_measured": false,
+      "instrument": "tcg_cards:3/23237/517045",
+      "name": "Charizard ex - 199/165 [SV: Scarlet & Violet 151] (Holofoil)",
+      "net_return_buylist": 0.5049312714776633,
+      "net_return_marketplace": 1.1924533934707904,
+      "price_return": 1.6021663778162911,
+      "round_trip_cost_frac_buylist": 0.4199806853375071,
+      "round_trip_cost_frac_marketplace": 0.15347971960438242,
+      "sealed": false,
+      "sell": 300.29,
+      "sold": "2026-10-01"
+     },
+     {
+      "bought": "2024-02-01",
+      "buy": 539.62,
+      "buylist_ratio": 0.6,
+      "buylist_ratio_is_measured": false,
+      "instrument": "tcg_cards:3/2848/242436",
+      "name": "Evolving Skies Booster Box [SWSH07: Evolving Skies] (Normal)",
+      "net_return_buylist": 1.3137558464160108,
+      "net_return_marketplace": 2.6369425510315074,
+      "price_return": 2.9790778696119493,
+      "round_trip_cost_frac_buylist": 0.41117739929861824,
+      "round_trip_cost_frac_marketplace": 0.07124648959803279,
+      "sealed": true,
+      "sell": 2147.19,
+      "sold": "2026-10-01"
+     },
+     {
+      "bought": "2024-02-01",
+      "buy": 53.2,
+      "buylist_ratio": 0.6,
+      "buylist_ratio_is_measured": false,
+      "instrument": "tcg_cards:3/23237/503313",
+      "name": "151 Elite Trainer Box [SV: Scarlet & Violet 151] (Normal)",
+      "net_return_buylist": 3.3656441717791408,
+      "net_return_marketplace": 5.3894478527607355,
+      "price_return": 8.293233082706767,
+      "round_trip_cost_frac_buylist": 0.44854368932038835,
+      "round_trip_cost_frac_marketplace": 0.1816504854368932,
+      "sealed": true,
+      "sell": 494.4,
+      "sold": "2026-10-01"
+     },
+     {
+      "bought": "2024-02-01",
+      "buy": 42.76,
+      "buylist_ratio": 0.6,
+      "buylist_ratio_is_measured": false,
+      "instrument": "tcg_cards:3/17688/453470",
+      "name": "Crown Zenith Elite Trainer Box [SWSH: Crown Zenith] (Normal)",
+      "net_return_buylist": 2.0426223520818114,
+      "net_return_marketplace": 3.4913454163623086,
+      "price_return": 5.961880261927035,
+      "round_trip_cost_frac_buylist": 0.48062078000604663,
+      "round_trip_cost_frac_marketplace": 0.21412853975612214,
+      "sealed": true,
+      "sell": 297.69,
+      "sold": "2026-10-01"
+     },
+     {
+      "bought": "2024-02-01",
+      "buy": 102.42,
+      "buylist_ratio": 0.6,
+      "buylist_ratio_is_measured": false,
+      "instrument": "tcg_cards:2/23233/501748",
+      "name": "25th Anniversary Rarity Collection Booster Box [25th Anniversary Rarity Collection] (Normal)",
+      "net_return_buylist": -0.4108023072889355,
+      "net_return_marketplace": -0.10398269533298363,
+      "price_return": 0.292325717633275,
+      "round_trip_cost_frac_buylist": 0.5813236627379874,
+      "round_trip_cost_frac_marketplace": 0.3160902085222121,
+      "sealed": true,
+      "sell": 132.36,
+      "sold": "2026-10-01"
+     },
+     {
+      "bought": "2024-02-01",
+      "buy": 66.56,
+      "buylist_ratio": 0.6,
+      "buylist_ratio_is_measured": false,
+      "instrument": "tcg_cards:2/330/21792",
+      "name": "Blue-Eyes White Dragon [The Legend of Blue Eyes White Dragon] (Unlimited)",
+      "net_return_buylist": 0.008496151568975697,
+      "net_return_marketplace": 0.4866722172883363,
+      "price_return": 0.8312800480769231,
+      "round_trip_cost_frac_buylist": 0.449224710804824,
+      "round_trip_cost_frac_marketplace": 0.18418594634506522,
+      "sealed": false,
+      "sell": 121.89,
+      "sold": "2026-10-01"
+     }
+    ]
+   },
+   "comparison": {
+    "buy_and_hold_basket_frictionless": {
+     "annual_turnover": 0.375,
+     "cagr": 0.4315733167331064,
+     "max_drawdown": -0.08838291967501755,
+     "sharpe": 2.0530956313441875,
+     "total_return": 1.603172332694704
+    },
+    "buy_and_hold_basket_net_of_entry_costs": {
+     "annual_turnover": 0.3157697595817362,
+     "cagr": 0.3479037295192562,
+     "max_drawdown": -0.08747534910396415,
+     "sharpe": 1.5570904796568334,
+     "total_return": 1.2169556230884848
+    },
+    "buy_and_hold_sealed_frictionless": {
+     "annual_turnover": 0.375,
+     "cagr": 0.6904848921470859,
+     "max_drawdown": -0.14382554816502147,
+     "sharpe": 2.347620789750957,
+     "total_return": 3.0553665709878963
+    },
+    "buy_and_hold_sealed_net_of_entry_costs": {
+     "annual_turnover": 0.2907874862093945,
+     "cagr": 0.5459003337430686,
+     "max_drawdown": -0.14187753421941007,
+     "sharpe": 1.7835467650776764,
+     "total_return": 2.1950964731884524
+    },
+    "momentum_3m_frictionless": {
+     "annual_turnover": 4.8864866612139615,
+     "cagr": 0.40779445969056805,
+     "max_drawdown": -0.048450911725049006,
+     "sharpe": 2.357885867932963,
+     "total_return": 1.4894572412711544
+    },
+    "momentum_3m_net": {
+     "annual_turnover": 4.712539730532263,
+     "cagr": -0.24958814551208908,
+     "max_drawdown": -0.5356054375547077,
+     "sharpe": -1.327165485304824,
+     "total_return": -0.5349862126489501
+    }
+   },
+   "cost_model": {
+    "fee_formula": true,
+    "half_spread_bps": 200.0,
+    "max_participation": 1.0,
+    "notes": "The 'market price' is what buyers recently paid, not what a holder can sell for. Two exits are costed and the CHEAPER is charged: (a) list on TCGplayer \u2014 PUBLISHED seller fees for Level 1-4 marketplace sellers since 2026-02-10: 10.75% commission capped at 75 USD per item plus 2.5% + 0.30 USD payment processing (the lower pre-2026 rate of 10.25 % is NOT applied to earlier years) \u2014 plus shipping; (b) sell to a dealer's buylist at its bid, no fees. MEASURED for this card: Card Kingdom's buylist paid a median 60.6% of TCGplayer's market price over 2026-08-22..2026-11-20 (MTGJSON). ASSUMPTIONS: shipping 1.00 USD per single each way (5.00 tracked when the sale is 50 USD or more), 12.00 USD per sealed box each way; a further 2 % per side for condition and for undercutting to sell (measured context: the cheapest listing sits about 4 % under the market price for the curated products). The engines charge both sides alike, so HALF of the round-trip cost is charged on the buy and half on the sell: the round-trip total is right, a position never sold has paid only half. NOT MODELLED: sales tax, time to sell, returns, lost mail, grading.",
+    "settlement": "physical, by post: days to weeks between paying and holding, and between selling and being paid",
+    "sources": [
+     "https://help.tcgplayer.com/hc/en-us/articles/201357836-Fees",
+     "https://seller.tcgplayer.com/blog/important-changes-to-tcgplayer-direct-minimum-pricing-and-marketplace-fees",
+     "https://mtgjson.com/api/v5/AllPrices.json.xz"
+    ]
+   },
+   "costs": {
+    "borrow": 0.0,
+    "fees": 956039.3980135142,
+    "financing": 0.0,
+    "funding": 0.0,
+    "spread_slippage_impact": 172643.98923498357
+   },
+   "costs_paid": {
+    "buy_and_hold_basket": {
+     "borrow": 0.0,
+     "fees": 116158.90190208385,
+     "financing": 0.0,
+     "funding": 0.0,
+     "spread_slippage_impact": 16841.053844359274
+    },
+    "momentum_3m": {
+     "borrow": 0.0,
+     "fees": 956039.3980135142,
+     "financing": 0.0,
+     "funding": 0.0,
+     "spread_slippage_impact": 172643.98923498357
+    }
+   },
+   "data": [
+    {
+     "fetched_at": "2026-11-21T06:05:55Z",
+     "first_ts": "2024-02-01T00:00:00+00:00",
+     "last_ts": "2026-10-01T00:00:00+00:00",
+     "rows": 33,
+     "sha256": "43dee6999f4d0c1eb6204d44c39f2f156af1ab34bd62f18726773e61535cc8c5",
+     "symbol": "1/2708/226669"
+    },
+    {
+     "fetched_at": "2026-11-21T06:05:56Z",
+     "first_ts": "2024-02-01T00:00:00+00:00",
+     "last_ts": "2026-10-01T00:00:00+00:00",
+     "rows": 33,
+     "sha256": "11aecf1dce7eec9dd1032157db2407e1d9dcd7591b74089c44950b977c1adf95",
+     "symbol": "1/2655/214835"
+    },
+    {
+     "fetched_at": "2026-11-21T06:05:57Z",
+     "first_ts": "2024-02-01T00:00:00+00:00",
+     "last_ts": "2026-10-01T00:00:00+00:00",
+     "rows": 33,
+     "sha256": "0ebed7ef1b52c814047721d1c0a7538556f71e6f8c01f8f2c366faf0bc47c108",
+     "symbol": "1/2809/239857"
+    },
+    {
+     "fetched_at": "2026-11-21T06:05:57Z",
+     "first_ts": "2024-02-01T00:00:00+00:00",
+     "last_ts": "2026-10-01T00:00:00+00:00",
+     "rows": 33,
+     "sha256": "dec476bc072ca040e934c748190c91f02323e542a08f1460922d33ba1395eb76",
+     "symbol": "1/3102/282800"
+    },
+    {
+     "fetched_at": "2026-11-21T06:05:57Z",
+     "first_ts": "2024-02-01T00:00:00+00:00",
+     "last_ts": "2026-10-01T00:00:00+00:00",
+     "rows": 33,
+     "sha256": "32e475bee2470c063be5ec127e776416c4d98fbd79af2d9952e6894a7a7022f2",
+     "symbol": "1/23019/487805"
+    },
+    {
+     "fetched_at": "2026-11-21T06:05:58Z",
+     "first_ts": "2024-02-01T00:00:00+00:00",
+     "last_ts": "2026-10-01T00:00:00+00:00",
+     "rows": 33,
+     "sha256": "a91ff23f22003ad02a1e05994c3a5f92590aafcc71259ef1d2d3540727b00d06",
+     "symbol": "1/2809/236354"
+    },
+    {
+     "fetched_at": "2026-11-21T06:05:58Z",
+     "first_ts": "2024-02-01T00:00:00+00:00",
+     "last_ts": "2026-10-01T00:00:00+00:00",
+     "rows": 33,
+     "sha256": "3ce2dc1fe9058ef4c8ccda02a1ffb4d86b162b769ec6aa73a7acc4f810748d3a",
+     "symbol": "1/3102/275403"
+    },
+    {
+     "fetched_at": "2026-11-21T06:05:58Z",
+     "first_ts": "2024-02-01T00:00:00+00:00",
+     "last_ts": "2026-10-01T00:00:00+00:00",
+     "rows": 33,
+     "sha256": "ff7408c3a794e1eb2ec8c7b9ab1622c3cfe4fe526df03524afc60710ff0b98a2",
+     "symbol": "3/604/42382"
+    },
+    {
+     "fetched_at": "2026-11-21T06:05:59Z",
+     "first_ts": "2024-02-01T00:00:00+00:00",
+     "last_ts": "2026-10-01T00:00:00+00:00",
+     "rows": 33,
+     "sha256": "9c8db78c72f935e856a16dad169449056ecc012e8dea6a3c58581fe07640d20d",
+     "symbol": "3/2848/246723"
+    },
+    {
+     "fetched_at": "2026-11-21T06:05:59Z",
+     "first_ts": "2024-02-01T00:00:00+00:00",
+     "last_ts": "2026-10-01T00:00:00+00:00",
+     "rows": 33,
+     "sha256": "c43a0f380c9ae57155f94e1f6550af0f539da905213f5dc10894c7488da2ff07",
+     "symbol": "3/23237/517045"
+    },
+    {
+     "fetched_at": "2026-11-21T06:05:59Z",
+     "first_ts": "2024-02-01T00:00:00+00:00",
+     "last_ts": "2026-10-01T00:00:00+00:00",
+     "rows": 33,
+     "sha256": "58abb385f0be782138ee306454be9c9bb93b8e4c7db7aa6d973e6cfeecb05a2a",
+     "symbol": "3/2848/242436"
+    },
+    {
+     "fetched_at": "2026-11-21T06:05:59Z",
+     "first_ts": "2024-02-01T00:00:00+00:00",
+     "last_ts": "2026-10-01T00:00:00+00:00",
+     "rows": 33,
+     "sha256": "cb31900e619a4c01bc5b2b96ad71cc4711677ac080074440be94619742f3b14d",
+     "symbol": "3/23237/503313"
+    },
+    {
+     "fetched_at": "2026-11-21T06:06:00Z",
+     "first_ts": "2024-02-01T00:00:00+00:00",
+     "last_ts": "2026-10-01T00:00:00+00:00",
+     "rows": 33,
+     "sha256": "938163412f9befef22ec605777cfe38dbc53a4c1182db6f031e74a3c8f549b7b",
+     "symbol": "3/17688/453470"
+    },
+    {
+     "fetched_at": "2026-11-21T06:06:00Z",
+     "first_ts": "2024-02-01T00:00:00+00:00",
+     "last_ts": "2026-10-01T00:00:00+00:00",
+     "rows": 33,
+     "sha256": "1e3def88e2673b88f784649d6c0bed4cc5870eb90404754440e390090f5bd15e",
+     "symbol": "2/23233/501748"
+    },
+    {
+     "fetched_at": "2026-11-21T06:06:00Z",
+     "first_ts": "2024-02-01T00:00:00+00:00",
+     "last_ts": "2026-10-01T00:00:00+00:00",
+     "rows": 33,
+     "sha256": "341bd1c4e43b52414674bad475579f44c402b1ce6cd316c83e4aaabb5e4a35a1",
+     "symbol": "2/330/21792"
+    }
+   ],
+   "engines": [
+    "vector"
+   ],
+   "fidelity": "bars",
+   "instruments": [
+    "tcg_cards:1/2708/226669",
+    "tcg_cards:1/2655/214835",
+    "tcg_cards:1/2809/239857",
+    "tcg_cards:1/3102/282800",
+    "tcg_cards:1/23019/487805",
+    "tcg_cards:1/2809/236354",
+    "tcg_cards:1/3102/275403",
+    "tcg_cards:3/604/42382",
+    "tcg_cards:3/2848/246723",
+    "tcg_cards:3/23237/517045",
+    "tcg_cards:3/2848/242436",
+    "tcg_cards:3/23237/503313",
+    "tcg_cards:3/17688/453470",
+    "tcg_cards:2/23233/501748",
+    "tcg_cards:2/330/21792"
+   ],
+   "label": "indicative listing-derived prices, one month-end snapshot per bar, no volume: capacity unknown; the basket was chosen with hindsight (products famous in 2026)",
+   "market": "collectible",
+   "metrics": {
+    "annual_turnover": 4.712539730532263,
+    "avg_gross_exposure": 0.8767576264007941,
+    "cagr": -0.24958814551208908,
+    "calmar": -0.4659925534953063,
+    "hit_rate": 0.3448275862068966,
+    "kurtosis": 3.5322701317912752,
+    "max_drawdown": -0.5356054375547077,
+    "n_periods": 32,
+    "psr_vs_zero": 0.012302552863997063,
+    "sharpe": -1.327165485304824,
+    "sharpe_per_period": -0.38311967509996026,
+    "skew": -0.5002733669040182,
+    "sortino": -1.5061189262028345,
+    "total_cost_frac_of_capital": 1.1286833872484978,
+    "total_return": -0.5349862126489501,
+    "unfilled_turnover": 0.0,
+    "volatility": 0.19870753046952513,
+    "years": 2.667
+   },
+   "n_trades": 330,
+   "note_on_buy_and_hold": "the bar engine charges half the round-trip cost per side, so a position that is never sold has paid only the entry half; the ledger below shows what selling at the end really nets",
+   "round_trip_cost_as_fraction_of_price": {
+    "sealed box at 150 USD": {
+     "buylist": 0.56,
+     "cheapest": 0.2945,
+     "marketplace": 0.2945
+    },
+    "sealed box at 500 USD": {
+     "buylist": 0.448,
+     "cheapest": 0.1811,
+     "marketplace": 0.1811
+    },
+    "single at 100 USD": {
+     "buylist": 0.46,
+     "cheapest": 0.1955,
+     "marketplace": 0.1955
+    },
+    "single at 1000 USD": {
+     "buylist": 0.406,
+     "cheapest": 0.1063,
+     "marketplace": 0.1063
+    },
+    "single at 2 USD": {
+     "buylist": 1.4,
+     "cheapest": 1.2825,
+     "marketplace": 1.2825
+    },
+    "single at 40 USD": {
+     "buylist": 0.45,
+     "cheapest": 0.19,
+     "marketplace": 0.19
+    }
+   },
+   "snapshots": 33,
+   "window": {
+    "end": "2026-11-01",
+    "interval": "1M",
+    "start": "2024-02-01"
+   }
+  }
+ }
+}

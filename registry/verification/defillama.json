@@ -1,0 +1,291 @@
+{
+ "data": {
+  "adapter": "defillama",
+  "checked_at": "2026-11-21T06:39:49Z",
+  "checks": [
+   {
+    "end": "2025-01-01",
+    "first_ts": "2024-01-01T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "curve",
+    "last_ts": "2024-12-31T00:00:00+00:00",
+    "ok": true,
+    "rows": 366,
+    "sha256": "54c48ee66be8652d1c96f3e66c9e1f26754ec699b58a31dcd37bedb86c690fa5",
+    "start": "2024-01-01",
+    "symbol": "aa70268e-4b52-42bf-a116-608b370f9501"
+   },
+   {
+    "end": "2024-01-01",
+    "first_ts": "2023-01-01T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "curve",
+    "last_ts": "2023-12-31T00:00:00+00:00",
+    "ok": true,
+    "rows": 365,
+    "sha256": "6fc065181047dd3999d16124d770541725868bade8f5917dfec12e58182fd30a",
+    "start": "2023-01-01",
+    "symbol": "747c1d2a-c668-4682-b9f9-296708a3dd90"
+   },
+   {
+    "end": "2023-04-01",
+    "first_ts": "2023-03-01T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "curve",
+    "last_ts": "2023-03-31T00:00:00+00:00",
+    "ok": true,
+    "rows": 31,
+    "sha256": "5fd12c11ed3de1b846dc9a2669a1e4accafa56d4d0b9bf5e63ae3c77945d9ffd",
+    "start": "2023-03-01",
+    "symbol": "stable:USDC"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "vector"
+  ],
+  "n_periods": 852,
+  "n_trades": 489,
+  "ok": true,
+  "ran_at": "2026-11-21T06:39:53Z",
+  "seconds": 2.4,
+  "summary": {
+   "assumptions": [
+    "reward-token APY excluded (100 % haircut)",
+    "the day's 23:00 UTC snapshot is the rate earned over that day",
+    "gas is a stated constant per transaction (long-run mean; see the cost model notes)",
+    "the deposit is small against the pool: its own effect on the supply rate is ignored",
+    "USDC is valued at 1.00 throughout; the result is in USDC, not in USD"
+   ],
+   "comparison": {
+    "1,000,000 USD": {
+     "hold_aave_v3_usdc": {
+      "annual_turnover": 0.42840240104166666,
+      "cagr": 0.04311044011145193,
+      "final_usd": 1103538.33,
+      "gas_paid_usd": 3.16,
+      "max_drawdown": 0.0,
+      "moves": 0,
+      "orders": 1,
+      "total_return": 0.10353832791403939
+     },
+     "rotate_1pp": {
+      "annual_turnover": 76.68418272372008,
+      "cagr": 0.05665653583591257,
+      "final_usd": 1137280.24,
+      "gas_paid_usd": 572.41,
+      "max_drawdown": -2.94496828789903e-06,
+      "moves": 89,
+      "orders": 181,
+      "total_return": 0.13728023782269094
+     },
+     "rotate_daily": {
+      "annual_turnover": 208.63215598183422,
+      "cagr": 0.05688123434548409,
+      "final_usd": 1137844.84,
+      "gas_paid_usd": 1546.46,
+      "max_drawdown": -2.9430062991053774e-06,
+      "moves": 243,
+      "orders": 489,
+      "total_return": 0.13784483951933146
+     },
+     "rotate_daily_frictionless": {
+      "annual_turnover": 208.6327660816773,
+      "cagr": 0.05752886858214601,
+      "final_usd": 1139473.05,
+      "gas_paid_usd": 0.0,
+      "max_drawdown": 0.0,
+      "moves": 243,
+      "orders": 489,
+      "total_return": 0.13947305133485988
+     },
+     "rotate_daily_immediate_move": {
+      "annual_turnover": 207.77508566867536,
+      "cagr": 0.05780377103940415,
+      "final_usd": 1140164.58,
+      "gas_paid_usd": 1536.98,
+      "max_drawdown": -2.868711344916619e-06,
+      "moves": 243,
+      "orders": 486,
+      "total_return": 0.14016458366512996
+     }
+    },
+    "10,000 USD": {
+     "hold_aave_v3_usdc": {
+      "annual_turnover": 0.4282682731807511,
+      "cagr": 0.042970516975685324,
+      "final_usd": 11031.93,
+      "gas_paid_usd": 3.16,
+      "max_drawdown": 0.0,
+      "moves": 0,
+      "orders": 1,
+      "total_return": 0.10319282276514197
+     },
+     "rotate_1pp": {
+      "annual_turnover": 76.66143923390261,
+      "cagr": 0.03231723484155724,
+      "final_usd": 10770.69,
+      "gas_paid_usd": 572.41,
+      "max_drawdown": -0.003030859852302892,
+      "moves": 89,
+      "orders": 181,
+      "total_return": 0.07706859657441356
+     },
+     "rotate_daily": {
+      "annual_turnover": 208.56731336705792,
+      "cagr": -0.010070000224672415,
+      "final_usd": 9766.52,
+      "gas_paid_usd": 1546.46,
+      "max_drawdown": -0.0502062549214054,
+      "moves": 243,
+      "orders": 489,
+      "total_return": -0.023348130219993157
+     },
+     "rotate_daily_frictionless": {
+      "annual_turnover": 208.6327660816773,
+      "cagr": 0.05752886858214601,
+      "final_usd": 11394.73,
+      "gas_paid_usd": 0.0,
+      "max_drawdown": 0.0,
+      "moves": 243,
+      "orders": 489,
+      "total_return": 0.13947305133485988
+     },
+     "rotate_daily_immediate_move": {
+      "annual_turnover": 207.71040732149825,
+      "cagr": -0.008579723204073408,
+      "final_usd": 9800.87,
+      "gas_paid_usd": 1533.81,
+      "max_drawdown": -0.04754093504643864,
+      "moves": 241,
+      "orders": 485,
+      "total_return": -0.019912668951654333
+     }
+    }
+   },
+   "cost_model_notes": "Each deposit and each withdrawal is one transaction costing 3.1625 USD of gas [250,000 gas x 4.6 gwei x 2,750 USD]; moving between two pools is two. No protocol deposit or trading fee (published). Gas units are measured medians from mainnet receipts; the gas and native-token prices are stated constants (long-run means, see _GAS_CHAIN), not a per-block series. Reward-token APY is haircut by 100% (excluded) by default in net_rate/deposit_index: an assumption. Not modelled: the effect of a large deposit on the pool's rate, withdrawal queues, bridging between chains.",
+   "costs": {
+    "borrow": 0.0,
+    "fees": 1546.4625000000067,
+    "financing": 0.0,
+    "funding": 0.0,
+    "spread_slippage_impact": 0.0
+   },
+   "data": [
+    {
+     "fetched_at": "2026-11-21T06:08:48Z",
+     "first_ts": "2024-07-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 853,
+     "sha256": "596ad71574e49895d4c78a2601dc604c724f1fcfb73bf9da60407d8cb609e9b7",
+     "symbol": "aa70268e-4b52-42bf-a116-608b370f9501"
+    },
+    {
+     "fetched_at": "2026-11-21T06:08:49Z",
+     "first_ts": "2024-07-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 851,
+     "sha256": "b6444334be4814be48ca5e7c92fc45c7ddcc7ee73d65e210f69b64b9774ffc44",
+     "symbol": "7da72d09-56ca-4ec5-a45f-59114353e487"
+    },
+    {
+     "fetched_at": "2026-11-21T06:08:50Z",
+     "first_ts": "2024-07-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 853,
+     "sha256": "f242b98fdc20cdb59ffaf14b896bf0bf59e88259f4cde09764f13a27620f63a2",
+     "symbol": "4438dabc-7f0c-430b-8136-2722711ae663"
+    },
+    {
+     "fetched_at": "2026-11-21T06:08:51Z",
+     "first_ts": "2025-12-04T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 332,
+     "sha256": "84fa10a5c8fea3a4400b68d9641ae6b03b450e9726529b59e179ff1434e9191c",
+     "symbol": "931ea9be-5f4d-428e-beaf-205fc5b4e2b5"
+    },
+    {
+     "fetched_at": "2026-11-21T06:08:53Z",
+     "first_ts": "2025-12-22T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 302,
+     "sha256": "98ddac15e8ced73911c72dcc0d25dbafb09c15932eed155ba5d059995c55861c",
+     "symbol": "c5c74dd1-995c-4445-9d84-3e710bad7d52"
+    }
+   ],
+   "engines": [
+    "vector"
+   ],
+   "fidelity": "bars",
+   "gas_per_transaction_usd": {
+    "aave_v3_usdc": 3.1625,
+    "compound_v3_usdc": 3.1625,
+    "fluid_usdc": 3.1625,
+    "morpho_steakhouse_usdc": 3.1625,
+    "spark_savings_usdc": 3.1625
+   },
+   "headline": "rotate_daily at 1,000,000 USD",
+   "instruments": {
+    "aave_v3_usdc": "defillama:aa70268e-4b52-42bf-a116-608b370f9501",
+    "compound_v3_usdc": "defillama:7da72d09-56ca-4ec5-a45f-59114353e487",
+    "fluid_usdc": "defillama:4438dabc-7f0c-430b-8136-2722711ae663",
+    "morpho_steakhouse_usdc": "defillama:931ea9be-5f4d-428e-beaf-205fc5b4e2b5",
+    "spark_savings_usdc": "defillama:c5c74dd1-995c-4445-9d84-3e710bad7d52"
+   },
+   "market": "lending_rate",
+   "mean_base_apy_pct": {
+    "aave_v3_usdc": 4.352,
+    "compound_v3_usdc": 4.534,
+    "fluid_usdc": 5.454,
+    "morpho_steakhouse_usdc": 3.748,
+    "spark_savings_usdc": 3.729
+   },
+   "metrics": {
+    "annual_turnover": 208.63215598183422,
+    "avg_gross_exposure": 1.0058609902896474,
+    "cagr": 0.05688123434548409,
+    "calmar": 19327.595174626364,
+    "hit_rate": 0.9964747356051704,
+    "kurtosis": 19.503850141313237,
+    "max_drawdown": -2.9430062991053774e-06,
+    "n_periods": 852,
+    "psr_vs_zero": 1.0,
+    "sharpe": 35.60323995057847,
+    "sharpe_per_period": 1.8635587511852392,
+    "skew": 2.903589619401873,
+    "sortino": 19122.6716963575,
+    "total_cost_frac_of_capital": 0.0015464625000000066,
+    "total_return": 0.13784483951933146,
+    "unfilled_turnover": 0.0,
+    "volatility": 0.0015540085122019481,
+    "years": 2.334
+   },
+   "metrics_caveat": "Sharpe, volatility and drawdown are near-meaningless here: a compounded rate index barely moves, which is exactly the risk a rate series hides (see risks_a_rate_series_hides). Read the returns and the gas, not the Sharpe.",
+   "n_trades": 489,
+   "risks_a_rate_series_hides": [
+    "smart-contract and governance risk: a bug, exploit or bad parameter change can lose the whole deposit; a rate series never shows it",
+    "depeg risk: the deposited stablecoin or staking token can trade below par (see the stable:<SYMBOL> series)",
+    "withdrawal limits: at high utilisation a lending pool has no cash to withdraw; staking exits queue; vaults can pause",
+    "rate impact: a large deposit lowers the pool's own supply rate; published rates are for the marginal small depositor",
+    "bad debt can be socialised to suppliers (Morpho markets, Fluid) and incentives can stop without notice"
+   ],
+   "rows": 852,
+   "share_of_days_in_each_pool": {
+    "aave_v3_usdc": 0.124,
+    "compound_v3_usdc": 0.272,
+    "fluid_usdc": 0.45,
+    "morpho_steakhouse_usdc": 0.058,
+    "spark_savings_usdc": 0.096
+   },
+   "timing": "weights for day t use rates published by the end of day t; the engine trades one bar later (lag=1) and the deposit then earns the following days' published rates; immediate_move uses lag=0 (deposit at the snapshot)",
+   "window": {
+    "end": "2026-11-01",
+    "interval": "1d",
+    "start": "2024-07-01"
+   }
+  }
+ }
+}

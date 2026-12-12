@@ -1,0 +1,150 @@
+# Markets with NO working adapter, and exactly why. Only "blocked" and "unsupported" may be declared by hand;
+# "operational" and "partial" are derived from real verification records (see src/mqlab/registry.py).
+# Reasons come from real requests made from this machine on 2026-11-20 (research/*.json) unless marked otherwise.
+
+- id: declared/us_equity_options_full_history
+  market_type: option
+  name: US equity and ETF option chains, full history
+  status: blocked
+  access: paid
+  reason: >-
+    Full historical chains (all underlyings, strikes and expiries) are not free anywhere that was tested. Free
+    fragments only: DoltHub (2019 onward, about 1,500 names, 3-4 expiries, no volume or open interest) and Kaggle
+    dumps of a few tickers.
+  unblock: Databento OPRA ($125 trial credit, payment card required), a Polygon/Massive options plan, or Alpha Vantage premium.
+  requires_env: [DATABENTO_API_KEY]
+
+- id: declared/index_options_history
+  market_type: option
+  name: Index option chains (SPX, VIX, NDX), history
+  status: blocked
+  access: paid
+  reason: No free source of historical index option chains was verified; the public mirrors hold ETF and single-stock options only.
+  unblock: Cboe DataShop, Databento OPRA, or an OptionsDX account (free tier unverified).
+
+- id: declared/expired_futures_contracts
+  market_type: future
+  name: Individual expired futures contracts (CME, ICE, Eurex)
+  status: blocked
+  access: paid
+  reason: >-
+    Yahoo deletes a contract when it expires (ESZ25.CME returned 404), Stooq sits behind a JavaScript proof-of-work
+    wall, and the CME site blocks automated requests. Only continuous front-month series (Yahoo) and Cboe VX
+    contracts are free.
+  unblock: Databento ($125 trial credit, payment card required).
+  requires_env: [DATABENTO_API_KEY]
+
+- id: declared/corporate_bonds
+  market_type: bond
+  name: Corporate bond trades and quotes (TRACE)
+  status: blocked
+  access: paid
+  reason: Trade-level TRACE history is licensed; FINRA's public pages give aggregates only. Bond ETFs (via the yahoo adapter) are the free proxy.
+  unblock: A FINRA TRACE data licence or a vendor feed.
+
+- id: declared/us_equities_tick_history
+  market_type: equity
+  name: US equities tick-level trades and quotes (2016 onward)
+  status: blocked
+  access: free_key
+  reason: Intraday BARS since 2016 are served by the alpaca adapter. Tick-level trades and quotes are available from the same key but no adapter serves them and no fill model here uses them, so nothing at tick fidelity has been run or verified.
+  unblock: Add the trades and quotes kinds to the alpaca adapter and a quote-level fill model.
+  requires_env: [ALPACA_API_KEY, ALPACA_API_SECRET]
+
+- id: declared/betfair_exchange_order_book
+  market_type: betting_exchange
+  name: Betfair Exchange historical order-book stream (pre-off and in-play)
+  status: blocked
+  access: account
+  reason: >-
+    Betfair's historical data service, API, developer documentation and promo price files all return HTTP 403
+    "Betfair Restricted ... Region: US" from this machine, and a Betfair.com account is not available to US residents.
+  unblock: Not available from the United States. Public stream-file fixtures and starting-price files are the only reachable Betfair data.
+
+- id: declared/us_sportsbook_odds_history
+  market_type: sportsbook_odds
+  name: Timestamped multi-book US sportsbook odds history
+  status: blocked
+  access: paid
+  reason: The Odds API returns 401 without a key and its historical odds are on paid plans; Pinnacle's official API returns 451; odds-archive sites forbid scraping.
+  unblock: A paid plan at The Odds API (the free key covers live odds only).
+  requires_env: [THE_ODDS_API_KEY]
+
+- id: declared/uniswap_subgraph_history
+  market_type: dex_spot
+  name: Uniswap and other AMM subgraphs (per-swap and tick-level history)
+  status: blocked
+  access: free_key
+  reason: No Uniswap subgraph is queryable without a key, and The Graph's Studio login appears to need a wallet signature, which this project does not do. Official Uniswap data APIs and Goldsky public endpoints were not reachable keyless.
+  unblock: A human creates a Graph Studio API key (may require connecting a wallet) and sets THEGRAPH_API_KEY. Raw logs through Alchemy were tested on 2026-12-03 with a free key (sent as a Bearer header) - the key works and archive blocks are readable, but the free tier limits eth_getLogs to a 10-block range (about 720 requests per day of history), so a swap-level backfill needs Alchemy's pay-as-you-go tier. Archive eth_call (one pool-price read per bar) is within the free tier and is the practical route to long DEX price history; no adapter does that yet.
+  requires_env: [THEGRAPH_API_KEY]
+
+- id: declared/lending_borrow_rate_history
+  market_type: lending_rate
+  name: Historical borrow APY and utilisation across lending protocols
+  status: blocked
+  access: paid
+  reason: DefiLlama moved historical borrow rates behind its Pro tier (HTTP 402). Free substitutes are narrower (Aave's API covers one year; Morpho's is complete).
+  unblock: DefiLlama Pro, or reconstruct rates from on-chain indices through an archive RPC.
+
+- id: declared/pjm_power
+  market_type: power
+  name: PJM day-ahead and real-time prices
+  status: blocked
+  access: free_key
+  reason: PJM's Data Miner API returns 401 without a subscription key (the only keyless calls that worked used the anonymous key embedded in PJM's own website, which is not a supported way to use it).
+  unblock: Register for a free PJM API key and set PJM_API_KEY.
+  requires_env: [PJM_API_KEY]
+
+- id: declared/entsoe_power
+  market_type: power
+  name: ENTSO-E transparency platform (all European bidding zones, flows, intraday)
+  status: blocked
+  access: free_key
+  reason: The ENTSO-E API needs a security token issued to a registered account. Energy-Charts covers day-ahead prices for some zones without one.
+  unblock: Register at the ENTSO-E transparency platform, request API access and set ENTSOE_API_TOKEN.
+  requires_env: [ENTSOE_API_TOKEN]
+
+- id: declared/nordpool_spp_power
+  market_type: power
+  name: Nord Pool history and SPP prices
+  status: blocked
+  access: account
+  reason: Nord Pool's history endpoints return 401 (only recent days are public) and SPP's file API now needs a token obtained through its web UI (404 without it).
+  unblock: A Nord Pool data subscription; an SPP portal session token.
+
+- id: declared/eu_carbon_secondary_market
+  market_type: emissions
+  name: EU carbon allowances (EUA) secondary-market futures
+  status: blocked
+  access: paid
+  reason: ICE Endex EUA futures history is licensed. Only EEX primary-auction results are free (near-daily clearing prices).
+  unblock: An ICE or vendor data subscription.
+
+- id: declared/steam_market_items
+  market_type: collectible
+  name: Steam Community Market item price history (CS2 skins and similar)
+  status: blocked
+  access: account
+  reason: Steam's price-history endpoint requires a logged-in session; third-party aggregates (Skinport) return current aggregates only, not history.
+  unblock: A logged-in Steam session cookie (personal account) - not automated here.
+
+- id: declared/sneakers_watches_wine_art
+  market_type: collectible
+  name: Sneakers, watches, wine and art price series (StockX, WatchCharts, Liv-ex, art indices)
+  status: unsupported
+  access: paid
+  reason: No public machine-readable transaction history; the sites forbid scraping and their APIs are commercial.
+  unblock: A commercial data agreement with each marketplace.
+
+- id: declared/lean_engine
+  market_type: other
+  name: QuantConnect LEAN engine (local backtests through Docker)
+  status: blocked
+  access: keyless
+  reason: >-
+    The quantconnect/lean image is 13-14 GB compressed and roughly 30 GB unpacked, and Docker keeps both forms;
+    the C: drive had 32 GB free, so it was not pulled. `lean init` also requires a QuantConnect login; the
+    no-account route (running the image directly against its bundled sample data) is documented in
+    research/engines.json but untested.
+  unblock: Free about 60 GB on C:, then pull the image; a QuantConnect account (email) enables the lean CLI.

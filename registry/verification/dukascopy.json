@@ -1,0 +1,592 @@
+{
+ "data": {
+  "adapter": "dukascopy",
+  "checked_at": "2026-11-21T07:20:43Z",
+  "checks": [
+   {
+    "end": "2024-06-12T15:00",
+    "first_ts": "2024-06-12T14:00:00.420000+00:00",
+    "interval": "native",
+    "kind": "quotes",
+    "last_ts": "2024-06-12T14:59:59.668000+00:00",
+    "ok": true,
+    "rows": 7128,
+    "sha256": "60b2b35fce1b251353599e048bd54c9d4f97316ec4473ffb02e47fc1a39a6820",
+    "start": "2024-06-12T14:00",
+    "symbol": "EURUSD"
+   },
+   {
+    "end": "2024-06-12T15:00",
+    "first_ts": "2024-06-12T12:00:00+00:00",
+    "interval": "5m",
+    "kind": "bars",
+    "last_ts": "2024-06-12T14:55:00+00:00",
+    "ok": true,
+    "rows": 36,
+    "sha256": "94383131b4c0f6a869ee9d95c3ad4750074f195036302cd71a85e4d53c7cd165",
+    "start": "2024-06-12T12:00",
+    "symbol": "EURUSD"
+   },
+   {
+    "end": "2020-03-16T15:00",
+    "first_ts": "2020-03-16T13:00:00+00:00",
+    "interval": "1h",
+    "kind": "bars",
+    "last_ts": "2020-03-16T14:00:00+00:00",
+    "ok": true,
+    "rows": 2,
+    "sha256": "6a1dc4c1ba2c468e5d197c630051d695041c6ed6789f727e137f55941c242145",
+    "start": "2020-03-16T13:00",
+    "symbol": "XAUUSD"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "vector"
+  ],
+  "n_periods": 1439,
+  "n_trades": 3640,
+  "ok": true,
+  "ran_at": "2026-11-21T07:26:20Z",
+  "seconds": 1.2,
+  "summary": {
+   "commission_bps_per_side": {
+    "dukascopy:EURUSD": 0.35,
+    "dukascopy:USDJPY": 0.35,
+    "dukascopy:XAUUSD": 0.525
+   },
+   "comparison": {
+    "assumed_half_spread_0.5bp": {
+     "annual_turnover": 17658.64148908104,
+     "fees": 13535.171955028849,
+     "max_drawdown": -0.03602944982950296,
+     "n_trades": 3640,
+     "sharpe": -33.021639556600945,
+     "spread": 16697.003953951167,
+     "total_return": -0.03550417880272394
+    },
+    "frictionless": {
+     "annual_turnover": 17658.819085605577,
+     "fees": 0.0,
+     "max_drawdown": -0.011967741543594812,
+     "n_trades": 3637,
+     "sharpe": -4.936203752228977,
+     "spread": 0.0,
+     "total_return": -0.005412227100406897
+    },
+    "measured_spread": {
+     "annual_turnover": 17658.66569835754,
+     "fees": 13556.423864795543,
+     "max_drawdown": -0.0330700404783425,
+     "n_trades": 3640,
+     "sharpe": -30.147572304183484,
+     "spread": 13624.985029175043,
+     "total_return": -0.0324668239276078
+    }
+   },
+   "costs": {
+    "borrow": 0.0,
+    "fees": 13556.423864795543,
+    "financing": 0.0,
+    "funding": 0.0,
+    "spread_slippage_impact": 13624.985029175043
+   },
+   "data": [
+    {
+     "fetched_at": "2026-11-21T06:29:36Z",
+     "first_ts": "2024-06-09T21:00:00+00:00",
+     "last_ts": "2024-06-14T20:55:00+00:00",
+     "rows": 1440,
+     "sha256": "8d21228feb5dcf2decd7024ccd248196fbec48a82e7562535163e54a026b42fe",
+     "symbol": "EURUSD"
+    },
+    {
+     "fetched_at": "2026-11-21T07:04:00Z",
+     "first_ts": "2024-06-09T21:00:00+00:00",
+     "last_ts": "2024-06-14T20:55:00+00:00",
+     "rows": 1440,
+     "sha256": "fea54b41dba47c682a488b84ba7bb9dced60c5e7680dd95a67829dd4e88e7aa9",
+     "symbol": "USDJPY"
+    },
+    {
+     "fetched_at": "2026-11-21T07:04:01Z",
+     "first_ts": "2024-06-09T22:00:00+00:00",
+     "last_ts": "2024-06-14T20:55:00+00:00",
+     "rows": 1380,
+     "sha256": "9abc80f1a2fcf2c429daaf6ba8e8b25c0d9e0e0057a27f7dfb27594668de317b",
+     "symbol": "XAUUSD"
+    }
+   ],
+   "engines": [
+    "vector"
+   ],
+   "fidelity": "bars built from bid/ask ticks; spread measured, not assumed",
+   "half_spread_bps_by_session": {
+    "EURUSD": {
+     "all_hours": 0.1397,
+     "asia_00_06_utc": 0.1092,
+     "london_ny_overlap_12_16_utc": 0.0982,
+     "post_roll_21_22_utc": 0.5104,
+     "pre_roll_20_utc": 0.1785
+    },
+    "USDJPY": {
+     "all_hours": 0.2547,
+     "asia_00_06_utc": 0.1719,
+     "london_ny_overlap_12_16_utc": 0.1722,
+     "post_roll_21_22_utc": 1.0549,
+     "pre_roll_20_utc": 0.4435
+    },
+    "XAUUSD": {
+     "all_hours": 0.8539,
+     "asia_00_06_utc": 0.8697,
+     "london_ny_overlap_12_16_utc": 0.8614,
+     "post_roll_21_22_utc": 0.9759,
+     "pre_roll_20_utc": 0.7955
+    }
+   },
+   "half_spread_bps_charged": {
+    "dukascopy:EURUSD": 0.1397,
+    "dukascopy:USDJPY": 0.2547,
+    "dukascopy:XAUUSD": 0.8539
+   },
+   "instruments": [
+    "dukascopy:EURUSD",
+    "dukascopy:USDJPY",
+    "dukascopy:XAUUSD"
+   ],
+   "market": "fx",
+   "measured_spread": {
+    "EURUSD": {
+     "bars": 1440.0,
+     "half_spread_bps_close": 0.13966073505346552,
+     "half_spread_bps_tick_avg": 0.11495068203150154,
+     "spread_pips_close_max": 5.899999999998684,
+     "spread_pips_close_mean": 0.30055555555556623,
+     "spread_pips_close_median": 0.20000000000131024,
+     "ticks": 379542.0
+    },
+    "USDJPY": {
+     "bars": 1440.0,
+     "half_spread_bps_close": 0.25472395116982227,
+     "half_spread_bps_tick_avg": 0.20266884635301996,
+     "spread_pips_close_max": 13.49999999999909,
+     "spread_pips_close_mean": 0.7999305555555105,
+     "spread_pips_close_median": 0.49999999999954525,
+     "ticks": 643441.0
+    },
+    "XAUUSD": {
+     "bars": 1380.0,
+     "half_spread_bps_close": 0.8538551885191377,
+     "half_spread_bps_tick_avg": 0.8572295563613407,
+     "spread_pips_close_max": 151.69999999998254,
+     "spread_pips_close_mean": 39.48355072463811,
+     "spread_pips_close_median": 38.99999999998727,
+     "ticks": 1178596.0
+    }
+   },
+   "metrics": {
+    "annual_turnover": 17658.66569835754,
+    "avg_gross_exposure": 0.6302551241354758,
+    "cagr": -0.8204824010840296,
+    "calmar": -24.81044441482803,
+    "hit_rate": 0.40211267605633805,
+    "kurtosis": 114.98104507786485,
+    "max_drawdown": -0.0330700404783425,
+    "n_periods": 1439,
+    "psr_vs_zero": 4.170591965668713e-07,
+    "sharpe": -30.147572304183484,
+    "sharpe_per_period": -0.11017154188342757,
+    "skew": -5.6855438313159885,
+    "sortino": -31.32762388631839,
+    "total_cost_frac_of_capital": 0.027181408893970582,
+    "total_return": -0.0324668239276078,
+    "unfilled_turnover": 0.0,
+    "volatility": 0.05691478179778262,
+    "years": 0.019
+   },
+   "n_trades": 3640,
+   "not_charged": "overnight rollover (swap) at 17:00 New York; single-broker feed, not a consolidated tape",
+   "params": {
+    "entry_z": 1.5,
+    "lookback": 20
+   },
+   "rows": 1439,
+   "spread_by_hour_utc": {
+    "EURUSD": {
+     "0": {
+      "bars": 60,
+      "half_spread_bps": 0.1099,
+      "spread_pips": 0.237
+     },
+     "1": {
+      "bars": 60,
+      "half_spread_bps": 0.1076,
+      "spread_pips": 0.232
+     },
+     "10": {
+      "bars": 60,
+      "half_spread_bps": 0.0931,
+      "spread_pips": 0.2
+     },
+     "11": {
+      "bars": 60,
+      "half_spread_bps": 0.0899,
+      "spread_pips": 0.193
+     },
+     "12": {
+      "bars": 60,
+      "half_spread_bps": 0.1162,
+      "spread_pips": 0.25
+     },
+     "13": {
+      "bars": 60,
+      "half_spread_bps": 0.0868,
+      "spread_pips": 0.187
+     },
+     "14": {
+      "bars": 60,
+      "half_spread_bps": 0.0961,
+      "spread_pips": 0.207
+     },
+     "15": {
+      "bars": 60,
+      "half_spread_bps": 0.0938,
+      "spread_pips": 0.202
+     },
+     "16": {
+      "bars": 60,
+      "half_spread_bps": 0.0929,
+      "spread_pips": 0.2
+     },
+     "17": {
+      "bars": 60,
+      "half_spread_bps": 0.1145,
+      "spread_pips": 0.247
+     },
+     "18": {
+      "bars": 60,
+      "half_spread_bps": 0.1038,
+      "spread_pips": 0.223
+     },
+     "19": {
+      "bars": 60,
+      "half_spread_bps": 0.1015,
+      "spread_pips": 0.218
+     },
+     "2": {
+      "bars": 60,
+      "half_spread_bps": 0.1091,
+      "spread_pips": 0.235
+     },
+     "20": {
+      "bars": 60,
+      "half_spread_bps": 0.1785,
+      "spread_pips": 0.383
+     },
+     "21": {
+      "bars": 60,
+      "half_spread_bps": 0.8799,
+      "spread_pips": 1.895
+     },
+     "22": {
+      "bars": 60,
+      "half_spread_bps": 0.1409,
+      "spread_pips": 0.303
+     },
+     "23": {
+      "bars": 60,
+      "half_spread_bps": 0.1184,
+      "spread_pips": 0.255
+     },
+     "3": {
+      "bars": 60,
+      "half_spread_bps": 0.1107,
+      "spread_pips": 0.238
+     },
+     "4": {
+      "bars": 60,
+      "half_spread_bps": 0.1077,
+      "spread_pips": 0.232
+     },
+     "5": {
+      "bars": 60,
+      "half_spread_bps": 0.11,
+      "spread_pips": 0.237
+     },
+     "6": {
+      "bars": 60,
+      "half_spread_bps": 0.1022,
+      "spread_pips": 0.22
+     },
+     "7": {
+      "bars": 60,
+      "half_spread_bps": 0.103,
+      "spread_pips": 0.222
+     },
+     "8": {
+      "bars": 60,
+      "half_spread_bps": 0.0914,
+      "spread_pips": 0.197
+     },
+     "9": {
+      "bars": 60,
+      "half_spread_bps": 0.0938,
+      "spread_pips": 0.202
+     }
+    },
+    "USDJPY": {
+     "0": {
+      "bars": 60,
+      "half_spread_bps": 0.1847,
+      "spread_pips": 0.58
+     },
+     "1": {
+      "bars": 60,
+      "half_spread_bps": 0.1719,
+      "spread_pips": 0.54
+     },
+     "10": {
+      "bars": 60,
+      "half_spread_bps": 0.1698,
+      "spread_pips": 0.533
+     },
+     "11": {
+      "bars": 60,
+      "half_spread_bps": 0.1697,
+      "spread_pips": 0.533
+     },
+     "12": {
+      "bars": 60,
+      "half_spread_bps": 0.1985,
+      "spread_pips": 0.623
+     },
+     "13": {
+      "bars": 60,
+      "half_spread_bps": 0.1769,
+      "spread_pips": 0.555
+     },
+     "14": {
+      "bars": 60,
+      "half_spread_bps": 0.1668,
+      "spread_pips": 0.523
+     },
+     "15": {
+      "bars": 60,
+      "half_spread_bps": 0.1467,
+      "spread_pips": 0.46
+     },
+     "16": {
+      "bars": 60,
+      "half_spread_bps": 0.1477,
+      "spread_pips": 0.463
+     },
+     "17": {
+      "bars": 60,
+      "half_spread_bps": 0.1733,
+      "spread_pips": 0.543
+     },
+     "18": {
+      "bars": 60,
+      "half_spread_bps": 0.1641,
+      "spread_pips": 0.515
+     },
+     "19": {
+      "bars": 60,
+      "half_spread_bps": 0.1656,
+      "spread_pips": 0.52
+     },
+     "2": {
+      "bars": 60,
+      "half_spread_bps": 0.1708,
+      "spread_pips": 0.537
+     },
+     "20": {
+      "bars": 60,
+      "half_spread_bps": 0.4435,
+      "spread_pips": 1.393
+     },
+     "21": {
+      "bars": 60,
+      "half_spread_bps": 1.8203,
+      "spread_pips": 5.712
+     },
+     "22": {
+      "bars": 60,
+      "half_spread_bps": 0.2894,
+      "spread_pips": 0.908
+     },
+     "23": {
+      "bars": 60,
+      "half_spread_bps": 0.2219,
+      "spread_pips": 0.697
+     },
+     "3": {
+      "bars": 60,
+      "half_spread_bps": 0.1966,
+      "spread_pips": 0.618
+     },
+     "4": {
+      "bars": 60,
+      "half_spread_bps": 0.1589,
+      "spread_pips": 0.5
+     },
+     "5": {
+      "bars": 60,
+      "half_spread_bps": 0.1488,
+      "spread_pips": 0.468
+     },
+     "6": {
+      "bars": 60,
+      "half_spread_bps": 0.171,
+      "spread_pips": 0.538
+     },
+     "7": {
+      "bars": 60,
+      "half_spread_bps": 0.153,
+      "spread_pips": 0.482
+     },
+     "8": {
+      "bars": 60,
+      "half_spread_bps": 0.1537,
+      "spread_pips": 0.483
+     },
+     "9": {
+      "bars": 60,
+      "half_spread_bps": 0.15,
+      "spread_pips": 0.472
+     }
+    },
+    "XAUUSD": {
+     "0": {
+      "bars": 60,
+      "half_spread_bps": 0.8613,
+      "spread_pips": 39.778
+     },
+     "1": {
+      "bars": 60,
+      "half_spread_bps": 0.8734,
+      "spread_pips": 40.297
+     },
+     "10": {
+      "bars": 60,
+      "half_spread_bps": 0.836,
+      "spread_pips": 38.665
+     },
+     "11": {
+      "bars": 60,
+      "half_spread_bps": 0.8243,
+      "spread_pips": 38.12
+     },
+     "12": {
+      "bars": 60,
+      "half_spread_bps": 0.8797,
+      "spread_pips": 40.778
+     },
+     "13": {
+      "bars": 60,
+      "half_spread_bps": 0.8655,
+      "spread_pips": 40.163
+     },
+     "14": {
+      "bars": 60,
+      "half_spread_bps": 0.8577,
+      "spread_pips": 39.752
+     },
+     "15": {
+      "bars": 60,
+      "half_spread_bps": 0.8428,
+      "spread_pips": 39.055
+     },
+     "16": {
+      "bars": 60,
+      "half_spread_bps": 0.8423,
+      "spread_pips": 39.025
+     },
+     "17": {
+      "bars": 60,
+      "half_spread_bps": 0.8714,
+      "spread_pips": 40.422
+     },
+     "18": {
+      "bars": 60,
+      "half_spread_bps": 0.8251,
+      "spread_pips": 38.243
+     },
+     "19": {
+      "bars": 60,
+      "half_spread_bps": 0.774,
+      "spread_pips": 35.862
+     },
+     "2": {
+      "bars": 60,
+      "half_spread_bps": 0.8776,
+      "spread_pips": 40.488
+     },
+     "20": {
+      "bars": 60,
+      "half_spread_bps": 0.7955,
+      "spread_pips": 36.87
+     },
+     "22": {
+      "bars": 60,
+      "half_spread_bps": 0.9759,
+      "spread_pips": 45.075
+     },
+     "23": {
+      "bars": 60,
+      "half_spread_bps": 0.9288,
+      "spread_pips": 42.898
+     },
+     "3": {
+      "bars": 60,
+      "half_spread_bps": 0.8703,
+      "spread_pips": 40.155
+     },
+     "4": {
+      "bars": 60,
+      "half_spread_bps": 0.8721,
+      "spread_pips": 40.215
+     },
+     "5": {
+      "bars": 60,
+      "half_spread_bps": 0.8636,
+      "spread_pips": 39.828
+     },
+     "6": {
+      "bars": 60,
+      "half_spread_bps": 0.8255,
+      "spread_pips": 38.09
+     },
+     "7": {
+      "bars": 60,
+      "half_spread_bps": 0.8196,
+      "spread_pips": 37.833
+     },
+     "8": {
+      "bars": 60,
+      "half_spread_bps": 0.8373,
+      "spread_pips": 38.682
+     },
+     "9": {
+      "bars": 60,
+      "half_spread_bps": 0.8189,
+      "spread_pips": 37.827
+     }
+    }
+   },
+   "spread_cost_check": {
+    "bar_by_bar_closing_spread": 13201.716443918722,
+    "engine_window_average": 13624.985029175043
+   },
+   "strategy": "mean_reversion",
+   "window": {
+    "end": "2024-06-14T21:00",
+    "interval": "5m",
+    "start": "2024-06-09T21:00"
+   }
+  }
+ }
+}

@@ -1,0 +1,198 @@
+{
+ "data": {
+  "adapter": "dolthub_options",
+  "checked_at": "2026-11-21T06:40:06Z",
+  "checks": [
+   {
+    "end": "2021-06-19",
+    "first_ts": "2021-06-15T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "chain",
+    "last_ts": "2021-06-18T00:00:00+00:00",
+    "ok": true,
+    "rows": 454,
+    "sha256": "2572420ae3a4a1b38e243fcf362459b0878ac4b7969833feb68f54228956ff69",
+    "start": "2021-06-14",
+    "symbol": "SPY"
+   },
+   {
+    "end": "2021-08-21",
+    "first_ts": "2021-06-15T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "quotes",
+    "last_ts": "2021-06-18T00:00:00+00:00",
+    "ok": true,
+    "rows": 2,
+    "sha256": "5a51535670871a07530f74ea3c0ac581e43896c22a296bbec0f291b35f77fc01",
+    "start": "2021-06-01",
+    "symbol": "SPY 2021-08-20 C 382"
+   },
+   {
+    "end": "2021-08-21",
+    "first_ts": "2021-06-15T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2021-08-20T00:00:00+00:00",
+    "ok": true,
+    "rows": 3,
+    "sha256": "00d85f1a4587e5ea8799aaabce0d40734b40522bf715ee2a3f11bbf4ac53cdc4",
+    "start": "2021-06-01",
+    "symbol": "SPY 2021-08-20 P 382"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "vector"
+  ],
+  "n_periods": 1493,
+  "n_trades": 154,
+  "ok": true,
+  "ran_at": "2026-11-21T06:41:29Z",
+  "seconds": 4.2,
+  "summary": {
+   "calls_sold": 77,
+   "caveats": [
+    "the call is carried at its entry mid until expiry (the source never quotes it again): no intra-cycle option marks",
+    "early exercise, assignment mechanics (stock commissions) and margin are not modelled",
+    "no volume or open interest in the data: fills at the quoted bid are assumed available for the size traded",
+    "snapshots are Monday/Wednesday/Friday until August 2024, so a roll can wait up to three sessions after an expiry"
+   ],
+   "comparison": {
+    "covered_call_at_mid_no_costs": {
+     "cagr": 0.14440764813545215,
+     "max_drawdown": -0.33284085148149556,
+     "sharpe": 0.7416522118038813,
+     "total_return": 1.2236565323283117,
+     "volatility": 0.2123890556258892
+    },
+    "covered_call_net": {
+     "cagr": 0.14312344911936492,
+     "max_drawdown": -0.3330182093412354,
+     "sharpe": 0.7364035403489969,
+     "total_return": 1.2089137765818525,
+     "volatility": 0.21237340860175155
+    },
+    "spy_buy_and_hold_net": {
+     "cagr": 0.15023037937121364,
+     "max_drawdown": -0.3371726226706917,
+     "sharpe": 0.7766279751682129,
+     "total_return": 1.2915324908144443,
+     "volatility": 0.2082552372647756
+    }
+   },
+   "costs": {
+    "borrow": 0.0,
+    "fees": 1746.7694785877782,
+    "financing": 0.0,
+    "funding": 0.0,
+    "spread_slippage_impact": 7204.252529319716
+   },
+   "engines": [
+    "vector"
+   ],
+   "fidelity": "quotes at entry, computed settlement at expiry",
+   "first_trades": [
+    {
+     "ask": 0.98,
+     "bid": 0.96,
+     "close_at_expiry": 324.12,
+     "date": "2020-01-06",
+     "delta": 0.2201,
+     "dte": 28.0,
+     "expiry": "2020-02-03",
+     "settle_day": "2020-02-03",
+     "settlement_value": 0.0,
+     "spot": 323.6400146484375,
+     "strike": 330.0,
+     "symbol": "SPY 2020-02-03 C 330"
+    },
+    {
+     "ask": 2.05,
+     "bid": 1.99,
+     "close_at_expiry": 309.09,
+     "date": "2020-02-03",
+     "delta": 0.2897,
+     "dte": 28.0,
+     "expiry": "2020-03-02",
+     "settle_day": "2020-03-02",
+     "settlement_value": 0.0,
+     "spot": 324.1199951171875,
+     "strike": 331.0,
+     "symbol": "SPY 2020-03-02 C 331"
+    },
+    {
+     "ask": 4.55,
+     "bid": 4.4,
+     "close_at_expiry": 261.65,
+     "date": "2020-03-02",
+     "delta": 0.3364,
+     "dte": 28.0,
+     "expiry": "2020-03-30",
+     "settle_day": "2020-03-30",
+     "settlement_value": 0.0,
+     "spot": 309.0899963378906,
+     "strike": 315.0,
+     "symbol": "SPY 2020-03-30 C 315"
+    }
+   ],
+   "ledger_cross_check": {
+    "difference": -0.0013384730658829724,
+    "note": "the ledger has no stock trading costs; the engine pays them when premium is reinvested and losses are covered",
+    "total_return_direct_arithmetic": 1.2102522496477355,
+    "total_return_engine": 1.2089137765818525
+   },
+   "market": "option",
+   "metrics": {
+    "annual_turnover": 0.39898668500440904,
+    "avg_gross_exposure": 1.0080697768322848,
+    "cagr": 0.14312344911936492,
+    "calmar": 0.42977664615543565,
+    "hit_rate": 0.5516085790884718,
+    "kurtosis": 14.952034743715805,
+    "max_drawdown": -0.3330182093412354,
+    "n_periods": 1493,
+    "psr_vs_zero": 0.9621992548117018,
+    "sharpe": 0.7364035403489969,
+    "sharpe_per_period": 0.04638906267502297,
+    "skew": -0.20552752267206315,
+    "sortino": 0.9175356199966824,
+    "total_cost_frac_of_capital": 0.008951022007907494,
+    "total_return": 1.2089137765818547,
+    "unfilled_turnover": 0.0,
+    "volatility": 0.21237340860175155,
+    "years": 5.925
+   },
+   "n_trades": 154,
+   "outcomes": {
+    "assigned_in_the_money": 34,
+    "expired_worthless": 43,
+    "mean_days_to_expiry": 28.051948051948052,
+    "mean_delta_sold": 0.30049610389610387,
+    "mean_premium_pct_of_spot": 0.008068831450904309,
+    "mean_quoted_spread_usd": 0.05376623376623376,
+    "mean_spread_pct_of_bid": 0.015940934900423535,
+    "option_commissions_usd": 1654.7179812500221,
+    "paid_at_settlement_usd": 1010019.0433580122,
+    "premium_collected_usd": 891273.7847390478
+   },
+   "roll_dates_with_no_suitable_contract": 0,
+   "simulated": [
+    "2020-01-06",
+    "2025-12-12"
+   ],
+   "skipped": {
+    "snapshots_with_no_suitable_contract": 0,
+    "stale_snapshots_on_non_trading_days": 2,
+    "windows_with_no_snapshot": 0
+   },
+   "strategy": "SPY covered call: sell the call nearest 0.3 delta (within 0.1) in the first expiration at least 21 days out, at the quoted bid, hold to expiry, settle at intrinsic value, roll on the first snapshot on or after expiry",
+   "window": [
+    "2020-01-01",
+    "2026-01-01"
+   ]
+  }
+ }
+}

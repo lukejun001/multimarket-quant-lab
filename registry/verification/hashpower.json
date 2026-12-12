@@ -1,0 +1,206 @@
+{
+ "data": {
+  "adapter": "hashpower",
+  "checked_at": "2026-11-21T06:45:04Z",
+  "checks": [
+   {
+    "end": "2021-01-01",
+    "first_ts": "2020-01-01T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2020-12-31T00:00:00+00:00",
+    "ok": true,
+    "rows": 366,
+    "sha256": "5442c218fa2049b683699234f191df1ad312c896d41c4507b73d68e1fbf1bace",
+    "start": "2020-01-01",
+    "symbol": "NH_SHA256"
+   },
+   {
+    "end": "2024-07-01",
+    "first_ts": "2024-01-01T00:00:00+00:00",
+    "interval": "1d",
+    "kind": "bars",
+    "last_ts": "2024-06-30T00:00:00+00:00",
+    "ok": true,
+    "rows": 182,
+    "sha256": "3d2a82bf23c7f7152b7a29f37e503edbbddd2cd8ea0344199571643badf301d6",
+    "start": "2024-01-01",
+    "symbol": "HASHPRICE"
+   }
+  ],
+  "error": "",
+  "ok": true
+ },
+ "example": {
+  "engines": [
+   "spread"
+  ],
+  "n_periods": 2649,
+  "n_trades": 546,
+  "ok": true,
+  "ran_at": "2026-11-21T06:45:06Z",
+  "seconds": 4.9,
+  "summary": {
+   "comparison": {
+    "buy_every_day_net": {
+     "day_win_rate": 0.09640831758034027,
+     "fees_usd": 167214.92609038338,
+     "gross_pnl_usd": -191993.74161062227,
+     "n_book_days": 5290,
+     "ph_days_bought": 40394.85069816618,
+     "pnl_per_ph_day_usd": -9.565688890027474,
+     "slippage_usd": 27195.906836761125,
+     "total_pnl_usd": -386404.5745377679,
+     "worst_day_pnl_usd": -10220.499461238924,
+     "worst_day_utc": "2020-04-19T00:00:00+00:00"
+    },
+    "rule_frictionless_no_pool_fee": {
+     "day_win_rate": 0.8335991493886231,
+     "fees_usd": 0.0,
+     "gross_pnl_usd": 71997.07777340585,
+     "n_book_days": 2830,
+     "ph_days_bought": 23985.574578685493,
+     "pnl_per_ph_day_usd": 3.001682429462634,
+     "slippage_usd": 0.0,
+     "total_pnl_usd": 71997.0777734071,
+     "worst_day_pnl_usd": -9735.756590704157,
+     "worst_day_utc": "2020-04-19T00:00:00+00:00"
+    },
+    "rule_net": {
+     "day_win_rate": 0.36155606407322655,
+     "fees_usd": 14884.91472187459,
+     "gross_pnl_usd": 8724.594473088373,
+     "n_book_days": 546,
+     "ph_days_bought": 4098.784620060836,
+     "pnl_per_ph_day_usd": -2.091553249746115,
+     "slippage_usd": 2412.5060433114177,
+     "total_pnl_usd": -8572.826292097569,
+     "worst_day_pnl_usd": -598.8225432167194,
+     "worst_day_utc": "2021-04-27T00:00:00+00:00"
+    },
+    "rule_net_pool_fee_4pct": {
+     "day_win_rate": 0.31365313653136534,
+     "fees_usd": 8103.005129428555,
+     "gross_pnl_usd": 1187.113397060738,
+     "n_book_days": 337,
+     "ph_days_bought": 2406.823924693658,
+     "pnl_per_ph_day_usd": -3.417898073387896,
+     "slippage_usd": 1310.3871228265316,
+     "total_pnl_usd": -8226.278855194687,
+     "worst_day_pnl_usd": -703.6981936011607,
+     "worst_day_utc": "2021-04-27T00:00:00+00:00"
+    }
+   },
+   "cost_model": {
+    "fee_bps": 300.0,
+    "fee_per_unit": 0.1,
+    "max_participation": 0.05,
+    "notes": "PUBLISHED FACT (NiceHash's public fee endpoint, read 2026-11-21): buyers pay 3 % of the amount spent on an order (`buyingSpentFee` 0.03) plus a non-refundable 0.00001 BTC per new order (`buyingNonRefundableFee`); the minimum order is 0.001 BTC. ASSUMPTIONS: the per-order fee is converted to USD per PH/s-day as one new order per day for 10 PH/s at 100,000 USD per BTC; 0.5 % slippage because a new order must outbid the day's average paid price to attract hashrate; at most 5 % of the day's sold hashrate. NOT IN THIS MODEL: the mining pool's fee on the revenue leg (assumed 2.5%; the example deducts it from the settle price), block-finding luck, and BTC deposit/withdrawal network fees.",
+    "settlement": "prepaid in BTC; hashrate delivered continuously; revenue paid by the buyer's pool",
+    "slippage_bps": 50.0,
+    "sources": [
+     "https://api2.nicehash.com/main/api/v2/public/service/fee/info",
+     "https://api2.nicehash.com/main/api/v2/mining/algorithms"
+    ]
+   },
+   "costs": {
+    "fees": 14884.91472187459,
+    "spread_slippage_impact": 2412.5060433114177
+   },
+   "data": [
+    {
+     "fetched_at": "2026-11-21T05:51:33Z",
+     "first_ts": "2019-08-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 2646,
+     "sha256": "bb8cd2a713a11280e653b486b4625ebddded5ec45aa02b02f5f436b3adc2a492",
+     "symbol": "HASHPRICE"
+    },
+    {
+     "fetched_at": "2026-11-21T05:51:35Z",
+     "first_ts": "2019-08-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 2649,
+     "sha256": "99dc267ae4e4de7bb99d2fa967ccbb2e93ea085d3373f1dde27dbd3d04c7604d",
+     "symbol": "NH_SHA256"
+    },
+    {
+     "fetched_at": "2026-11-21T05:51:36Z",
+     "first_ts": "2019-08-01T00:00:00+00:00",
+     "last_ts": "2026-10-31T00:00:00+00:00",
+     "rows": 2649,
+     "sha256": "c4d78043215cd26885fedf2d63400bdf63596352e2060f71babbc18eb44ef844",
+     "symbol": "NH_SHA256ASICBOOST"
+    }
+   ],
+   "engines": [
+    "spread"
+   ],
+   "fidelity": "settlement",
+   "headline": {
+    "day_win_rate": 0.36155606407322655,
+    "fees_usd": 14884.91472187459,
+    "gross_pnl_usd": 8724.594473088373,
+    "n_book_days": 546,
+    "ph_days_bought": 4098.784620060836,
+    "pnl_per_ph_day_usd": -2.091553249746115,
+    "slippage_usd": 2412.5060433114177,
+    "total_pnl_usd": -8572.826292097569,
+    "worst_day_pnl_usd": -598.8225432167194,
+    "worst_day_utc": "2021-04-27T00:00:00+00:00"
+   },
+   "instruments": [
+    "hashpower:NH_SHA256",
+    "hashpower:NH_SHA256ASICBOOST"
+   ],
+   "market": "other",
+   "metrics": {
+    "cagr": -0.0011856202221836032,
+    "calmar": -0.126669826635126,
+    "gross_pnl": 8724.594473088373,
+    "hit_rate": 0.36155606407322655,
+    "kurtosis": 97.42185070740211,
+    "max_drawdown": -0.009359926145622643,
+    "n_periods": 2649,
+    "period_win_rate": 0.36155606407322655,
+    "pnl_per_unit": -2.091553249746115,
+    "psr_vs_zero": 1.2395767026718296e-06,
+    "ruined": false,
+    "sharpe": -1.7158365068382073,
+    "sharpe_per_period": -0.08981098749327446,
+    "skew": -2.5758277371351146,
+    "sortino": -0.7773941628185501,
+    "total_pnl": -8572.826292097569,
+    "total_return": -0.008572826292096103,
+    "units_traded": 4098.784620060836,
+    "volatility": 0.0006912563348349466,
+    "worst_period_pnl": -598.8225432167194,
+    "years": 7.258
+   },
+   "n_trades": 546,
+   "not_modelled": "mining luck variance, own fill vs the daily average, order-book depth, minimum order size",
+   "pool_fee_frac": 0.025,
+   "rule": "buy min(10 PH/s, 5% of yesterday's sold hashrate) on a book when yesterday's net spread was positive",
+   "spread_before_any_fee_usd_per_ph_day": {
+    "NH_SHA256": {
+     "mean": -5.378183367893608,
+     "median": -1.781177932046024,
+     "median_price_over_hashprice": 1.0226790734707278,
+     "share_positive": 0.3798185941043084
+    },
+    "NH_SHA256ASICBOOST": {
+     "mean": 0.8579376447807185,
+     "median": 1.3886072972316121,
+     "median_price_over_hashprice": 0.9798067006206296,
+     "share_positive": 0.6904761904761905
+    }
+   },
+   "unit": "USD per PH/s per day",
+   "window": {
+    "end": "2026-11-01",
+    "interval": "1d",
+    "start": "2019-08-01"
+   }
+  }
+ }
+}
