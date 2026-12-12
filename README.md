@@ -1,220 +1,186 @@
-# multimarket-quant-lab
 
-**A research lab that tests trading ideas and is built to say no.** A model (or you) proposes a rule. The lab
-backtests it on real market history after measured costs, and a strict judge decides whether the result can be told
-from luck. Most ideas cannot.
+# multimarket-quant-lab
 
 [![Tests](https://github.com/lukejun001/multimarket-quant-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/lukejun001/multimarket-quant-lab/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
-![Paper trading only](https://img.shields.io/badge/trading-paper%20only-lightgrey.svg)
+![Paper trading](https://img.shields.io/badge/trading-paper%20only-lightgrey.svg)
 
-> [!NOTE]
-> Research and paper trading only. No code in this repository places an order, and nothing here is investment advice.
+An open-source research environment for AI agents to find and test trading strategies.
 
-<p align="center">
-  <img src="docs/assets/verdict-funnel.png" alt="223 ideas judged: 121 negative, 87 inconclusive, 12 error, 3 promising" width="760">
-</p>
+Connect a model, give it access to historical market data, and let it generate and backtest trading ideas autonomously. Strategies that pass statistical validation can be paper traded against live market data.
 
-Every idea the lab has judged is in this repository, failures included: [`experiments/ledger.jsonl`](experiments/ledger.jsonl).
+Supports stocks, ETFs, futures, forex, crypto and other markets through 37 data sources. Most sources require no API key.
 
-## What it does
+[Live experiments](https://lukejun001.github.io/multimarket-quant-lab/) · [Documentation](docs/GUIDE.md)
 
-- **Proposes ideas** four ways: built-in strategies, a model choosing a strategy and parameters, a model writing new
-  signal code, or a file you write yourself.
-- **Tests on real data** from 37 sources: stocks, ETFs, FX, futures, crypto, rates and a few stranger markets.
-  32 of them need no API key.
-- **Charges real costs**: each venue's fees plus spreads measured from quotes, at an account size you set.
-- **Judges against luck**: walk-forward testing, a locked holdout, and a deflated Sharpe ratio that counts every
-  earlier idea tried on the same assets. The more you try, the more each new idea has to show.
-- **Forward-tests survivors** on live public quotes in a simulated account.
-- **Keeps everything**: every idea, trial, cost and verdict goes in a ledger, and negative results are shown to
-  later proposers so they are not repeated.
-- **Sandboxes generated code**: model-written code runs only in a Docker container with no network.
+## How it works
 
 ```mermaid
-flowchart LR
-  idea["Idea<br/>model, template or you"] --> code["Signal<br/>built-in, or code in a no-network sandbox"]
-  code --> bt["Backtest after costs<br/>walk-forward, last 15% locked"]
-  bt --> judge{"Judge<br/>better than luck?"}
-  judge -->|promising| gate{"Promotion gate<br/>holdout, engine replay"}
-  gate -->|pass| paper["Paper forward test<br/>live quotes, no real orders"]
-  code -->|"look-ahead, too few trades"| ledger[("Ledger")]
-  judge -->|"negative or inconclusive"| ledger
-  gate -->|fail| ledger
-  paper --> ledger
+flowchart TD
+    A[AI model / custom strategy] --> B[Generate trading signals]
+    B --> C[Backtest with trading costs]
+    C --> D[Out-of-sample validation]
+    D -->|Pass| E[Paper trading]
+    D -->|Fail| F[Experiment ledger]
+    E --> F
 ```
+
+Every experiment is recorded, including failed strategies. Previous results are available to the model when generating new ideas.
+
+## Results
+
+As of December 12, 2026:
+
+<img src="docs/assets/verdict-funnel.png" alt="Experiment results" width="760">
+
+| Verdict | Strategies |
+| --- | ---: |
+| Negative | 121 |
+| Inconclusive | 87 |
+| Error | 12 |
+| Promising | 3 |
+| **Total** | **223** |
+
+All three promising results are variations of the same crypto cash-and-carry strategy. None of the 106 strategies with model-generated signal code have passed validation so far.
+
+All results are public in the [experiment ledger](experiments/ledger.jsonl).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/ledger-browser-dark.png">
+  <img src="docs/assets/ledger-browser-light.png" alt="Experiment ledger browser">
+</picture>
+
+[Browse results](https://lukejun001.github.io/multimarket-quant-lab/)
 
 ## Quick start
 
-You need Python 3.11 or newer and git. No API key, no Docker, no model.
-
-**macOS and Linux**
+Requires Python 3.11+. No API keys or AI model required to get started.
 
 ```bash
 git clone https://github.com/lukejun001/multimarket-quant-lab
 cd multimarket-quant-lab
-python3 -m venv .venv                # Ubuntu: sudo apt install python3-venv  first
-source .venv/bin/activate
-python -m pip install -e ".[dev]"    # about a minute, about 300 MB
-```
 
-**Windows (PowerShell)**
-
-```powershell
-git clone https://github.com/lukejun001/multimarket-quant-lab C:\src\multimarket-quant-lab   # a short path
-cd C:\src\multimarket-quant-lab
 python -m venv .venv
-.venv\Scripts\activate               # refused? run: Set-ExecutionPolicy -Scope Process RemoteSigned
-python -m pip install -e ".[dev]"
+source .venv/bin/activate
+pip install -e ".[dev]"
 ```
 
-**Then, on any system**
+On Windows, activate the environment with `.venv\Scripts\activate`.
 
 ```bash
-python -m mqlab doctor               # is this machine ready, and what is unlocked
-python -m mqlab quickstart           # reproduce one published result on your machine
-python -m mqlab app                  # browse every idea in your browser
+python -m mqlab doctor
+python -m mqlab quickstart
+python -m mqlab app
 ```
 
-`quickstart` loads the published ledger, downloads a few megabytes of public prices and re-judges one published
-idea in about ten seconds. Its output, with long lines cut:
+`quickstart` reproduces one of the published experiments using public market data. `app` opens the local experiment browser.
 
-```text
-2/4  Reproducing published idea 28: ts_momentum on yahoo/us_sector_etfs (published verdict INCONCLUSIVE, ...
-3/4  Downloading daily prices from Yahoo (public, no key) ...
-     6748 daily bars x 9 ETFs. Costs charged: about 2.1 basis points a trade (0.10 fee + 1.0 half-spread ...
-     Loaded the published ledger: 223 ideas already judged, so the luck test counts what was already tried.
-4/4  Published: INCONCLUSIVE (judged 2026-11-21): positive out-of-sample (Sharpe 0.62) but deflated Sharpe ...
-     Here today: INCONCLUSIVE (10 s): positive walk-forward (Sharpe 0.63) but deflated Sharpe 0.78 is below
-                 0.95 after 25 ideas on the same assets (not distinguishable from luck)
-     Luck test: deflated Sharpe 0.78 (0.95 needed) after 25 ideas tried on these ETFs; out of sample it
-                earned Sharpe 0.63 after costs, against 0.58 for holding the same ETFs.
-     Nothing was added to the ledger: the reproduction ran on a throwaway copy, so it can be repeated ...
+See the [installation guide](docs/GUIDE.md) for additional setup instructions.
+
+## Run with an AI model
+
+Supports OpenAI, Claude, OpenRouter, NVIDIA, Ollama and OpenAI-compatible endpoints.
+
+```bash
+python -m mqlab ideate --proposer code --n 2 --llm "ollama:<model>"
 ```
 
-Plain momentum on sector ETFs makes money and still fails: after 25 ideas on the same nine ETFs, a Sharpe of 0.63
-is not enough to rule out luck.
+Replace `<model>` with your installed model.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/ledger-browser-dark.png">
-  <img src="docs/assets/ledger-browser-light.png" alt="The ledger browser: every idea with its verdict, out-of-sample Sharpe and the chance it is not luck">
-</picture>
+To schedule recurring research and paper trading:
 
-**[Browse the live ledger →](https://lukejun001.github.io/multimarket-quant-lab/)**
+```bash
+python -m mqlab schedule install
+```
 
-Stuck? See [troubleshooting](docs/GUIDE.md#troubleshooting) in the guide.
+The default schedule runs research hourly and forward tests every 15 minutes. On Windows, this installs scheduled tasks. On macOS and Linux, it prints the corresponding crontab entries.
 
-## Do I need API keys?
+Docker is required for executing generated strategy code. Generated code runs in an isolated container without network access.
 
-No. Keys only add markets.
+## Features
 
-| You have | What works | Cost |
-| --- | --- | --- |
-| **Nothing** | 32 of the 37 data sources: Yahoo (ETFs, stocks, FX, futures), Binance, OKX, US Treasury, CFTC, SEC, FINRA and more. The quick start, the ledger browser, backtests and your own ideas. | Free |
-| **One Alpaca paper key** | Adds US stocks and ETFs from 2016, including the 502 companies in the S&P 500 at the end of 2015 (later delistings included), daily to 15-minute bars. | Free, email sign-up, no card |
-| **Optional extras** | A Tiingo key (30+ years of daily bars). A model key or a local model, if you want models to propose ideas. Docker, to run model-written code or your own. | Free tiers exist |
-| **A university WRDS account** | 30 years of CRSP history with point-in-time S&P 500 membership. Licensed data: it stays on your machine and is never published. | Institutional only |
+- Automated strategy generation using AI models
+- 37 market data sources, 32 without API keys
+- Backtesting with exchange fees and measured spreads
+- Walk-forward validation and locked holdout data
+- Multiple-testing adjustment using deflated Sharpe ratios
+- Look-ahead bias and parameter stability checks
+- Historical S&P 500 universe including delisted companies
+- Paper trading using live market data
+- Persistent experiment history and browser-based results
 
-A source whose key is missing reports `blocked` and names the variable it needs. Everything else keeps working.
-Details and each source's terms: [docs/DATA.md](docs/DATA.md).
+See [DATA.md](docs/DATA.md) for supported data providers, API requirements and data limitations.
 
-## The result so far
+## Write your own strategy
 
-As of 2026-12-12 the ledger holds 223 ideas:
+Strategies can also be submitted manually without using a model.
 
-| Latest verdict | Ideas | Meaning |
-| --- | ---: | --- |
-| negative | 121 | Lost money out of sample, after costs. |
-| inconclusive | 87 | Made money, but not by enough to rule out luck. |
-| error | 12 | The run itself failed. |
-| promising | 3 | Passed every check. |
-
-The three promising ideas are one trade: cash-and-carry on a crypto perpetual (long spot, short the perpetual,
-collect funding), with the perpetual on a venue closed to US residents. The lab proposes nothing new there; the
-owner's three paper tests of it, opened earlier, are still running. In all three, a model picked a built-in strategy
-and its parameters. No idea whose signal code a model wrote has passed: 106 so far, 54 negative, 40 inconclusive, 12 errors.
-
-That is the expected outcome. Out-of-sample histories are short, costs eat small edges, and public data is heavily
-mined. The dated account of what was tried and what changed is in [docs/REPORT.md](docs/REPORT.md).
-
-## How an idea is judged
-
-- **Locked holdout.** The last 15% of history is never used to choose parameters or reach a verdict, and no model
-  sees it. It is read once, at promotion.
-- **Walk-forward.** Parameters are re-chosen at four points using only earlier data. The verdict comes from the
-  stitched out-of-sample blocks.
-- **Luck adjustment.** A deflated Sharpe ratio of at least 0.95, counting every earlier idea that shares an asset.
-- **Market exposure.** What is left after removing buy-and-hold exposure must be positive.
-- **Stability.** At least half of the parameter sets tried must make money out of sample.
-- **Look-ahead check.** The signal is re-run on shortened histories. If an earlier decision changes, it is rejected.
-- **Behaviour check.** Code that trades fewer than 10 times, or would spend over 25% of the account a year on
-  costs, is sent back before any backtest.
-- **No survivorship in the stock universe.** The 502 stocks are the S&P 500 as it stood at the end of 2015, fixed
-  before the sample starts, with the companies that were later bought or delisted.
-
-## Test your own idea
-
-Copy [`examples/my_first_idea.py`](examples/my_first_idea.py), edit the rule, and submit it. It goes through the
-same gates as every other idea. This needs Docker running, because the lab runs all outside code in the sandbox.
-The first submit builds the sandbox image, which downloads a Python base image once.
+Copy [examples/my_first_idea.py](examples/my_first_idea.py) and implement your signal function.
 
 ```python
 IDEA = {
-    "title": "Monthly rotation into the three strongest US sectors",
-    "reason": "Sector momentum: news about an industry is absorbed slowly. Falsified by no excess "
-              "return over holding all nine sectors equally, after costs.",
+    "title": "Monthly sector rotation",
+    "reason": "Test sector momentum after costs.",
     "universe": "yahoo/us_sector_etfs",
     "instruments": "all",
 }
+
 PARAM_GRID = {"lookback": [126, 252]}
 
 def signal(prices, volumes, funding, params, features):
-    ...  # return target weights per bar; a weight set on bar t trades at the close of bar t+1
+    ...  # return target weights per bar
 ```
+
+Submit the strategy:
 
 ```bash
-cp examples/my_first_idea.py my_first_idea.py     # Windows: copy examples\my_first_idea.py .
-python -m mqlab submit my_first_idea.py           # a title can be used once: change it for each new idea
-python -m mqlab backtest ts_momentum yahoo:SPY --start 2015-01-01   # or try a built-in rule; records nothing
+python -m mqlab submit my_first_idea.py
 ```
 
-## Let models propose ideas (optional)
-
-Set a model with `--llm` or `MQLAB_LLM`: `openrouter:<model>`, `openai:<model>`, `nvidia:<model>`,
-`ollama:<model>` (local, no key), `claude`, or any OpenAI-compatible endpoint.
+Or backtest a built-in strategy:
 
 ```bash
-python -m mqlab llm                                         # one test call
-python -m mqlab ideate --proposer code --n 2 --llm ollama:<model>
-python -m mqlab schedule install                            # research hourly, forward tests every 15 minutes
+python -m mqlab backtest ts_momentum yahoo:SPY --start 2015-01-01
 ```
 
-The scheduler uses Windows Task Scheduler; on macOS and Linux it prints crontab lines instead. See the
-[guide](docs/GUIDE.md) for all commands and settings.
+## Validation
 
-## Limits
+Strategies are evaluated using:
 
-- Backtests fill at one bar's close, one bar after the signal, with modelled costs. They do not model queue
-  position, latency, margin calls, borrow availability or taxes.
-- Free data sources revise, drop and mislabel history. Known gaps are listed in [docs/DATA.md](docs/DATA.md).
-- Short samples mean a real edge can fail the luck test and a lucky one can pass. The judge lowers the second risk
-  and raises the first.
-- `lab.toml` describes one owner: a US resident with a 50,000-dollar working account. Edit `[access]` and `[costs]`
-  for yourself.
-- Free hosted models are often overloaded, so unattended research runs sometimes produce nothing.
+- Walk-forward testing with four parameter-selection points
+- A locked 15% holdout, reserved for promotion
+- Deflated Sharpe ratio with a minimum threshold of 0.95
+- Returns after removing buy-and-hold exposure
+- Parameter stability across the tested configurations
+- Look-ahead bias checks using shortened price histories
+- Minimum trade count and transaction cost requirements
+
+The multiple-testing adjustment accounts for previous experiments involving the same assets.
+
+See the [research report](docs/REPORT.md) for methodology and historical results.
 
 ## Documentation
 
-| | |
+| Document | Description |
 | --- | --- |
-| [docs/GUIDE.md](docs/GUIDE.md) | Install notes per system, every command, settings, the scheduler, troubleshooting. |
-| [docs/DATA.md](docs/DATA.md) | Every data source, what needs a key, licences and known gaps. |
-| [docs/REPORT.md](docs/REPORT.md) | The dated research log: what was tried, what broke, what changed. |
-| [docs/ADDING_AN_ADAPTER.md](docs/ADDING_AN_ADAPTER.md) | How to add a market. |
-| [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) | Rules for changes; how keys, generated code and licensed data are handled. |
+| [Guide](docs/GUIDE.md) | Installation, configuration and commands |
+| [Data](docs/DATA.md) | Supported markets and API requirements |
+| [Research report](docs/REPORT.md) | Experiments, results and methodology |
+| [Adding an adapter](docs/ADDING_AN_ADAPTER.md) | Adding new data sources |
+| [Contributing](CONTRIBUTING.md) | Development and contributions |
+| [Security](SECURITY.md) | Generated code, credentials and licensed data |
 
-## Licence
+## Limitations
 
-MIT: see [LICENSE](LICENSE). Data sources have their own terms: see
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). A personal research project, in active use.
+Backtests do not fully account for execution latency, queue position, borrowing constraints, margin calls or taxes.
+
+Free data sources may contain incomplete or revised historical data. Statistical validation reduces the risk of overfitting but does not eliminate it.
+
+Market access and account assumptions can be configured in `lab.toml`.
+
+Research and paper trading only. No live orders are placed.
+
+## License
+
+[MIT](LICENSE). Market data is subject to its respective provider's terms.
