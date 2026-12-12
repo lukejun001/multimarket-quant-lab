@@ -4,6 +4,7 @@
 backtests it on real market history after measured costs, and a strict judge decides whether the result can be told
 from luck. Most ideas cannot.
 
+[![Tests](https://github.com/lukejun001/multimarket-quant-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/lukejun001/multimarket-quant-lab/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
 ![Paper trading only](https://img.shields.io/badge/trading-paper%20only-lightgrey.svg)
