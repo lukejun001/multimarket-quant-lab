@@ -8,8 +8,9 @@ Nothing here places a real order. The lab backtests and runs simulated ("paper")
 ## Install
 
 You need Python 3.11 or newer and git. Check the version first: `python --version` (`python3 --version` on
-macOS and Linux). It was tested by hand on Windows and Linux, with Python 3.11 to 3.14. macOS was not tested by
-hand; the CI workflow runs the offline tests there.
+macOS and Linux). It was tested by hand on Windows and Linux, with Python 3.11 to 3.14. On macOS the CI workflow runs
+the offline tests, but the install below has not been walked through by hand. The one macOS difference is Python:
+Apple's `python3` is usually older than 3.11, so install a current one first.
 
 Install from a clone, with `-e`. A plain `pip install .` is not supported: the lab finds `lab.toml`, `data/` and the
 ledger next to the source tree.
@@ -24,7 +25,22 @@ python -m venv .venv
 python -m pip install -e ".[dev]"
 ```
 
-**macOS and Linux.**
+**macOS.** Apple ships an older `python3`, and `git` comes with the Xcode Command Line Tools. Install a current
+Python from [python.org](https://www.python.org/downloads/macos/) or with Homebrew, then make the virtual environment
+with that interpreter (`python3.12` below stands for the version you installed).
+
+```bash
+xcode-select --install              # if git is missing; provides git
+brew install python@3.12            # or install the package from python.org
+git clone https://github.com/lukejun001/multimarket-quant-lab
+cd multimarket-quant-lab
+python3.12 -m venv .venv
+source .venv/bin/activate
+python --version                    # must be 3.11 or newer
+python -m pip install -e ".[dev]"
+```
+
+**Linux.**
 
 ```bash
 git clone https://github.com/lukejun001/multimarket-quant-lab
@@ -305,6 +321,7 @@ Errors print one line naming the cause and the fix. Set `MQLAB_DEBUG=1` to see t
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | `python` not found on macOS or Linux; `python3 -m venv` fails on Ubuntu | The command is `python3`; Ubuntu lacks `python3-venv` | Use `python3`. On Ubuntu, `sudo apt install python3-venv`. |
+| On macOS `python3 --version` prints 3.9, or `pip install` says the Python is too old | The built-in Python is older than 3.11 | Install 3.11+ from python.org or `brew install python@3.12`, delete `.venv`, then run `python3.12 -m venv .venv` and activate it. |
 | PowerShell says running scripts is disabled when you activate `.venv` | The default execution policy blocks the activation script | `Set-ExecutionPolicy -Scope Process RemoteSigned`, then activate again, or use cmd.exe (`.venv\Scripts\activate`). `python -c "import sys; print(sys.prefix)"` should print the `.venv` folder. |
 | `pip install` runs for minutes, or fails | Python 3.10 or older | Run `python --version`. Install 3.11 or newer and make a new `.venv`. |
 | `pip install` fails on Windows | Clone path over 260 characters | Clone to a short path such as `C:\src\multimarket-quant-lab`, or enable Windows long paths. |

@@ -49,7 +49,25 @@ flowchart LR
 
 You need Python 3.11 or newer and git. No API key, no Docker, no model.
 
-**macOS and Linux**
+**macOS**
+
+Apple's built-in `python3` is usually older than 3.11, and `git` arrives with the Xcode Command Line Tools. Install
+a current Python first, from [python.org](https://www.python.org/downloads/macos/) or with Homebrew:
+
+```bash
+xcode-select --install               # if git is missing; provides git
+brew install python@3.12             # or install the package from python.org
+git clone https://github.com/lukejun001/multimarket-quant-lab
+cd multimarket-quant-lab
+python3.12 -m venv .venv             # use the version you installed
+source .venv/bin/activate
+python -m pip install -e ".[dev]"    # about a minute, about 300 MB
+```
+
+`python --version` after activation must print 3.11 or newer. If it prints 3.9, the virtual environment was made with
+the built-in Python: delete `.venv`, install a newer Python, and run the `python3.12 -m venv` line again.
+
+**Linux**
 
 ```bash
 git clone https://github.com/lukejun001/multimarket-quant-lab

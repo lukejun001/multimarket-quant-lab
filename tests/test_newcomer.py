@@ -221,6 +221,15 @@ def test_doctor_with_no_network_says_so_and_fails(monkeypatch, no_keys):
     assert report["network"]["ok"] is False and report["keyless_path_ok"] is False and "internet connection" in report["next_step"]
 
 
+def test_doctor_old_python_on_macos_names_the_install_route(monkeypatch):
+    monkeypatch.setattr(doctor, "MIN_PYTHON", (3, 99))
+    monkeypatch.setattr(doctor.platform, "system", lambda: "Darwin")
+    report = doctor._python()
+    assert report["ok"] is False and "python.org" in report["fix"] and "brew install python@3.12" in report["fix"]
+    monkeypatch.setattr(doctor.platform, "system", lambda: "Linux")
+    assert "brew install" not in doctor._python()["fix"]                 # the macOS route is only offered on macOS
+
+
 def test_the_env_example_lists_exactly_the_keys_the_doctor_knows():
     text = (ROOT / ".env.example").read_text(encoding="utf-8")
     names = {line.lstrip("# ").split("=", 1)[0] for line in text.splitlines()

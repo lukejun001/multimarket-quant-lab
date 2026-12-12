@@ -100,6 +100,9 @@ against NOAA's Central Park record.
   that 1.x is ending (2.0 needs Python 3.13). The bridge here uses it for bar replay only.
 - **Intraday and tick data** are barely exercised: most adapters are daily.
 - **The paper broker** is long-only and unlevered, and was live-tested on one venue.
+- **macOS by hand.** The offline tests run on macOS in CI, but the README quick start has not been walked through on a
+  Mac. The setup now installs Python 3.11 or newer first, because Apple's built-in `python3` is usually older; that
+  step itself is untested on macOS.
 - **Rolling data windows.** Some sources keep only a rolling window (RuneScape, EVE Online, GeckoTerminal). Their
   fixed verification windows will age out in about a year and need moving forward.
 - **Research results are not trading advice.** See section 4.

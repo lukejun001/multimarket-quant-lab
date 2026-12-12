@@ -62,8 +62,14 @@ def _home(path: Any) -> str:
 
 def _python() -> dict[str, Any]:
     ok = sys.version_info[:2] >= MIN_PYTHON
-    return {"ok": ok, "version": platform.python_version(), "os": f"{platform.system()} {platform.release()}", "machine": platform.machine(),
-            **({} if ok else {"fix": f"Python {MIN_PYTHON[0]}.{MIN_PYTHON[1]} or newer is needed; install it and make a new virtual environment"})}
+    out = {"ok": ok, "version": platform.python_version(), "os": f"{platform.system()} {platform.release()}", "machine": platform.machine()}
+    if not ok:
+        mac = ""
+        if platform.system() == "Darwin":                # Apple's python3 is usually older than 3.11
+            mac = (" On macOS the built-in python3 is often older: install a current Python from python.org, or run "
+                   "`brew install python@3.12`, then make a new environment with `python3.12 -m venv .venv`.")
+        out["fix"] = (f"Python {MIN_PYTHON[0]}.{MIN_PYTHON[1]} or newer is needed; install it and make a new virtual environment." + mac)
+    return out
 
 
 def _imports() -> dict[str, Any]:
