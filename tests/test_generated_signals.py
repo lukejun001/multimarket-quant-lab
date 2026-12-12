@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import os
+import re
 import subprocess
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -174,4 +176,14 @@ def test_a_signal_that_hardly_trades_goes_back_to_its_author_once_without_its_re
     told.clear()
     quiet = generated.run_generated(lab, {**hypothesis, "title": "Still quiet"}, "always in", lambda reason: told.append(reason) or "always in")
     assert len(told) == 2 and "no parameter set traded at least 10 times" in quiet["reason"]                              # three attempts, then it stands
+
+
+def test_the_sandbox_base_image_is_pinned_by_digest():
+    """The base image can't drift between builds; the Dockerfile says how to bump the digest."""
+    root = Path(__file__).resolve().parents[1]
+    text = (root / "integrations" / "sandbox" / "Dockerfile").read_text(encoding="utf-8")
+    from_line = next(line for line in text.splitlines() if line.startswith("FROM "))
+    match = re.fullmatch(r"FROM python:3\.12-slim@sha256:[0-9a-f]{64}", from_line.strip())
+    assert match, from_line
+    assert "To bump it" in text
 
